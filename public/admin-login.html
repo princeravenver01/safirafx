@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafiraFx — Admin Portal</title>
+  <link rel="stylesheet" href="/css/safira.css" />
+  <style>
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 430px;
+      padding: 36px 32px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+    .brand-name {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    h1 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-bottom: 26px;
+    }
+    .field {
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: var(--gold-2);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    .error-msg {
+      color: var(--red);
+      font-size: 13px;
+      text-align: center;
+      margin-top: 12px;
+      min-height: 18px;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 18px;
+      color: var(--text-muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--gold-1); }
+  </style>
+</head>
+<body>
+  <div class="glass-card auth-card">
+    <div class="brand">
+      <img src="/assets/logo.jpg" alt="SafiraFx" class="logo-img" />
+      <span class="brand-name">Safira<span class="gold-text">Fx</span></span>
+    </div>
+    <h1 id="portalTitle">Admin <span class="gold-text">Console</span></h1>
+    <p class="subtitle">Authorized personnel only. Sign in to manage platform operations.</p>
+
+    <form id="adminLoginForm">
+      <div class="field">
+        <label>Email address</label>
+        <input type="email" id="email" placeholder="admin@safirafx.com" required />
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="password" placeholder="••••••••••••" required />
+      </div>
+      <button type="submit" class="gold-btn submit-btn">Sign In to Console</button>
+      <div class="error-msg" id="errorMsg"></div>
+    </form>
+
+    <a href="/login" class="back-link">← Return to Trader Login</a>
+  </div>
+
+  <script>
+    const isSuper = window.location.pathname.includes('sys-portal-9x');
+    if (isSuper) {
+      document.getElementById('portalTitle').innerHTML = 'System <span class="gold-text">Root</span>';
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.textContent = '';
+
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, portal: isSuper ? 'superadmin' : 'admin' })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          errorMsg.textContent = data.error || 'Login failed';
+          return;
+        }
+        window.location.href = '/admin';
+      } catch (err) {
+        errorMsg.textContent = 'Network error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

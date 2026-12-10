@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafiraFx — Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/safira.css" />
+  <style>
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 100vh;
+    }
+    .sidebar {
+      border-right: 1px solid var(--border-subtle);
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: rgba(10, 10, 14, 0.9);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+    .brand span {
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      margin-bottom: 6px;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+    .nav-item.active, .nav-item:hover {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.04));
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+    }
+    .main {
+      padding: 28px 32px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 26px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .stat-card {
+      padding: 20px;
+    }
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .stat-value {
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .panel {
+      padding: 22px;
+      margin-bottom: 24px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <img src="/assets/logo.jpg" alt="SafiraFx" class="logo-img" />
+          <span>Safira<span class="gold-text">Fx</span></span>
+        </div>
+        <div class="nav-item active" onclick="showSection('overview')">Overview</div>
+        <div class="nav-item" onclick="showSection('users')">Users & Balances</div>
+        <div class="nav-item" onclick="showSection('transactions')">Transactions</div>
+      </div>
+      <div>
+        <button class="pill-btn" style="width:100%" onclick="logout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h2 id="adminGreeting">Admin Console</h2>
+          <p style="color:var(--text-muted);font-size:13px;" id="adminRoleBadge">Loading session...</p>
+        </div>
+        <div class="actions">
+          <button class="pill-btn" onclick="loadAll()">Refresh</button>
+          <a href="/dashboard" class="pill-btn" style="text-decoration:none">View Trader UI</a>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="glass-card stat-card">
+          <div class="stat-label">Total Traders</div>
+          <div class="stat-value" id="statUsers">0</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Total Platform AUM</div>
+          <div class="stat-value gold-text" id="statAum">$0.00</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Pending Approvals</div>
+          <div class="stat-value" id="statPending">0</div>
+        </div>
+        <div class="glass-card stat-card">
+          <div class="stat-label">Total Transactions</div>
+          <div class="stat-value" id="statTx">0</div>
+        </div>
+      </div>
+
+      <div class="glass-card panel" id="usersPanel">
+        <div class="panel-header">
+          <h3>User Management</h3>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Balance (USD)</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="usersTable"></tbody>
+        </table>
+      </div>
+
+      <div class="glass-card panel" id="txPanel">
+        <div class="panel-header">
+          <h3>Recent Platform Transactions</h3>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Trader</th>
+              <th>Pair</th>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="txTable"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    async function checkAuth() {
+      const res = await fetch('/api/auth/me');
+      if (!res.ok) {
+        window.location.href = '/admin/login';
+        return null;
+      }
+      const me = await res.json();
+      if (!['admin', 'superadmin'].includes(me.role)) {
+        window.location.href = '/login';
+        return null;
+      }
+      document.getElementById('adminGreeting').textContent = `Welcome, ${me.name}`;
+      document.getElementById('adminRoleBadge').textContent = `Role: ${me.role.toUpperCase()}`;
+      return me;
+    }
+
+    async function loadAll() {
+      const [statsRes, usersRes, txRes] = await Promise.all([
+        fetch('/api/admin/stats'),
+        fetch('/api/admin/users'),
+        fetch('/api/admin/transactions')
+      ]);
+
+      if (statsRes.ok) {
+        const s = await statsRes.json();
+        document.getElementById('statUsers').textContent = s.totalUsers;
+        document.getElementById('statAum').textContent = '$' + Number(s.totalAum).toLocaleString('en-US', { minimumFractionDigits: 2 });
+        document.getElementById('statPending').textContent = s.pendingTransactions;
+        document.getElementById('statTx').textContent = s.totalTransactions;
+      }
+
+      if (usersRes.ok) {
+        const { users } = await usersRes.json();
+        document.getElementById('usersTable').innerHTML = users.map((u) => `
+          <tr>
+            <td>${u.name}</td>
+            <td>${u.email}</td>
+            <td><span class="badge badge-gold">${u.role}</span></td>
+            <td>$${Number(u.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+            <td><span class="badge ${u.status === 'active' ? 'badge-green' : 'badge-red'}">${u.status}</span></td>
+            <td class="actions">
+              <button class="pill-btn" onclick="editBalance('${u.id}', ${u.balance || 0})">Edit Balance</button>
+              <button class="pill-btn" onclick="toggleStatus('${u.id}', '${u.status}')">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      if (txRes.ok) {
+        const { transactions } = await txRes.json();
+        document.getElementById('txTable').innerHTML = transactions.map((t) => `
+          <tr>
+            <td>${t.date}</td>
+            <td>${t.userName || t.userId}</td>
+            <td>${t.pair}</td>
+            <td><span class="badge ${t.type === 'Buy' || t.type === 'Deposit' ? 'badge-green' : 'badge-red'}">${t.type}</span></td>
+            <td>$${Number(t.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+            <td><span class="badge ${t.status === 'Completed' ? 'badge-green' : t.status === 'Pending' ? 'badge-gold' : 'badge-red'}">${t.status}</span></td>
+            <td class="actions">
+              ${t.status === 'Pending' ? `
+                <button class="pill-btn" onclick="updateTx('${t.id}', 'Completed')">Approve</button>
+                <button class="pill-btn" onclick="updateTx('${t.id}', 'Rejected')">Reject</button>
+              ` : '<span style="color:var(--text-muted)">—</span>'}
+            </td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    async function editBalance(id, current) {
+      const val = prompt('Enter new USD balance:', current);
+      if (val === null) return;
+      await fetch(`/api/admin/users/${id}/balance`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ balance: Number(val) })
+      });
+      loadAll();
+    }
+
+    async function toggleStatus(id, current) {
+      const next = current === 'active' ? 'suspended' : 'active';
+      await fetch(`/api/admin/users/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: next })
+      });
+      loadAll();
+    }
+
+    async function updateTx(id, status) {
+      await fetch(`/api/admin/transactions/${id}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      loadAll();
+    }
+
+    function showSection(sec) {
+      document.querySelectorAll('.nav-item').forEach((el) => el.classList.remove('active'));
+      event.target.classList.add('active');
+      document.getElementById('usersPanel').style.display = sec === 'transactions' ? 'none' : 'block';
+      document.getElementById('txPanel').style.display = sec === 'users' ? 'none' : 'block';
+    }
+
+    async function logout() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      window.location.href = '/admin/login';
+    }
+
+    checkAuth().then((me) => { if (me) loadAll(); });
+  </script>
+</body>
+</html>
