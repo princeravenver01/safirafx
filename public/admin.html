@@ -3,138 +3,32 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SafiraFx — Admin Dashboard</title>
+  <title>SafiraFx — Admin Console</title>
   <link rel="stylesheet" href="/css/safira.css" />
   <style>
-    .layout {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      min-height: 100vh;
-    }
-    .sidebar {
-      border-right: 1px solid var(--border-subtle);
-      padding: 24px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: rgba(10, 10, 14, 0.9);
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-    .brand span {
-      font-size: 20px;
-      font-weight: 700;
-    }
-    .nav-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      color: var(--text-muted);
-      cursor: pointer;
-      margin-bottom: 6px;
-      font-size: 14px;
-      transition: all 0.15s ease;
-    }
-    .nav-item.active, .nav-item:hover {
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.04));
-      color: var(--text-main);
-      border: 1px solid var(--border-gold);
-    }
-    .main {
-      padding: 28px 32px;
-    }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 26px;
-    }
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 16px;
-      margin-bottom: 26px;
+      margin-bottom: 20px;
     }
-    .stat-card {
-      padding: 20px;
-    }
-    .stat-label {
-      color: var(--text-muted);
-      font-size: 12px;
-      margin-bottom: 8px;
-    }
-    .stat-value {
-      font-size: 26px;
-      font-weight: 700;
-    }
-    .panel {
-      padding: 22px;
-      margin-bottom: 24px;
-    }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-    th, td {
-      text-align: left;
-      padding: 12px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-    th {
-      color: var(--text-muted);
-      font-weight: 500;
-    }
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-    @media (max-width: 860px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-    }
+    .stat-card { padding: 20px; }
+    .stat-label { color: var(--text-muted); font-size: 12px; margin-bottom: 8px; }
+    .stat-value { font-size: 26px; font-weight: 700; }
+    .panel { padding: 22px; margin-bottom: 20px; }
+    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--border-subtle); }
+    th { color: var(--text-muted); font-weight: 500; }
+    .actions { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div>
-        <div class="brand">
-          <img src="/assets/logo.jpg" alt="SafiraFx" class="logo-img" />
-          <span>Safira<span class="gold-text">Fx</span></span>
-        </div>
-        <div class="nav-item active" onclick="showSection('overview')">Overview</div>
-        <div class="nav-item" onclick="showSection('users')">Users & Balances</div>
-        <div class="nav-item" onclick="showSection('transactions')">Transactions</div>
-      </div>
-      <div>
-        <button class="pill-btn" style="width:100%" onclick="logout()">Sign Out</button>
-      </div>
-    </aside>
+  <div class="sf-shell">
+    <div id="sidebarHost"></div>
 
-    <main class="main">
-      <div class="topbar">
-        <div>
-          <h2 id="adminGreeting">Admin Console</h2>
-          <p style="color:var(--text-muted);font-size:13px;" id="adminRoleBadge">Loading session...</p>
-        </div>
-        <div class="actions">
-          <button class="pill-btn" onclick="loadAll()">Refresh</button>
-          <a href="/dashboard" class="pill-btn" style="text-decoration:none">View Trader UI</a>
-        </div>
-      </div>
+    <main class="sf-main">
+      <div id="headerHost"></div>
 
       <div class="stats-grid">
         <div class="glass-card stat-card">
@@ -155,9 +49,10 @@
         </div>
       </div>
 
-      <div class="glass-card panel" id="usersPanel">
+      <div class="glass-card panel">
         <div class="panel-header">
           <h3>User Management</h3>
+          <button class="pill-btn" onclick="loadAll()">Refresh</button>
         </div>
         <table>
           <thead>
@@ -174,7 +69,7 @@
         </table>
       </div>
 
-      <div class="glass-card panel" id="txPanel">
+      <div class="glass-card panel">
         <div class="panel-header">
           <h3>Recent Platform Transactions</h3>
         </div>
@@ -196,20 +91,15 @@
     </main>
   </div>
 
+  <script src="/js/layout.js"></script>
   <script>
     async function checkAuth() {
       const res = await fetch('/api/auth/me');
-      if (!res.ok) {
-        window.location.href = '/admin/login';
-        return null;
-      }
+      if (!res.ok) { window.location.href = '/admin/login'; return null; }
       const me = await res.json();
-      if (!['admin', 'superadmin'].includes(me.role)) {
-        window.location.href = '/login';
-        return null;
-      }
-      document.getElementById('adminGreeting').textContent = `Welcome, ${me.name}`;
-      document.getElementById('adminRoleBadge').textContent = `Role: ${me.role.toUpperCase()}`;
+      if (!['admin', 'superadmin'].includes(me.role)) { window.location.href = '/login'; return null; }
+      const hdrName = document.getElementById('headerUserName');
+      if (hdrName) hdrName.textContent = `${me.name} (${me.role.toUpperCase()})`;
       return me;
     }
 
@@ -296,19 +186,7 @@
       loadAll();
     }
 
-    function showSection(sec) {
-      document.querySelectorAll('.nav-item').forEach((el) => el.classList.remove('active'));
-      event.target.classList.add('active');
-      document.getElementById('usersPanel').style.display = sec === 'transactions' ? 'none' : 'block';
-      document.getElementById('txPanel').style.display = sec === 'users' ? 'none' : 'block';
-    }
-
-    async function logout() {
-      await fetch('/api/auth/logout', { method: 'POST' });
-      window.location.href = '/admin/login';
-    }
-
-    checkAuth().then((me) => { if (me) loadAll(); });
+    loadLayoutComponents().then(checkAuth).then((me) => { if (me) loadAll(); });
   </script>
 </body>
 </html>

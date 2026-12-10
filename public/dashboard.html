@@ -6,128 +6,220 @@
   <title>SafiraFx — Dashboard</title>
   <link rel="stylesheet" href="/css/safira.css" />
   <style>
-    .layout {
+    .dash-grid {
       display: grid;
-      grid-template-columns: 230px 1fr;
-      min-height: 100vh;
-    }
-    .sidebar {
-      border-right: 1px solid var(--border-subtle);
-      padding: 22px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background: rgba(10, 10, 14, 0.92);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; }
-    .brand span { font-size: 20px; font-weight: 700; }
-    .nav-item {
-      padding: 11px 14px;
-      border-radius: 12px;
-      color: var(--text-muted);
-      cursor: pointer;
-      margin-bottom: 6px;
-      font-size: 14px;
-    }
-    .nav-item.active {
-      background: linear-gradient(90deg, rgba(212, 175, 55, 0.25), rgba(212, 175, 55, 0.04));
-      color: var(--text-main);
-      border: 1px solid var(--border-gold);
-    }
-    .main { padding: 24px 28px; }
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 22px;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.65fr 1fr;
+      grid-template-columns: 1.75fr 1fr;
       gap: 18px;
       margin-bottom: 18px;
     }
-    .card { padding: 22px; }
-    .balance-val { font-size: 38px; font-weight: 700; margin: 8px 0; }
-    .btn-row { display: flex; gap: 10px; margin-top: 16px; }
-    .market-row {
-      display: flex;
-      justify-content: space-between;
+    .hero-balance {
+      padding: 24px 26px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 85% 80%, rgba(212, 175, 55, 0.25), transparent 55%),
+        linear-gradient(135deg, rgba(24, 24, 30, 0.95), rgba(10, 10, 14, 0.96));
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; }
+    .hero-amount { font-size: 42px; font-weight: 700; letter-spacing: -1px; margin: 8px 0 6px; }
+    .hero-pnl { font-size: 13px; color: var(--green); margin-bottom: 18px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card-pad { padding: 20px 22px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .tf-pills { display: flex; gap: 4px; }
+    .tf-pill {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tf-pill.active {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #111;
+      font-weight: 700;
+    }
+    .market-item {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.9fr;
       align-items: center;
       padding: 10px 0;
       border-bottom: 1px solid var(--border-subtle);
       font-size: 13px;
     }
-    .market-row:last-child { border-bottom: none; }
-    .trade-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
-    .trade-input {
-      width: 100%;
-      padding: 11px 12px;
-      background: var(--bg-input);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      color: var(--text-main);
-      margin-bottom: 12px;
+    .market-item:last-child { border-bottom: none; }
+    .trade-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border-subtle); }
+    .trade-tab {
+      padding: 9px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .trade-tab.active {
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #111;
+    }
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .order-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 12px;
+      width: 150px;
+      text-align: right;
+      outline: none;
+    }
+    .pct-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .pct-btn {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      border-radius: 9px;
+      padding: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pct-btn:hover { border-color: var(--border-gold); color: var(--gold-1); }
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 10px 6px; border-bottom: 1px solid var(--border-subtle); }
     th { color: var(--text-muted); font-weight: 500; }
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .grid-2 { grid-template-columns: 1fr; }
+    @media (max-width: 1024px) {
+      .dash-grid, .bottom-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <aside class="sidebar">
-      <div>
-        <div class="brand">
-          <img src="/assets/logo.jpg" alt="SafiraFx" class="logo-img" />
-          <span>Safira<span class="gold-text">Fx</span></span>
-        </div>
-        <div class="nav-item active">Dashboard</div>
-        <div class="nav-item">Markets</div>
-        <div class="nav-item">Trade</div>
-        <div class="nav-item">Portfolio</div>
-        <div class="nav-item">Transactions</div>
-      </div>
-      <button class="pill-btn" style="width:100%" onclick="logout()">Sign Out</button>
-    </aside>
+  <div class="sf-shell">
+    <div id="sidebarHost"></div>
 
-    <main class="main">
-      <div class="topbar">
-        <div>
-          <p style="color:var(--text-muted);font-size:12px;">Welcome back,</p>
-          <h2 id="userName">Trader</h2>
-        </div>
-        <div style="display:flex;gap:10px;align-items:center;">
-          <button class="pill-btn" onclick="loadDashboard()">Refresh</button>
-        </div>
-      </div>
+    <main class="sf-main">
+      <div id="headerHost"></div>
 
-      <div class="grid-2">
-        <div class="glass-card card">
-          <div style="color:var(--text-muted);font-size:13px;">Total Portfolio Balance</div>
-          <div class="balance-val" id="balanceVal">$0.00</div>
-          <div style="color:var(--green);font-size:13px;" id="pnlVal">+0.00% ($0.00)</div>
-          <div class="btn-row">
-            <button class="gold-btn" style="padding:10px 20px;">Deposit</button>
-            <button class="pill-btn">Withdraw</button>
-            <button class="pill-btn">Transfer</button>
+      <div class="dash-grid">
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- Total Portfolio Balance -->
+          <div class="glass-card hero-balance">
+            <div class="hero-top">
+              <span style="color:var(--text-muted);font-size:13px;">Total Portfolio Balance 👁</span>
+              <select class="pill-btn" style="padding:6px 12px;font-size:12px;">
+                <option>All Accounts</option>
+                <option>Spot Wallet</option>
+                <option>Margin</option>
+              </select>
+            </div>
+            <div class="hero-amount" id="balanceVal">$15,453.05</div>
+            <div class="hero-pnl" id="pnlVal">▲ +12.67% <span style="color:var(--text-muted)">(+$1,735.28)</span></div>
+            <div class="hero-actions">
+              <button class="gold-btn" style="padding:10px 22px;">↓ Deposit</button>
+              <button class="pill-btn">↑ Withdraw</button>
+              <button class="pill-btn">⇄ Transfer</button>
+            </div>
+          </div>
+
+          <!-- Candlestick Chart -->
+          <div class="glass-card card-pad">
+            <div class="card-head">
+              <select id="chartPair" class="pill-btn" style="font-weight:600;">
+                <option value="BTC/USD">₿ BTC/USD</option>
+                <option value="ETH/USD">Ξ ETH/USD</option>
+                <option value="XAU/USD">🪙 XAU/USD</option>
+                <option value="EUR/USD">€ EUR/USD</option>
+              </select>
+              <div class="tf-pills">
+                <button class="tf-pill">1m</button>
+                <button class="tf-pill">5m</button>
+                <button class="tf-pill">15m</button>
+                <button class="tf-pill">1H</button>
+                <button class="tf-pill active">4H</button>
+                <button class="tf-pill">1D</button>
+                <button class="tf-pill">1W</button>
+              </div>
+            </div>
+            <canvas id="candleCanvas" height="220" style="width:100%;display:block;"></canvas>
           </div>
         </div>
 
-        <div class="glass-card card">
-          <h3 style="margin-bottom:12px;font-size:16px;">Market Overview</h3>
-          <div id="marketList"></div>
+        <div style="display:flex;flex-direction:column;gap:18px;">
+          <!-- Market Overview -->
+          <div class="glass-card card-pad">
+            <div class="card-head">
+              <h3 style="font-size:15px;">Market Overview</h3>
+              <span class="pill-btn" style="padding:4px 10px;font-size:11px;">24H ⌄</span>
+            </div>
+            <div id="marketList"></div>
+          </div>
+
+          <!-- Buy / Sell Ticket -->
+          <div class="glass-card card-pad">
+            <div class="trade-tabs">
+              <button class="trade-tab active" id="buyTab" onclick="setSide('Buy')">Buy</button>
+              <button class="trade-tab" id="sellTab" onclick="setSide('Sell')">Sell</button>
+            </div>
+            <div class="order-row">
+              <span style="color:var(--text-muted)">Order Type</span>
+              <select class="order-input" style="text-align:left;">
+                <option>Market</option>
+                <option>Limit</option>
+              </select>
+            </div>
+            <div class="order-row">
+              <span style="color:var(--text-muted)">Amount (USD)</span>
+              <input type="number" id="tradeAmount" class="order-input" value="1000" min="1" oninput="updateEst()" />
+            </div>
+            <div class="pct-row">
+              <button class="pct-btn" onclick="setPct(0.25)">25%</button>
+              <button class="pct-btn" onclick="setPct(0.5)">50%</button>
+              <button class="pct-btn" onclick="setPct(0.75)">75%</button>
+              <button class="pct-btn" onclick="setPct(1)">100%</button>
+            </div>
+            <div class="order-row" style="margin-bottom:16px;">
+              <span style="color:var(--text-muted)">Est. Quantity</span>
+              <strong id="estQty">0.01455 BTC</strong>
+            </div>
+            <button class="gold-btn" style="width:100%;padding:12px;font-size:14px;" id="tradeBtn" onclick="executeTrade()">Buy BTC/USD</button>
+            <div id="tradeMsg" style="font-size:12px;margin-top:8px;text-align:center;"></div>
+          </div>
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="glass-card card">
-          <h3 style="margin-bottom:14px;font-size:16px;">Recent Transactions</h3>
+      <div class="bottom-grid">
+        <!-- Portfolio Performance -->
+        <div class="glass-card card-pad">
+          <div class="card-head">
+            <h3 style="font-size:15px;">Portfolio Performance</h3>
+            <span class="pill-btn" style="padding:4px 10px;font-size:11px;">7D ⌄</span>
+          </div>
+          <div style="font-size:26px;font-weight:700;" id="perfBalance">$15,453.05</div>
+          <div style="font-size:12px;color:var(--green);margin-bottom:10px;" id="perfPnl">▲ +12.67% (+$1,735.28)</div>
+          <canvas id="perfCanvas" height="90" style="width:100%;display:block;"></canvas>
+        </div>
+
+        <!-- Recent Transactions -->
+        <div class="glass-card card-pad">
+          <div class="card-head">
+            <h3 style="font-size:15px;">Recent Transactions</h3>
+            <span class="gold-text" style="font-size:12px;cursor:pointer;">View All →</span>
+          </div>
           <table>
             <thead>
               <tr>
@@ -141,62 +233,132 @@
             <tbody id="txList"></tbody>
           </table>
         </div>
-
-        <div class="glass-card card">
-          <div class="trade-tabs">
-            <button class="gold-btn" id="buyTab" style="padding:10px;" onclick="setSide('Buy')">Buy</button>
-            <button class="pill-btn" id="sellTab" onclick="setSide('Sell')">Sell</button>
-          </div>
-          <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px;">Pair</label>
-          <select id="tradePair" class="trade-input">
-            <option value="BTC/USD">BTC/USD</option>
-            <option value="ETH/USD">ETH/USD</option>
-            <option value="XAU/USD">XAU/USD</option>
-            <option value="EUR/USD">EUR/USD</option>
-          </select>
-          <label style="font-size:12px;color:var(--text-muted);display:block;margin-bottom:6px;">Amount (USD)</label>
-          <input type="number" id="tradeAmount" class="trade-input" value="1000" min="1" />
-          <button class="gold-btn" style="width:100%;padding:12px;" id="tradeBtn" onclick="executeTrade()">Buy BTC/USD</button>
-          <div id="tradeMsg" style="font-size:12px;margin-top:10px;text-align:center;"></div>
-        </div>
       </div>
     </main>
   </div>
 
+  <script src="/js/layout.js"></script>
   <script>
     let side = 'Buy';
+    let userBalance = 15453.05;
+    let marketsData = [];
 
     function setSide(next) {
       side = next;
-      document.getElementById('buyTab').className = side === 'Buy' ? 'gold-btn' : 'pill-btn';
-      document.getElementById('sellTab').className = side === 'Sell' ? 'gold-btn' : 'pill-btn';
-      updateTradeBtn();
+      document.getElementById('buyTab').classList.toggle('active', side === 'Buy');
+      document.getElementById('sellTab').classList.toggle('active', side === 'Sell');
+      updateEst();
     }
 
-    function updateTradeBtn() {
-      const pair = document.getElementById('tradePair').value;
+    function setPct(pct) {
+      document.getElementById('tradeAmount').value = Math.max(1, Math.floor(userBalance * pct));
+      updateEst();
+    }
+
+    function updateEst() {
+      const pair = document.getElementById('chartPair').value;
+      const amt = Number(document.getElementById('tradeAmount').value || 0);
+      const m = marketsData.find((x) => x.symbol === pair) || { price: 68742.30 };
+      const qty = (amt / m.price).toFixed(5);
+      document.getElementById('estQty').textContent = `${qty} ${pair.split('/')[0]}`;
       document.getElementById('tradeBtn').textContent = `${side} ${pair}`;
     }
 
-    document.getElementById('tradePair').addEventListener('change', updateTradeBtn);
+    function drawCandles() {
+      const canvas = document.getElementById('candleCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 640;
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+      for (let y = 30; y < h; y += 40) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const candles = 38;
+      let price = 66200;
+      const step = (w - 60) / candles;
+      for (let i = 0; i < candles; i++) {
+        const open = price;
+        const close = open + (Math.random() - 0.44) * 550;
+        const high = Math.max(open, close) + Math.random() * 280;
+        const low = Math.min(open, close) - Math.random() * 280;
+        price = close;
+
+        const mapY = (p) => h - 25 - ((p - 64800) / 5600) * (h - 50);
+        const x = 14 + i * step;
+        const bull = close >= open;
+        ctx.strokeStyle = bull ? '#f5d77f' : '#8c6a14';
+        ctx.fillStyle = bull ? '#f5d77f' : '#9e7b1b';
+
+        ctx.beginPath();
+        ctx.moveTo(x + 4, mapY(high));
+        ctx.lineTo(x + 4, mapY(low));
+        ctx.stroke();
+
+        const top = Math.min(mapY(open), mapY(close));
+        const bodyH = Math.max(4, Math.abs(mapY(close) - mapY(open)));
+        ctx.fillRect(x, top, 8, bodyH);
+      }
+    }
+
+    function drawPerf() {
+      const canvas = document.getElementById('perfCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = canvas.offsetWidth || 400;
+      const w = canvas.width, h = canvas.height;
+      const pts = [0.65, 0.58, 0.72, 0.62, 0.48, 0.54, 0.36, 0.42, 0.25, 0.14];
+
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(245, 215, 127, 0.38)');
+      grad.addColorStop(1, 'rgba(245, 215, 127, 0)');
+
+      ctx.beginPath();
+      pts.forEach((p, idx) => {
+        const x = (idx / (pts.length - 1)) * w;
+        const y = p * (h - 16) + 8;
+        idx === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#f5d77f';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.lineTo(w, h);
+      ctx.lineTo(0, h);
+      ctx.closePath();
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
 
     async function loadDashboard() {
       const res = await fetch('/api/user/dashboard');
-      if (!res.ok) {
-        window.location.href = '/login';
-        return;
-      }
+      if (!res.ok) { window.location.href = '/login'; return; }
       const data = await res.json();
-      document.getElementById('userName').textContent = data.user.name + ' 👋';
-      document.getElementById('balanceVal').textContent = '$' + Number(data.user.balance).toLocaleString('en-US', { minimumFractionDigits: 2 });
-      document.getElementById('pnlVal').textContent = `▲ +${data.user.pnlPercent}% (+$${Number(data.user.pnlAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })})`;
+      userBalance = Number(data.user.balance);
+      marketsData = data.markets;
+
+      const hdrName = document.getElementById('headerUserName');
+      if (hdrName) hdrName.textContent = `${data.user.name} 👋`;
+
+      const fmt = '$' + userBalance.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      document.getElementById('balanceVal').textContent = fmt;
+      document.getElementById('perfBalance').textContent = fmt;
+
+      const pnlTxt = `▲ +${data.user.pnlPercent}% (+$${Number(data.user.pnlAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })})`;
+      document.getElementById('pnlVal').textContent = pnlTxt;
+      document.getElementById('perfPnl').textContent = pnlTxt;
 
       document.getElementById('marketList').innerHTML = data.markets.map((m) => `
-        <div class="market-row">
+        <div class="market-item">
           <div>
             <strong>${m.symbol}</strong>
             <div style="color:var(--text-muted);font-size:11px;">${m.name}</div>
           </div>
+          <svg width="70" height="24" viewBox="0 0 70 24">
+            <polyline fill="none" stroke="${m.change >= 0 ? '#22c55e' : '#ef4444'}" stroke-width="2"
+              points="${m.change >= 0 ? '0,18 15,14 28,16 42,8 56,10 70,3' : '0,5 15,9 28,7 42,15 56,13 70,20'}" />
+          </svg>
           <div style="text-align:right;">
             <div>$${Number(m.price).toLocaleString('en-US', { minimumFractionDigits: 2 })}</div>
             <div style="font-size:11px;color:${m.change >= 0 ? 'var(--green)' : 'var(--red)'}">
@@ -206,19 +368,23 @@
         </div>
       `).join('');
 
-      document.getElementById('txList').innerHTML = data.transactions.map((t) => `
+      document.getElementById('txList').innerHTML = data.transactions.slice(0, 5).map((t) => `
         <tr>
           <td>${t.date}</td>
           <td>${t.pair}</td>
           <td><span class="badge ${t.type === 'Buy' || t.type === 'Deposit' ? 'badge-green' : 'badge-red'}">${t.type}</span></td>
           <td>$${Number(t.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
-          <td><span class="badge ${t.status === 'Completed' ? 'badge-green' : 'badge-gold'}">${t.status}</span></td>
+          <td><span class="badge ${t.status === 'Completed' ? 'badge-green' : 'badge-gold'}">● ${t.status}</span></td>
         </tr>
       `).join('');
+
+      updateEst();
+      drawCandles();
+      drawPerf();
     }
 
     async function executeTrade() {
-      const pair = document.getElementById('tradePair').value;
+      const pair = document.getElementById('chartPair').value;
       const amount = Number(document.getElementById('tradeAmount').value);
       const msg = document.getElementById('tradeMsg');
       msg.textContent = '';
@@ -239,12 +405,9 @@
       loadDashboard();
     }
 
-    async function logout() {
-      await fetch('/api/auth/logout', { method: 'POST' });
-      window.location.href = '/login';
-    }
+    document.getElementById('chartPair').addEventListener('change', () => { updateEst(); drawCandles(); });
 
-    loadDashboard();
+    loadLayoutComponents().then(loadDashboard);
   </script>
 </body>
 </html>
