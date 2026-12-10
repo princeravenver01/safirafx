@@ -56,6 +56,52 @@ async function initDb() {
       )
     `);
 
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS platform_settings (
+        id INT PRIMARY KEY,
+        progression_days INT NOT NULL DEFAULT 5,
+        max_earning_cap DECIMAL(8, 2) NOT NULL DEFAULT 300.00,
+        min_withdrawal DECIMAL(18, 2) NOT NULL DEFAULT 5.00,
+        gcash_php_rate DECIMAL(10, 2) NOT NULL DEFAULT 58.00,
+        updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+      )
+    `);
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS packages (
+        id VARCHAR(64) PRIMARY KEY,
+        name VARCHAR(120) NOT NULL,
+        price DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+        starting_rate DECIMAL(6, 2) NOT NULL DEFAULT 0.80,
+        max_rate DECIMAL(6, 2) NOT NULL DEFAULT 1.50,
+        days_to_max INT NOT NULL DEFAULT 5,
+        sort_order INT NOT NULL DEFAULT 1,
+        is_popular TINYINT(1) NOT NULL DEFAULT 0,
+        custom_amount_enabled TINYINT(1) NOT NULL DEFAULT 0,
+        min_amount DECIMAL(18, 2) DEFAULT 50.00,
+        max_amount DECIMAL(18, 2) DEFAULT 1000.00,
+        limited_slots_enabled TINYINT(1) NOT NULL DEFAULT 0,
+        max_slots INT DEFAULT 50,
+        displayed_used_slots INT DEFAULT 0,
+        actual_used_slots INT DEFAULT 0,
+        purchase_period_enabled TINYINT(1) NOT NULL DEFAULT 0,
+        start_date VARCHAR(32) DEFAULT NULL,
+        end_date VARCHAR(32) DEFAULT NULL,
+        custom_rules_enabled TINYINT(1) NOT NULL DEFAULT 0,
+        custom_min_withdrawal DECIMAL(18, 2) DEFAULT 5.00,
+        custom_max_cap DECIMAL(8, 2) DEFAULT 300.00,
+        status ENUM('active', 'inactive') NOT NULL DEFAULT 'active',
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
+
+    const [[{ settingsCount }]] = await conn.query('SELECT COUNT(*) AS settingsCount FROM platform_settings');
+    if (settingsCount === 0) {
+      await conn.query(
+        'INSERT INTO platform_settings (id, progression_days, max_earning_cap, min_withdrawal, gcash_php_rate) VALUES (1, 5, 300.00, 5.00, 58.00)'
+      );
+    }
+
     const [[{ userCount }]] = await conn.query('SELECT COUNT(*) AS userCount FROM users');
     if (userCount === 0) {
       const hash = (pw) => bcrypt.hashSync(pw, 10);

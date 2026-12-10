@@ -110,4 +110,72 @@ router.patch('/transactions/:id', async (req, res) => {
   }
 });
 
+router.get('/settings', async (req, res) => {
+  try {
+    const [[row]] = await pool.query('SELECT * FROM platform_settings WHERE id = 1 LIMIT 1');
+    res.json({ settings: row });
+  } catch (err) {
+    res.status(500).json({ error: 'Database error' });
+  }
+});
+
+router.put('/settings', async (req, res) => {
+  try {
+    const { progression_days, max_earning_cap, min_withdrawal, gcash_php_rate } = req.body || {};
+    await pool.query(
+      `UPDATE platform_settings SET progression_days = ?, max_earning_cap = ?, min_withdrawal = ?, gcash_php_rate = ? WHERE id = 1`,
+      [Number(progression_days || 5), Number(max_earning_cap || 300), Number(min_withdrawal || 5), Number(gcash_php_rate || 58)]
+    );
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: 'Database error' });
+  }
+});
+
+router.get('/packages', async (req, res) => {
+  try {
+    const [rows] = await pool.query('SELECT * FROM packages ORDER BY sort_order ASC, created_at DESC');
+    res.json({ packages: rows });
+  } catch (err) {
+    res.status(500).json({ error: 'Database error' });
+  }
+});
+
+router.post('/packages', async (req, res) => {
+  try {
+    const b = req.body || {};
+    if (!b.name) return res.status(400).json({ error: 'Package name is required' });
+    const id = 'pkg_' + Date.now();
+    await pool.query(
+      `INSERT INTO packages (
+        id, name, price, starting_rate, max_rate, days_to_max, sort_order, is_popular,
+        custom_amount_enabled, min_amount, max_amount,
+        limited_slots_enabled, max_slots, displayed_used_slots,
+        purchase_period_enabled, start_date, end_date,
+        custom_rules_enabled, custom_min_withdrawal, custom_max_cap
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        id, String(b.name).trim(), Number(b.price || 0), Number(b.starting_rate || 0.8), Number(b.max_rate || 1.5),
+        Number(b.days_to_max || 5), Number(b.sort_order || 1), b.is_popular ? 1 : 0,
+        b.custom_amount_enabled ? 1 : 0, Number(b.min_amount || 50), Number(b.max_amount || 1000),
+        b.limited_slots_enabled ? 1 : 0, Number(b.max_slots || 50), Number(b.displayed_used_slots || 0),
+        b.purchase_period_enabled ? 1 : 0, b.start_date || null, b.end_date || null,
+        b.custom_rules_enabled ? 1 : 0, Number(b.custom_min_withdrawal || 5), Number(b.custom_max_cap || 300)
+      ]
+    );
+    res.status(201).json({ ok: true, id });
+  } catch (err) {
+    res.status(500).json({ error: 'Database error' });
+  }
+});
+
+router.delete('/packages/:id', async (req, res) => {
+  try {
+    await pool.query('DELETE FROM packages WHERE id = ?', [req.params.id]);
+    res.json({ ok: true });
+  } catch (err) {
+    res.status(500).json({ error: 'Database error' });
+  }
+});
+
 module.exports = router;
