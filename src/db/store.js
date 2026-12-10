@@ -1,127 +1,103 @@
-const fs = require('fs');
-const path = require('path');
+const mysql = require('mysql2/promise');
 const bcrypt = require('bcryptjs');
 
-const DB_PATH = path.join(__dirname, '..', '..', 'data', 'db.json');
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || '127.0.0.1',
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'safirafx',
+  waitForConnections: true,
+  connectionLimit: 10,
+  queueLimit: 0
+});
 
-function createInitialData() {
-  const hash = (pw) => bcrypt.hashSync(pw, 10);
-  return {
-    users: [
-      {
-        id: 'u_super_1',
-        name: 'System Root',
-        email: 'superadmin@safirafx.com',
-        passwordHash: hash('SuperSafira@2026!'),
-        role: 'superadmin',
-        status: 'active',
-        balance: 0,
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: 'u_admin_1',
-        name: 'Safira Admin',
-        email: 'admin@safirafx.com',
-        passwordHash: hash('AdminSafira@2026!'),
-        role: 'admin',
-        status: 'active',
-        balance: 0,
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: 'u_trader_1',
-        name: 'Mainul',
-        email: 'mainul@safirafx.com',
-        passwordHash: hash('UserSafira@2026!'),
-        role: 'user',
-        status: 'active',
-        balance: 15453.05,
-        pnlPercent: 12.67,
-        pnlAmount: 1735.28,
-        createdAt: new Date().toISOString()
-      },
-      {
-        id: 'u_trader_2',
-        name: 'Elena Vance',
-        email: 'elena@safirafx.com',
-        passwordHash: hash('UserSafira@2026!'),
-        role: 'user',
-        status: 'active',
-        balance: 28910.40,
-        pnlPercent: 18.42,
-        pnlAmount: 4501.10,
-        createdAt: new Date().toISOString()
-      }
-    ],
-    transactions: [
-      {
-        id: 'tx_1001',
-        userId: 'u_trader_1',
-        userName: 'Mainul',
-        pair: 'BTC/USD',
-        type: 'Buy',
-        amount: 1000.00,
-        quantity: '0.01455 BTC',
-        status: 'Completed',
-        date: 'Jan 10, 2025 14:28'
-      },
-      {
-        id: 'tx_1002',
-        userId: 'u_trader_1',
-        userName: 'Mainul',
-        pair: 'ETH/USD',
-        type: 'Buy',
-        amount: 2100.00,
-        quantity: '0.5979 ETH',
-        status: 'Completed',
-        date: 'Jan 10, 2025 11:15'
-      },
-      {
-        id: 'tx_1003',
-        userId: 'u_trader_1',
-        userName: 'Mainul',
-        pair: 'XAU/USD',
-        type: 'Sell',
-        amount: 500.00,
-        quantity: '0.2098 XAU',
-        status: 'Completed',
-        date: 'Jan 09, 2025 18:46'
-      },
-      {
-        id: 'tx_1004',
-        userId: 'u_trader_2',
-        userName: 'Elena Vance',
-        pair: 'BTC/USD',
-        type: 'Deposit',
-        amount: 5000.00,
-        quantity: '5,000.00 USD',
-        status: 'Pending',
-        date: 'Jan 10, 2025 15:10'
-      }
-    ],
-    markets: [
-      { symbol: 'BTC/USD', name: 'Bitcoin', price: 68742.30, change: 2.94 },
-      { symbol: 'ETH/USD', name: 'Ethereum', price: 3512.16, change: 3.27 },
-      { symbol: 'XAU/USD', name: 'Gold', price: 2382.90, change: 0.68 },
-      { symbol: 'EUR/USD', name: 'Euro / Dollar', price: 1.0874, change: -0.24 }
-    ]
-  };
-}
+async function initDb() {
+  const conn = await pool.getConnection();
+  try {
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS users (
+        id VARCHAR(64) PRIMARY KEY,
+        name VARCHAR(120) NOT NULL,
+        email VARCHAR(190) NOT NULL UNIQUE,
+        password_hash VARCHAR(255) NOT NULL,
+        role ENUM('superadmin', 'admin', 'user') NOT NULL DEFAULT 'user',
+        status ENUM('active', 'suspended') NOT NULL DEFAULT 'active',
+        balance DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+        pnl_percent DECIMAL(8, 2) NOT NULL DEFAULT 0.00,
+        pnl_amount DECIMAL(18, 2) NOT NULL DEFAULT 0.00,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      )
+    `);
 
-function readDb() {
-  if (!fs.existsSync(DB_PATH)) {
-    const initial = createInitialData();
-    fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-    fs.writeFileSync(DB_PATH, JSON.stringify(initial, null, 2));
-    return initial;
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS markets (
+        symbol VARCHAR(32) PRIMARY KEY,
+        name VARCHAR(80) NOT NULL,
+        price DECIMAL(18, 4) NOT NULL,
+        change_pct DECIMAL(8, 2) NOT NULL
+      )
+    `);
+
+    await conn.query(`
+      CREATE TABLE IF NOT EXISTS transactions (
+        id VARCHAR(64) PRIMARY KEY,
+        user_id VARCHAR(64) NOT NULL,
+        user_name VARCHAR(120) NOT NULL,
+        pair VARCHAR(32) NOT NULL,
+        type ENUM('Buy', 'Sell', 'Deposit', 'Withdraw', 'Transfer') NOT NULL,
+        amount DECIMAL(18, 2) NOT NULL,
+        quantity VARCHAR(64) NOT NULL,
+        status ENUM('Completed', 'Pending', 'Rejected') NOT NULL DEFAULT 'Completed',
+        date_label VARCHAR(64) NOT NULL,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+        INDEX idx_tx_user (user_id),
+        CONSTRAINT fk_tx_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+      )
+    `);
+
+    const [[{ userCount }]] = await conn.query('SELECT COUNT(*) AS userCount FROM users');
+    if (userCount === 0) {
+      const hash = (pw) => bcrypt.hashSync(pw, 10);
+      await conn.query(
+        `INSERT INTO users (id, name, email, password_hash, role, status, balance, pnl_percent, pnl_amount) VALUES
+         ('u_super_1', 'System Root', 'superadmin@safirafx.com', ?, 'superadmin', 'active', 0.00, 0.00, 0.00),
+         ('u_admin_1', 'Safira Admin', 'admin@safirafx.com', ?, 'admin', 'active', 0.00, 0.00, 0.00),
+         ('u_trader_1', 'Mainul', 'mainul@safirafx.com', ?, 'user', 'active', 15453.05, 12.67, 1735.28),
+         ('u_trader_2', 'Elena Vance', 'elena@safirafx.com', ?, 'user', 'active', 28910.40, 18.42, 4501.10)`,
+        [
+          hash('SuperSafira@2026!'),
+          hash('AdminSafira@2026!'),
+          hash('UserSafira@2026!'),
+          hash('UserSafira@2026!')
+        ]
+      );
+    }
+
+    const [[{ marketCount }]] = await conn.query('SELECT COUNT(*) AS marketCount FROM markets');
+    if (marketCount === 0) {
+      await conn.query(`
+        INSERT INTO markets (symbol, name, price, change_pct) VALUES
+        ('BTC/USD', 'Bitcoin', 68742.3000, 2.94),
+        ('ETH/USD', 'Ethereum', 3512.1600, 3.27),
+        ('XAU/USD', 'Gold', 2382.9000, 0.68),
+        ('EUR/USD', 'Euro / Dollar', 1.0874, -0.24)
+      `);
+    }
+
+    const [[{ txCount }]] = await conn.query('SELECT COUNT(*) AS txCount FROM transactions');
+    if (txCount === 0) {
+      await conn.query(`
+        INSERT INTO transactions (id, user_id, user_name, pair, type, amount, quantity, status, date_label) VALUES
+        ('tx_1001', 'u_trader_1', 'Mainul', 'BTC/USD', 'Buy', 1000.00, '0.01455 BTC', 'Completed', 'Jan 10, 2025 14:28'),
+        ('tx_1002', 'u_trader_1', 'Mainul', 'ETH/USD', 'Buy', 2100.00, '0.5979 ETH', 'Completed', 'Jan 10, 2025 11:15'),
+        ('tx_1003', 'u_trader_1', 'Mainul', 'XAU/USD', 'Sell', 500.00, '0.2098 XAU', 'Completed', 'Jan 09, 2025 18:46'),
+        ('tx_1004', 'u_trader_2', 'Elena Vance', 'BTC/USD', 'Deposit', 5000.00, '5,000.00 USD', 'Pending', 'Jan 10, 2025 15:10')
+      `);
+    }
+  } finally {
+    conn.release();
   }
-  return JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
 }
 
-function writeDb(data) {
-  const tmpPath = DB_PATH + '.tmp';
-  fs.writeFileSync(tmpPath, JSON.stringify(data, null, 2));
-  fs.renameSync(tmpPath, DB_PATH);
-}
-
-module.exports = { readDb, writeDb };
+module.exports = { pool, initDb };
