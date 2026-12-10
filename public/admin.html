@@ -5,101 +5,180 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SafiraFx — Admin Console</title>
   <link rel="stylesheet" href="/css/safira.css" />
-  <style>
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-    .stat-card { padding: 20px; }
-    .stat-label { color: var(--text-muted); font-size: 12px; margin-bottom: 8px; }
-    .stat-value { font-size: 26px; font-weight: 700; }
-    .panel { padding: 22px; margin-bottom: 20px; }
-    .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--border-subtle); }
-    th { color: var(--text-muted); font-weight: 500; }
-    .actions { display: flex; gap: 8px; }
-  </style>
 </head>
 <body>
-  <div class="sf-shell">
-    <div id="sidebarHost"></div>
+  <div class="sf-page">
+    <div id="headerHost"></div>
 
-    <main class="sf-main">
-      <div id="headerHost"></div>
+    <section class="sf-hero">
+      <div>
+        <div class="sf-status-pill">● Live &bull; Platform Operations Active</div>
+        <h1 id="adminGreeting">Good evening, Safira Admin.</h1>
+        <p>Monitor platform AUM, manage trader balances, and approve pending deposits from one unified console.</p>
+      </div>
+      <div class="sf-hero-actions">
+        <button class="pill-btn" onclick="loadAll()">↻ Refresh</button>
+        <a href="/dashboard" class="gold-btn" style="text-decoration:none;">View Trader UI ↗</a>
+      </div>
+    </section>
 
-      <div class="stats-grid">
-        <div class="glass-card stat-card">
-          <div class="stat-label">Total Traders</div>
-          <div class="stat-value" id="statUsers">0</div>
+    <section class="sf-grid-3">
+      <div class="glass-card sf-card">
+        <div class="sf-card-top">
+          <span>Total Platform AUM</span>
+          <span class="pill-btn" style="padding:4px 10px;font-size:11px;">This week ⌄</span>
         </div>
-        <div class="glass-card stat-card">
-          <div class="stat-label">Total Platform AUM</div>
-          <div class="stat-value gold-text" id="statAum">$0.00</div>
-        </div>
-        <div class="glass-card stat-card">
-          <div class="stat-label">Pending Approvals</div>
-          <div class="stat-value" id="statPending">0</div>
-        </div>
-        <div class="glass-card stat-card">
-          <div class="stat-label">Total Transactions</div>
-          <div class="stat-value" id="statTx">0</div>
-        </div>
+        <div class="sf-big-num gold-text" id="statAum">$0.00</div>
+        <div class="sf-delta">↗ +5.1% vs last week</div>
+        <canvas id="aumChart" height="72" style="width:100%;display:block;"></canvas>
       </div>
 
-      <div class="glass-card panel">
-        <div class="panel-header">
-          <h3>User Management</h3>
-          <button class="pill-btn" onclick="loadAll()">Refresh</button>
+      <div class="glass-card sf-card">
+        <div class="sf-card-top">
+          <span>Total Transactions</span>
+          <span class="pill-btn" style="padding:4px 10px;font-size:11px;">Today ⌄</span>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Balance (USD)</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="usersTable"></tbody>
-        </table>
+        <div class="sf-big-num" id="statTx">0</div>
+        <div class="sf-delta" id="statPendingLabel">0 pending approvals</div>
+        <canvas id="dotChart" height="72" style="width:100%;display:block;"></canvas>
       </div>
 
-      <div class="glass-card panel">
-        <div class="panel-header">
-          <h3>Recent Platform Transactions</h3>
+      <div class="glass-card sf-card sf-insight-card">
+        <div class="sf-card-top">
+          <span class="badge badge-gold">✨ Safira Insight</span>
         </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Date</th>
-              <th>Trader</th>
-              <th>Pair</th>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Status</th>
-              <th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="txTable"></tbody>
-        </table>
+        <h3 style="font-size:18px;line-height:1.35;margin-bottom:6px;">Platform liquidity is healthy.</h3>
+        <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">Active traders and deposit volume are trending upward across all pairs.</p>
+        <div class="sf-mini-boxes">
+          <div class="sf-mini-box">
+            <span>Total Traders</span>
+            <strong id="statUsers">0</strong>
+          </div>
+          <div class="sf-mini-box">
+            <span>Pending</span>
+            <strong id="statPending">0</strong>
+          </div>
+        </div>
+        <button class="gold-btn" style="width:100%;" onclick="loadAll()">Sync Live Data ↗</button>
       </div>
-    </main>
+    </section>
+
+    <section class="sf-grid-2">
+      <div class="glass-card sf-card">
+        <div class="sf-card-top">
+          <strong style="color:var(--text-main);font-size:15px;">Capital Allocation</strong>
+          <span style="font-size:12px;">By Trader</span>
+        </div>
+        <div id="allocationList"></div>
+      </div>
+
+      <div class="glass-card sf-card">
+        <div class="sf-card-top">
+          <strong style="color:var(--text-main);font-size:15px;" id="tableTitle">User Management</strong>
+          <div style="display:flex;gap:6px;">
+            <button class="pill-btn" style="padding:5px 12px;font-size:12px;" onclick="switchTable('users')">Users</button>
+            <button class="pill-btn" style="padding:5px 12px;font-size:12px;" onclick="switchTable('transactions')">Transactions</button>
+          </div>
+        </div>
+
+        <div id="usersWrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Balance</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable"></tbody>
+          </table>
+        </div>
+
+        <div id="txWrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Trader</th>
+                <th>Pair</th>
+                <th>Type</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="txTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="/js/layout.js"></script>
   <script>
+    const adminNav = [
+      { id: 'overview', label: 'Overview' },
+      { id: 'users', label: 'Users' },
+      { id: 'transactions', label: 'Transactions' },
+      { id: 'analytics', label: 'Analytics' }
+    ];
+
+    function switchTable(tab) {
+      const showTx = tab === 'transactions';
+      document.getElementById('usersWrap').style.display = showTx ? 'none' : 'block';
+      document.getElementById('txWrap').style.display = showTx ? 'block' : 'none';
+      document.getElementById('tableTitle').textContent = showTx ? 'Platform Transactions' : 'User Management';
+    }
+
+    function drawMiniArea() {
+      const c = document.getElementById('aumChart');
+      const ctx = c.getContext('2d');
+      c.width = c.offsetWidth || 320;
+      const w = c.width, h = c.height;
+      const pts = [0.75, 0.72, 0.76, 0.62, 0.50, 0.38, 0.18];
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+      grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
+      ctx.beginPath();
+      pts.forEach((p, i) => {
+        const x = (i / (pts.length - 1)) * w;
+        const y = p * (h - 14) + 6;
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#f5d77f';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
+      ctx.fillStyle = grad; ctx.fill();
+    }
+
+    function drawDotMatrix() {
+      const c = document.getElementById('dotChart');
+      const ctx = c.getContext('2d');
+      c.width = c.offsetWidth || 320;
+      const cols = 16, rows = 5;
+      const heights = [4, 3, 2, 3, 2, 1, 2, 1, 2, 3, 4, 5, 3, 2, 1, 2];
+      const gapX = c.width / cols;
+      for (let col = 0; col < cols; col++) {
+        for (let row = 0; row < rows; row++) {
+          const active = (rows - row) <= heights[col];
+          ctx.fillStyle = active ? '#d4af37' : 'rgba(255,255,255,0.08)';
+          ctx.beginPath();
+          ctx.arc(col * gapX + 8, row * 13 + 8, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
     async function checkAuth() {
       const res = await fetch('/api/auth/me');
       if (!res.ok) { window.location.href = '/admin/login'; return null; }
       const me = await res.json();
       if (!['admin', 'superadmin'].includes(me.role)) { window.location.href = '/login'; return null; }
-      const hdrName = document.getElementById('headerUserName');
-      if (hdrName) hdrName.textContent = `${me.name} (${me.role.toUpperCase()})`;
+      document.getElementById('adminGreeting').textContent = `Good evening, ${me.name}.`;
       return me;
     }
 
@@ -115,11 +194,27 @@
         document.getElementById('statUsers').textContent = s.totalUsers;
         document.getElementById('statAum').textContent = '$' + Number(s.totalAum).toLocaleString('en-US', { minimumFractionDigits: 2 });
         document.getElementById('statPending').textContent = s.pendingTransactions;
+        document.getElementById('statPendingLabel').textContent = `${s.pendingTransactions} pending approvals`;
         document.getElementById('statTx').textContent = s.totalTransactions;
       }
 
       if (usersRes.ok) {
         const { users } = await usersRes.json();
+        const traders = users.filter((u) => u.role === 'user');
+        const total = traders.reduce((sum, u) => sum + Number(u.balance || 0), 0) || 1;
+
+        document.getElementById('allocationList').innerHTML = traders.map((u) => {
+          const pct = Math.round((Number(u.balance || 0) / total) * 100);
+          const bars = Math.round((pct / 100) * 14);
+          return `
+            <div class="seg-row">
+              <div><strong>${u.name}</strong><div style="font-size:11px;color:var(--text-muted);">$${Number(u.balance || 0).toLocaleString()}</div></div>
+              <div class="seg-bars">${Array.from({ length: 14 }, (_, i) => `<span class="seg-bar ${i < bars ? 'on' : ''}"></span>`).join('')}</div>
+              <strong style="text-align:right;">${pct}%</strong>
+            </div>
+          `;
+        }).join('');
+
         document.getElementById('usersTable').innerHTML = users.map((u) => `
           <tr>
             <td>${u.name}</td>
@@ -127,9 +222,9 @@
             <td><span class="badge badge-gold">${u.role}</span></td>
             <td>$${Number(u.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
             <td><span class="badge ${u.status === 'active' ? 'badge-green' : 'badge-red'}">${u.status}</span></td>
-            <td class="actions">
-              <button class="pill-btn" onclick="editBalance('${u.id}', ${u.balance || 0})">Edit Balance</button>
-              <button class="pill-btn" onclick="toggleStatus('${u.id}', '${u.status}')">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
+            <td style="display:flex;gap:6px;">
+              <button class="pill-btn" style="padding:4px 10px;font-size:11px;" onclick="editBalance('${u.id}', ${u.balance || 0})">Balance</button>
+              <button class="pill-btn" style="padding:4px 10px;font-size:11px;" onclick="toggleStatus('${u.id}', '${u.status}')">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
             </td>
           </tr>
         `).join('');
@@ -145,15 +240,17 @@
             <td><span class="badge ${t.type === 'Buy' || t.type === 'Deposit' ? 'badge-green' : 'badge-red'}">${t.type}</span></td>
             <td>$${Number(t.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
             <td><span class="badge ${t.status === 'Completed' ? 'badge-green' : t.status === 'Pending' ? 'badge-gold' : 'badge-red'}">${t.status}</span></td>
-            <td class="actions">
-              ${t.status === 'Pending' ? `
-                <button class="pill-btn" onclick="updateTx('${t.id}', 'Completed')">Approve</button>
-                <button class="pill-btn" onclick="updateTx('${t.id}', 'Rejected')">Reject</button>
-              ` : '<span style="color:var(--text-muted)">—</span>'}
+            <td>
+              ${t.status === 'Pending'
+                ? `<button class="pill-btn" style="padding:4px 10px;font-size:11px;" onclick="updateTx('${t.id}', 'Completed')">Approve</button>`
+                : '—'}
             </td>
           </tr>
         `).join('');
       }
+
+      drawMiniArea();
+      drawDotMatrix();
     }
 
     async function editBalance(id, current) {
@@ -186,7 +283,9 @@
       loadAll();
     }
 
-    loadLayoutComponents().then(checkAuth).then((me) => { if (me) loadAll(); });
+    loadHeader(adminNav, (tab) => {
+      if (tab === 'users' || tab === 'transactions') switchTable(tab);
+    }).then(checkAuth).then((me) => { if (me) loadAll(); });
   </script>
 </body>
 </html>

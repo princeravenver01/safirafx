@@ -1,25 +1,20 @@
-<header class="sf-header">
-  <div class="sf-greeting">
-    <div class="sf-greeting-sub">Welcome back,</div>
-    <h1 class="sf-greeting-name" id="headerUserName">Mainul 👋</h1>
+<header class="sf-topnav">
+  <div class="sf-brand">
+    <img src="/assets/logo.jpg" alt="SafiraFx" class="sf-logo" />
+    <span class="sf-brand-text">Safira<span class="gold-text">Fx</span></span>
   </div>
 
-  <div class="sf-top-pills" id="headerTopPills">
-    <button class="sf-top-pill active" data-tab="overview">Overview</button>
-    <button class="sf-top-pill" data-tab="markets">Markets</button>
-    <button class="sf-top-pill" data-tab="trade">Trade</button>
-    <button class="sf-top-pill" data-tab="portfolio">Portfolio</button>
-    <button class="sf-top-pill" data-tab="analytics">Analytics</button>
-  </div>
+  <nav class="sf-top-pills" id="headerNav">
+    <!-- Populated by layout.js based on Admin vs User -->
+  </nav>
 
   <div class="sf-header-actions">
     <div class="sf-search-box">
       <span>🔍</span>
-      <input type="text" placeholder="Search markets, assets..." id="globalSearch" />
-      <kbd>⌘ K</kbd>
+      <input type="text" placeholder="Search..." id="globalSearch" />
     </div>
     <button class="sf-bell-btn" title="Notifications">🔔</button>
-    <div class="sf-avatar-pill" onclick="logout()" title="Click to Sign Out">
+    <div class="sf-avatar-pill" onclick="logout()" title="Sign Out">
       <img src="/assets/logo.jpg" alt="Avatar" />
     </div>
   </div>

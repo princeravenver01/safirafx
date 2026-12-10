@@ -1,26 +1,26 @@
-async function loadLayoutComponents() {
-  const [sidebarRes, headerRes] = await Promise.all([
-    fetch('/components/sidebar.html'),
-    fetch('/components/header.html')
-  ]);
-
-  const sidebarHost = document.getElementById('sidebarHost');
+async function loadHeader(navItems, onNavClick) {
   const headerHost = document.getElementById('headerHost');
+  if (!headerHost) return;
 
-  if (sidebarHost && sidebarRes.ok) {
-    sidebarHost.innerHTML = await sidebarRes.text();
-  }
-  if (headerHost && headerRes.ok) {
-    headerHost.innerHTML = await headerRes.text();
+  const res = await fetch('/components/header.html');
+  if (res.ok) {
+    headerHost.innerHTML = await res.text();
   }
 
-  document.querySelectorAll('.sf-nav-item, .sf-top-pill').forEach((el) => {
-    el.addEventListener('click', () => {
-      const group = el.classList.contains('sf-nav-item') ? '.sf-nav-item' : '.sf-top-pill';
-      document.querySelectorAll(group).forEach((item) => item.classList.remove('active'));
-      el.classList.add('active');
+  const nav = document.getElementById('headerNav');
+  if (nav && Array.isArray(navItems)) {
+    nav.innerHTML = navItems
+      .map((item, idx) => `<button class="sf-top-pill ${idx === 0 ? 'active' : ''}" data-tab="${item.id}">${item.label}</button>`)
+      .join('');
+
+    nav.querySelectorAll('.sf-top-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        nav.querySelectorAll('.sf-top-pill').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (onNavClick) onNavClick(btn.dataset.tab);
+      });
     });
-  });
+  }
 }
 
 async function logout() {
