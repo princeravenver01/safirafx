@@ -48,9 +48,8 @@ body {
   flex-wrap: wrap;
 }
 
-.sf-brand { display: flex; align-items: center; gap: 10px; color: #fff; }
-.sf-logo { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(245, 215, 127, 0.5); }
-.sf-brand-text { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
+.sf-brand { display: flex; align-items: center; }
+.sf-logo { height: 42px; width: auto; object-fit: contain; border: none; background: transparent; }
 .gold-text { color: var(--gold-1); }
 
 .sf-top-pills {

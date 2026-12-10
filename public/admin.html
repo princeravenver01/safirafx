@@ -85,10 +85,16 @@
       <div class="sf-card">
         <div class="sf-card-top">
           <span id="tableTitle">User Management</span>
-          <div class="sf-filter-pills">
+          <div class="sf-filter-pills" id="subFilterPills">
             <button class="sf-filter-pill active" id="pillUsers" onclick="switchTable('users')">Users</button>
             <button class="sf-filter-pill" id="pillTx" onclick="switchTable('transactions')">Transactions</button>
           </div>
+        </div>
+        <div class="sf-filter-pills" id="withdrawalSubTabs" style="display:none;margin-bottom:14px;flex-wrap:wrap;">
+          <button class="sf-filter-pill active" onclick="selectWithdrawalType('Daily Rewards', this)">Daily Rewards</button>
+          <button class="sf-filter-pill" onclick="selectWithdrawalType('Introducing Bonus', this)">Introducing Bonus</button>
+          <button class="sf-filter-pill" onclick="selectWithdrawalType('Indirect Bonus', this)">Indirect Bonus</button>
+          <button class="sf-filter-pill" onclick="selectWithdrawalType('Equity Credits', this)">Equity Credits</button>
         </div>
 
         <div id="usersWrap">
@@ -131,16 +137,34 @@
   <script>
     const adminNav = [
       { id: 'overview', label: 'Overview' },
+      { id: 'package-manager', label: 'Package Manager' },
       { id: 'users', label: 'Users' },
-      { id: 'transactions', label: 'Transactions' },
-      { id: 'analytics', label: 'Analytics' }
+      { id: 'user-packages', label: 'User Packages' },
+      { id: 'withdrawal-requests', label: 'Withdrawal Requests' }
     ];
 
+    function selectWithdrawalType(label, btn) {
+      document.querySelectorAll('#withdrawalSubTabs .sf-filter-pill').forEach((b) => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('tableTitle').textContent = `Withdrawal Requests — ${label}`;
+    }
+
     function switchTable(tab) {
-      const showTx = tab === 'transactions';
+      const showTx = tab === 'transactions' || tab === 'withdrawal-requests';
       document.getElementById('usersWrap').style.display = showTx ? 'none' : 'block';
       document.getElementById('txWrap').style.display = showTx ? 'block' : 'none';
-      document.getElementById('tableTitle').textContent = showTx ? 'Platform Transactions' : 'User Management';
+      document.getElementById('withdrawalSubTabs').style.display = tab === 'withdrawal-requests' ? 'flex' : 'none';
+
+      if (tab === 'package-manager') {
+        document.getElementById('tableTitle').textContent = 'Package Manager';
+      } else if (tab === 'user-packages') {
+        document.getElementById('tableTitle').textContent = 'User Packages';
+      } else if (tab === 'withdrawal-requests') {
+        document.getElementById('tableTitle').textContent = 'Withdrawal Requests — Daily Rewards';
+      } else {
+        document.getElementById('tableTitle').textContent = showTx ? 'Platform Transactions' : 'User Management';
+      }
+
       document.getElementById('pillUsers').classList.toggle('active', !showTx);
       document.getElementById('pillTx').classList.toggle('active', showTx);
     }
@@ -297,7 +321,7 @@
     }
 
     loadHeader(adminNav, (tab) => {
-      if (tab === 'users' || tab === 'transactions') switchTable(tab);
+      switchTable(tab);
     }).then(checkAuth).then((me) => { if (me) loadAll(); });
   </script>
 </body>
