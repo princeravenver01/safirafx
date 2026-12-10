@@ -1,129 +1,83 @@
 :root {
-  --bg-main: #070709;
-  --bg-card: rgba(18, 18, 22, 0.9);
-  --bg-input: rgba(255, 255, 255, 0.05);
-  --border-gold: rgba(212, 175, 55, 0.28);
-  --border-subtle: rgba(255, 255, 255, 0.09);
+  --bg-page: #f4f5f7;
+  --bg-card: #ffffff;
+  --bg-frosted: rgba(255, 255, 255, 0.92);
   --gold-1: #f5d77f;
   --gold-2: #d4af37;
   --gold-3: #8c6a14;
-  --text-main: #f5f5f7;
-  --text-muted: #9898a6;
-  --green: #22c55e;
-  --red: #ef4444;
+  --gold-dark: #1c1608;
+  --text-dark: #111827;
+  --text-muted: #6b7280;
+  --border-light: rgba(17, 24, 39, 0.08);
+  --green: #16a34a;
+  --red: #dc2626;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background:
-    radial-gradient(ellipse 90% 420px at 50% 0%, rgba(212, 175, 55, 0.22), rgba(140, 106, 20, 0.08) 45%, transparent 75%),
-    var(--bg-main);
-  color: var(--text-main);
+  background: var(--bg-page);
+  color: var(--text-dark);
   min-height: 100vh;
 }
 
-.gold-text {
-  background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Top Gold-Obsidian Hero Band (exact Fluxa proportion) */
+.sf-hero-bg {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.55), transparent 48%),
+    radial-gradient(circle at 15% 10%, rgba(140, 106, 20, 0.35), transparent 45%),
+    linear-gradient(135deg, #0b0a08 0%, #1e180b 52%, #4a3810 100%);
+  color: #ffffff;
+  padding: 18px 0 130px;
 }
 
-.gold-btn {
-  background: linear-gradient(135deg, #f7df94, #d4af37 55%, #9f7919);
-  color: #111;
-  font-weight: 600;
-  border: none;
-  border-radius: 999px;
-  padding: 9px 18px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: transform 0.15s ease, box-shadow 0.2s ease;
-  box-shadow: 0 4px 18px rgba(212, 175, 55, 0.28);
-}
-
-.gold-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(212, 175, 55, 0.42); }
-
-.pill-btn {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-main);
-  border-radius: 999px;
-  padding: 8px 16px;
-  cursor: pointer;
-  font-size: 13px;
-  transition: all 0.15s ease;
-}
-
-.pill-btn:hover { border-color: var(--border-gold); background: rgba(212, 175, 55, 0.12); }
-
-.glass-card {
-  background: linear-gradient(180deg, rgba(22, 22, 27, 0.94), rgba(13, 13, 17, 0.94));
-  border: 1px solid var(--border-gold);
-  border-radius: 22px;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(245, 215, 127, 0.12);
-}
-
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.badge-green { background: rgba(34, 197, 94, 0.15); color: var(--green); }
-.badge-red { background: rgba(239, 68, 68, 0.15); color: var(--red); }
-.badge-gold { background: rgba(212, 175, 55, 0.18); color: var(--gold-1); }
-
-/* Top-Nav Container */
-.sf-page {
-  max-width: 1280px;
+.sf-container {
+  max-width: 1260px;
   margin: 0 auto;
-  padding: 18px 28px 40px;
+  padding: 0 28px;
 }
 
+/* Top Nav */
 .sf-topnav {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  margin-bottom: 28px;
+  margin-bottom: 32px;
   flex-wrap: wrap;
 }
 
-.sf-brand { display: flex; align-items: center; gap: 10px; }
-.sf-logo { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border-gold); }
-.sf-brand-text { font-size: 20px; font-weight: 700; letter-spacing: -0.4px; }
+.sf-brand { display: flex; align-items: center; gap: 10px; color: #fff; }
+.sf-logo { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; border: 1px solid rgba(245, 215, 127, 0.5); }
+.sf-brand-text { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; }
+.gold-text { color: var(--gold-1); }
 
 .sf-top-pills {
   display: flex;
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 999px;
+  backdrop-filter: blur(10px);
 }
 
 .sf-top-pill {
   background: transparent;
   border: none;
-  color: var(--text-muted);
-  padding: 8px 16px;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 7px 15px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
 }
 
 .sf-top-pill.active {
-  background: linear-gradient(135deg, #f7df94, #d4af37);
-  color: #111;
+  background: #ffffff;
+  color: #111827;
   font-weight: 600;
 }
 
@@ -133,8 +87,8 @@ body {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 999px;
   padding: 7px 14px;
 }
@@ -143,38 +97,38 @@ body {
   background: transparent;
   border: none;
   outline: none;
-  color: var(--text-main);
+  color: #fff;
   width: 145px;
-  font-size: 13px;
+  font-size: 12.5px;
 }
+.sf-search-box input::placeholder { color: rgba(255, 255, 255, 0.65); }
 
 .sf-bell-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
   cursor: pointer;
 }
 
 .sf-avatar-pill {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   overflow: hidden;
-  border: 1px solid var(--border-gold);
+  border: 2px solid var(--gold-1);
   cursor: pointer;
 }
 .sf-avatar-pill img { width: 100%; height: 100%; object-fit: cover; }
 
-/* Hero */
+/* Hero Content */
 .sf-hero {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
-  margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
@@ -184,18 +138,46 @@ body {
   gap: 8px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid var(--border-subtle);
-  font-size: 12px;
-  color: var(--gold-1);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 11.5px;
+  color: #fff;
   margin-bottom: 12px;
 }
 
-.sf-hero h1 { font-size: 36px; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 8px; }
-.sf-hero p { color: var(--text-muted); font-size: 14px; max-width: 560px; line-height: 1.5; }
+.sf-hero h1 { font-size: 38px; font-weight: 600; letter-spacing: -0.9px; margin-bottom: 8px; }
+.sf-hero p { color: rgba(255, 255, 255, 0.78); font-size: 13.5px; max-width: 500px; line-height: 1.5; }
 .sf-hero-actions { display: flex; gap: 10px; }
 
-/* 3-Column Top Cards */
+.btn-hero-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  border-radius: 999px;
+  padding: 9px 16px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-hero-white {
+  background: #ffffff;
+  border: none;
+  color: #111827;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* Main Body overlapping the hero */
+.sf-body-overlap {
+  margin-top: -96px;
+  padding-bottom: 40px;
+}
+
 .sf-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -203,26 +185,93 @@ body {
   margin-bottom: 18px;
 }
 
-.sf-card { padding: 22px; }
-.sf-card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 13px; color: var(--text-muted); }
-.sf-big-num { font-size: 34px; font-weight: 700; letter-spacing: -0.8px; margin-bottom: 6px; }
-.sf-delta { font-size: 12.5px; color: var(--green); margin-bottom: 14px; }
-
-.sf-insight-card {
-  background: radial-gradient(circle at 85% 20%, rgba(212, 175, 55, 0.25), rgba(16, 16, 20, 0.96) 65%);
+.sf-card {
+  background: var(--bg-frosted);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 22px;
+  padding: 22px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
 }
 
-.sf-mini-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0; }
+.sf-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-dark);
+}
+
+.sf-pill-sm {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  color: var(--text-dark);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sf-big-num { font-size: 34px; font-weight: 700; letter-spacing: -1px; margin-bottom: 4px; color: var(--text-dark); }
+.sf-big-num .cents { color: #9ca3af; font-weight: 500; }
+.sf-delta { font-size: 12px; color: var(--green); margin-bottom: 14px; font-weight: 500; }
+.sf-delta span { color: var(--text-muted); font-weight: 400; }
+
+.sf-axis-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 8px;
+}
+.sf-axis-pill {
+  background: var(--gold-dark);
+  color: var(--gold-1);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* 3rd Card: Dark Obsidian-Gold Insight Card */
+.sf-insight-card {
+  background:
+    radial-gradient(circle at 85% 85%, rgba(212, 175, 55, 0.35), transparent 55%),
+    linear-gradient(145deg, #16130b 0%, #261e0c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.sf-insight-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(212, 175, 55, 0.18);
+  color: var(--gold-1);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.sf-mini-boxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 16px; }
 .sf-mini-box {
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   padding: 10px 12px;
 }
-.sf-mini-box span { display: block; font-size: 11px; color: var(--text-muted); }
-.sf-mini-box strong { font-size: 16px; color: var(--gold-1); }
+.sf-mini-box span { display: block; font-size: 11px; color: rgba(255, 255, 255, 0.65); }
+.sf-mini-box strong { font-size: 16px; color: #fff; }
 
-/* 2-Column Bottom */
+/* Bottom 2-Column Section */
 .sf-grid-2 {
   display: grid;
   grid-template-columns: 0.9fr 1.6fr;
@@ -235,17 +284,45 @@ body {
   align-items: center;
   gap: 10px;
   padding: 11px 0;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-light);
   font-size: 13px;
 }
 .seg-row:last-child { border-bottom: none; }
 .seg-bars { display: flex; gap: 3px; }
-.seg-bar { width: 5px; height: 14px; border-radius: 2px; background: rgba(255, 255, 255, 0.08); }
+.seg-bar { width: 5px; height: 14px; border-radius: 2px; background: #e5e7eb; }
 .seg-bar.on { background: var(--gold-2); }
 
+.sf-filter-pills { display: flex; gap: 6px; }
+.sf-filter-pill {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.sf-filter-pill.active {
+  background: var(--gold-dark);
+  color: var(--gold-1);
+  font-weight: 600;
+}
+
 table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--border-subtle); }
+th, td { text-align: left; padding: 11px 8px; border-bottom: 1px solid var(--border-light); }
 th { color: var(--text-muted); font-weight: 500; font-size: 12px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-green { background: #dcfce7; color: var(--green); }
+.badge-red { background: #fee2e2; color: var(--red); }
+.badge-gold { background: #fef3c7; color: #92400e; }
 
 @media (max-width: 980px) {
   .sf-grid-3, .sf-grid-2 { grid-template-columns: 1fr; }

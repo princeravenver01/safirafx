@@ -7,48 +7,58 @@
   <link rel="stylesheet" href="/css/safira.css" />
 </head>
 <body>
-  <div class="sf-page">
-    <div id="headerHost"></div>
+  <div class="sf-hero-bg">
+    <div class="sf-container">
+      <div id="headerHost"></div>
 
-    <section class="sf-hero">
-      <div>
-        <div class="sf-status-pill">● Live &bull; Markets up 3.4% today</div>
-        <h1 id="userGreeting">Good evening, Trader.</h1>
-        <p>Your portfolio is tracking live across crypto, gold, and forex markets. Here is what moved today.</p>
-      </div>
-      <div class="sf-hero-actions">
-        <button class="pill-btn" onclick="loadDashboard()">↻ Refresh</button>
-        <button class="gold-btn" onclick="executeQuickTrade()">⚡ Quick Buy $500</button>
-      </div>
-    </section>
+      <section class="sf-hero">
+        <div>
+          <div class="sf-status-pill">● Live &bull; Markets up 3.4% today</div>
+          <h1 id="userGreeting">Good evening, Trader.</h1>
+          <p>Your portfolio is tracking live across crypto, gold, and forex markets. Here is what moved today.</p>
+        </div>
+        <div class="sf-hero-actions">
+          <button class="btn-hero-ghost" onclick="loadDashboard()">↻ Refresh</button>
+          <button class="btn-hero-white" onclick="executeQuickTrade()">⚡ Quick Buy $500</button>
+        </div>
+      </section>
+    </div>
+  </div>
 
+  <div class="sf-container sf-body-overlap">
     <section class="sf-grid-3">
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
           <span>Portfolio value</span>
-          <span class="pill-btn" style="padding:4px 10px;font-size:11px;">This week ⌄</span>
+          <span class="sf-pill-sm">This week ⌄</span>
         </div>
-        <div class="sf-big-num gold-text" id="balanceVal">$0.00</div>
-        <div class="sf-delta" id="pnlVal">↗ +0.00%</div>
-        <canvas id="perfChart" height="72" style="width:100%;display:block;"></canvas>
+        <div class="sf-big-num" id="balanceVal">$0<span class="cents">.00</span></div>
+        <div class="sf-delta" id="pnlVal">↗ 0.00% <span>vs last week</span></div>
+        <canvas id="perfChart" height="68" style="width:100%;display:block;"></canvas>
+        <div class="sf-axis-labels">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span class="sf-axis-pill">S</span>
+        </div>
       </div>
 
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
           <span>24h Market Activity</span>
-          <span class="pill-btn" style="padding:4px 10px;font-size:11px;">Today ⌄</span>
+          <span class="sf-pill-sm">Today ⌄</span>
         </div>
         <div class="sf-big-num">$4.82B</div>
-        <div class="sf-delta">↗ 3.4% vs yesterday</div>
-        <canvas id="dotChart" height="72" style="width:100%;display:block;"></canvas>
+        <div class="sf-delta">↗ 3.4% <span>vs yesterday</span></div>
+        <canvas id="dotChart" height="68" style="width:100%;display:block;"></canvas>
+        <div class="sf-axis-labels">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span>
+        </div>
       </div>
 
-      <div class="glass-card sf-card sf-insight-card">
-        <div class="sf-card-top">
-          <span class="badge badge-gold">✨ Safira Insight</span>
+      <div class="sf-card sf-insight-card">
+        <div class="sf-card-top" style="color:#fff;">
+          <span class="sf-insight-badge">✨ Safira Insight</span>
         </div>
-        <h3 style="font-size:18px;line-height:1.35;margin-bottom:6px;">BTC/USD momentum is strong.</h3>
-        <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">Spot inflows rose this week while volatility remained balanced.</p>
+        <h3 style="font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:600;">BTC/USD momentum is strong.</h3>
+        <p style="font-size:12.5px;color:rgba(255,255,255,0.75);line-height:1.45;">Spot inflows rose this week while volatility remained balanced.</p>
         <div class="sf-mini-boxes">
           <div class="sf-mini-box">
             <span>BTC/USD</span>
@@ -59,23 +69,28 @@
             <strong>$2,382</strong>
           </div>
         </div>
-        <button class="gold-btn" style="width:100%;" onclick="executeQuickTrade()">Execute Trade ↗</button>
+        <button class="btn-hero-white" style="width:100%;" onclick="executeQuickTrade()">↗ Execute Trade</button>
       </div>
     </section>
 
     <section class="sf-grid-2">
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
-          <strong style="color:var(--text-main);font-size:15px;">Where your capital sits</strong>
-          <span style="font-size:12px;">4 assets</span>
+          <span>Where your capital sits</span>
+          <span class="sf-pill-sm">Rebalance</span>
         </div>
         <div id="capitalList"></div>
       </div>
 
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
-          <strong style="color:var(--text-main);font-size:15px;">Top Assets & Recent Trades</strong>
-          <span style="font-size:12px;">Live Feed</span>
+          <span>Top assets</span>
+          <div class="sf-filter-pills">
+            <button class="sf-filter-pill active">Trending</button>
+            <button class="sf-filter-pill">Crypto</button>
+            <button class="sf-filter-pill">Gold</button>
+            <button class="sf-filter-pill">Forex</button>
+          </div>
         </div>
         <table>
           <thead>
@@ -107,9 +122,9 @@
       const ctx = c.getContext('2d');
       c.width = c.offsetWidth || 320;
       const w = c.width, h = c.height;
-      const pts = [0.75, 0.72, 0.76, 0.62, 0.50, 0.38, 0.18];
+      const pts = [0.78, 0.74, 0.78, 0.62, 0.50, 0.36, 0.16];
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+      grad.addColorStop(0, 'rgba(212, 175, 55, 0.25)');
       grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
       ctx.beginPath();
       pts.forEach((p, i) => {
@@ -117,8 +132,8 @@
         const y = p * (h - 14) + 6;
         i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = '#f5d77f';
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#8c6a14';
+      ctx.lineWidth = 2;
       ctx.stroke();
       ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
       ctx.fillStyle = grad; ctx.fill();
@@ -134,9 +149,9 @@
       for (let col = 0; col < cols; col++) {
         for (let row = 0; row < rows; row++) {
           const active = (rows - row) <= heights[col];
-          ctx.fillStyle = active ? '#d4af37' : 'rgba(255,255,255,0.08)';
+          ctx.fillStyle = active ? '#8c6a14' : '#e5e7eb';
           ctx.beginPath();
-          ctx.arc(col * gapX + 8, row * 13 + 8, 3.5, 0, Math.PI * 2);
+          ctx.arc(col * gapX + 8, row * 12 + 8, 3.5, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -148,8 +163,9 @@
       const data = await res.json();
 
       document.getElementById('userGreeting').textContent = `Good evening, ${data.user.name}.`;
-      document.getElementById('balanceVal').textContent = '$' + Number(data.user.balance).toLocaleString('en-US', { minimumFractionDigits: 2 });
-      document.getElementById('pnlVal').textContent = `↗ +${data.user.pnlPercent}% (+$${Number(data.user.pnlAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })})`;
+      const [whole, dec] = Number(data.user.balance).toLocaleString('en-US', { minimumFractionDigits: 2 }).split('.');
+      document.getElementById('balanceVal').innerHTML = `$${whole}<span class="cents">.${dec}</span>`;
+      document.getElementById('pnlVal').innerHTML = `↗ +${data.user.pnlPercent}% <span>(+$${Number(data.user.pnlAmount).toLocaleString('en-US', { minimumFractionDigits: 2 })})</span>`;
 
       const weights = [46, 28, 18, 8];
       document.getElementById('capitalList').innerHTML = data.markets.map((m, idx) => {
@@ -171,7 +187,7 @@
           <td style="color:${m.change >= 0 ? 'var(--green)' : 'var(--red)'}">${m.change >= 0 ? '↗ +' : '↘ '}${m.change}%</td>
           <td>
             <svg width="70" height="22" viewBox="0 0 70 22">
-              <polyline fill="none" stroke="${m.change >= 0 ? '#22c55e' : '#ef4444'}" stroke-width="2"
+              <polyline fill="none" stroke="${m.change >= 0 ? '#16a34a' : '#dc2626'}" stroke-width="2"
                 points="${m.change >= 0 ? '0,18 15,14 30,15 45,7 70,3' : '0,4 15,9 30,7 45,15 70,19'}" />
             </svg>
           </td>

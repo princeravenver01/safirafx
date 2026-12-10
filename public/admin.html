@@ -7,48 +7,58 @@
   <link rel="stylesheet" href="/css/safira.css" />
 </head>
 <body>
-  <div class="sf-page">
-    <div id="headerHost"></div>
+  <div class="sf-hero-bg">
+    <div class="sf-container">
+      <div id="headerHost"></div>
 
-    <section class="sf-hero">
-      <div>
-        <div class="sf-status-pill">● Live &bull; Platform Operations Active</div>
-        <h1 id="adminGreeting">Good evening, Safira Admin.</h1>
-        <p>Monitor platform AUM, manage trader balances, and approve pending deposits from one unified console.</p>
-      </div>
-      <div class="sf-hero-actions">
-        <button class="pill-btn" onclick="loadAll()">↻ Refresh</button>
-        <a href="/dashboard" class="gold-btn" style="text-decoration:none;">View Trader UI ↗</a>
-      </div>
-    </section>
+      <section class="sf-hero">
+        <div>
+          <div class="sf-status-pill">● Live &bull; Platform Operations Active</div>
+          <h1 id="adminGreeting">Good evening, Safira Admin.</h1>
+          <p>Monitor platform AUM, manage trader balances, and approve pending deposits from one unified console.</p>
+        </div>
+        <div class="sf-hero-actions">
+          <button class="btn-hero-ghost" onclick="loadAll()">↻ Refresh</button>
+          <a href="/dashboard" class="btn-hero-white">View Trader UI ↗</a>
+        </div>
+      </section>
+    </div>
+  </div>
 
+  <div class="sf-container sf-body-overlap">
     <section class="sf-grid-3">
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
           <span>Total Platform AUM</span>
-          <span class="pill-btn" style="padding:4px 10px;font-size:11px;">This week ⌄</span>
+          <span class="sf-pill-sm">This week ⌄</span>
         </div>
-        <div class="sf-big-num gold-text" id="statAum">$0.00</div>
-        <div class="sf-delta">↗ +5.1% vs last week</div>
-        <canvas id="aumChart" height="72" style="width:100%;display:block;"></canvas>
+        <div class="sf-big-num" id="statAum">$0<span class="cents">.00</span></div>
+        <div class="sf-delta">↗ 5.1% <span>vs last week</span></div>
+        <canvas id="aumChart" height="68" style="width:100%;display:block;"></canvas>
+        <div class="sf-axis-labels">
+          <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span class="sf-axis-pill">S</span>
+        </div>
       </div>
 
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
           <span>Total Transactions</span>
-          <span class="pill-btn" style="padding:4px 10px;font-size:11px;">Today ⌄</span>
+          <span class="sf-pill-sm">Today ⌄</span>
         </div>
         <div class="sf-big-num" id="statTx">0</div>
-        <div class="sf-delta" id="statPendingLabel">0 pending approvals</div>
-        <canvas id="dotChart" height="72" style="width:100%;display:block;"></canvas>
+        <div class="sf-delta" id="statPendingLabel">0 <span>pending approvals</span></div>
+        <canvas id="dotChart" height="68" style="width:100%;display:block;"></canvas>
+        <div class="sf-axis-labels">
+          <span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:00</span>
+        </div>
       </div>
 
-      <div class="glass-card sf-card sf-insight-card">
-        <div class="sf-card-top">
-          <span class="badge badge-gold">✨ Safira Insight</span>
+      <div class="sf-card sf-insight-card">
+        <div class="sf-card-top" style="color:#fff;">
+          <span class="sf-insight-badge">✨ Safira Insight</span>
         </div>
-        <h3 style="font-size:18px;line-height:1.35;margin-bottom:6px;">Platform liquidity is healthy.</h3>
-        <p style="font-size:12.5px;color:var(--text-muted);line-height:1.45;">Active traders and deposit volume are trending upward across all pairs.</p>
+        <h3 style="font-size:19px;line-height:1.3;margin-bottom:6px;font-weight:600;">Platform liquidity is healthy.</h3>
+        <p style="font-size:12.5px;color:rgba(255,255,255,0.75);line-height:1.45;">Active traders and deposit volume are trending upward across all pairs.</p>
         <div class="sf-mini-boxes">
           <div class="sf-mini-box">
             <span>Total Traders</span>
@@ -59,25 +69,25 @@
             <strong id="statPending">0</strong>
           </div>
         </div>
-        <button class="gold-btn" style="width:100%;" onclick="loadAll()">Sync Live Data ↗</button>
+        <button class="btn-hero-white" style="width:100%;" onclick="loadAll()">↗ Sync Live Data</button>
       </div>
     </section>
 
     <section class="sf-grid-2">
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
-          <strong style="color:var(--text-main);font-size:15px;">Capital Allocation</strong>
-          <span style="font-size:12px;">By Trader</span>
+          <span>Capital Allocation</span>
+          <span class="sf-pill-sm">By Trader</span>
         </div>
         <div id="allocationList"></div>
       </div>
 
-      <div class="glass-card sf-card">
+      <div class="sf-card">
         <div class="sf-card-top">
-          <strong style="color:var(--text-main);font-size:15px;" id="tableTitle">User Management</strong>
-          <div style="display:flex;gap:6px;">
-            <button class="pill-btn" style="padding:5px 12px;font-size:12px;" onclick="switchTable('users')">Users</button>
-            <button class="pill-btn" style="padding:5px 12px;font-size:12px;" onclick="switchTable('transactions')">Transactions</button>
+          <span id="tableTitle">User Management</span>
+          <div class="sf-filter-pills">
+            <button class="sf-filter-pill active" id="pillUsers" onclick="switchTable('users')">Users</button>
+            <button class="sf-filter-pill" id="pillTx" onclick="switchTable('transactions')">Transactions</button>
           </div>
         </div>
 
@@ -131,6 +141,8 @@
       document.getElementById('usersWrap').style.display = showTx ? 'none' : 'block';
       document.getElementById('txWrap').style.display = showTx ? 'block' : 'none';
       document.getElementById('tableTitle').textContent = showTx ? 'Platform Transactions' : 'User Management';
+      document.getElementById('pillUsers').classList.toggle('active', !showTx);
+      document.getElementById('pillTx').classList.toggle('active', showTx);
     }
 
     function drawMiniArea() {
@@ -138,9 +150,9 @@
       const ctx = c.getContext('2d');
       c.width = c.offsetWidth || 320;
       const w = c.width, h = c.height;
-      const pts = [0.75, 0.72, 0.76, 0.62, 0.50, 0.38, 0.18];
+      const pts = [0.78, 0.74, 0.78, 0.62, 0.50, 0.36, 0.16];
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, 'rgba(212, 175, 55, 0.35)');
+      grad.addColorStop(0, 'rgba(212, 175, 55, 0.25)');
       grad.addColorStop(1, 'rgba(212, 175, 55, 0)');
       ctx.beginPath();
       pts.forEach((p, i) => {
@@ -148,8 +160,8 @@
         const y = p * (h - 14) + 6;
         i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = '#f5d77f';
-      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = '#8c6a14';
+      ctx.lineWidth = 2;
       ctx.stroke();
       ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath();
       ctx.fillStyle = grad; ctx.fill();
@@ -165,9 +177,9 @@
       for (let col = 0; col < cols; col++) {
         for (let row = 0; row < rows; row++) {
           const active = (rows - row) <= heights[col];
-          ctx.fillStyle = active ? '#d4af37' : 'rgba(255,255,255,0.08)';
+          ctx.fillStyle = active ? '#8c6a14' : '#e5e7eb';
           ctx.beginPath();
-          ctx.arc(col * gapX + 8, row * 13 + 8, 3.5, 0, Math.PI * 2);
+          ctx.arc(col * gapX + 8, row * 12 + 8, 3.5, 0, Math.PI * 2);
           ctx.fill();
         }
       }
@@ -192,9 +204,10 @@
       if (statsRes.ok) {
         const s = await statsRes.json();
         document.getElementById('statUsers').textContent = s.totalUsers;
-        document.getElementById('statAum').textContent = '$' + Number(s.totalAum).toLocaleString('en-US', { minimumFractionDigits: 2 });
+        const [whole, dec] = Number(s.totalAum).toLocaleString('en-US', { minimumFractionDigits: 2 }).split('.');
+        document.getElementById('statAum').innerHTML = `$${whole}<span class="cents">.${dec}</span>`;
         document.getElementById('statPending').textContent = s.pendingTransactions;
-        document.getElementById('statPendingLabel').textContent = `${s.pendingTransactions} pending approvals`;
+        document.getElementById('statPendingLabel').innerHTML = `${s.pendingTransactions} <span>pending approvals</span>`;
         document.getElementById('statTx').textContent = s.totalTransactions;
       }
 
@@ -217,14 +230,14 @@
 
         document.getElementById('usersTable').innerHTML = users.map((u) => `
           <tr>
-            <td>${u.name}</td>
-            <td>${u.email}</td>
+            <td><strong>${u.name}</strong></td>
+            <td style="color:var(--text-muted)">${u.email}</td>
             <td><span class="badge badge-gold">${u.role}</span></td>
             <td>$${Number(u.balance || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
             <td><span class="badge ${u.status === 'active' ? 'badge-green' : 'badge-red'}">${u.status}</span></td>
             <td style="display:flex;gap:6px;">
-              <button class="pill-btn" style="padding:4px 10px;font-size:11px;" onclick="editBalance('${u.id}', ${u.balance || 0})">Balance</button>
-              <button class="pill-btn" style="padding:4px 10px;font-size:11px;" onclick="toggleStatus('${u.id}', '${u.status}')">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
+              <button class="sf-pill-sm" onclick="editBalance('${u.id}', ${u.balance || 0})">Balance</button>
+              <button class="sf-pill-sm" onclick="toggleStatus('${u.id}', '${u.status}')">${u.status === 'active' ? 'Suspend' : 'Activate'}</button>
             </td>
           </tr>
         `).join('');
@@ -234,15 +247,15 @@
         const { transactions } = await txRes.json();
         document.getElementById('txTable').innerHTML = transactions.map((t) => `
           <tr>
-            <td>${t.date}</td>
-            <td>${t.userName || t.userId}</td>
+            <td style="color:var(--text-muted)">${t.date}</td>
+            <td><strong>${t.userName || t.userId}</strong></td>
             <td>${t.pair}</td>
             <td><span class="badge ${t.type === 'Buy' || t.type === 'Deposit' ? 'badge-green' : 'badge-red'}">${t.type}</span></td>
             <td>$${Number(t.amount).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
             <td><span class="badge ${t.status === 'Completed' ? 'badge-green' : t.status === 'Pending' ? 'badge-gold' : 'badge-red'}">${t.status}</span></td>
             <td>
               ${t.status === 'Pending'
-                ? `<button class="pill-btn" style="padding:4px 10px;font-size:11px;" onclick="updateTx('${t.id}', 'Completed')">Approve</button>`
+                ? `<button class="sf-pill-sm" onclick="updateTx('${t.id}', 'Completed')">Approve</button>`
                 : '—'}
             </td>
           </tr>
