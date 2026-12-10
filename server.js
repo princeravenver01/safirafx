@@ -42,6 +42,10 @@ app.get('/admin', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin.html'));
 });
 
+app.get('/admin/packages', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'admin-packages.html'));
+});
+
 // Hidden Superadmin Portal (not linked in UI)
 app.get('/sys-portal-9x', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'admin-login.html'));
