@@ -1,0 +1,36 @@
+.safira-help {display:contents;--help-ink:#fff4db;--help-muted:#ddd0b8;--help-dark:#181510;--help-gold:#e4bb6f;color:var(--help-ink);font:1rem/1.45 system-ui,sans-serif}
+.safira-help .safira-help-launch {position:fixed;inset-inline-end:16px;inset-block-end:max(16px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:4px;padding:3px 14px 3px 3px;border:1px solid #a27a42;border-radius:32px;background:#241b10;color:var(--help-ink);box-shadow:0 5px 22px #0007}
+.safira-help button {font:inherit;cursor:pointer}
+.safira-help img {object-fit:contain;display:block;flex:none}
+.safira-help .safira-help-dialog {position:fixed;inset:auto 16px max(16px,env(safe-area-inset-bottom)) auto;margin:0;padding:0;width:min(410px,calc(100vw - 32px));max-width:none;max-height:none;background:var(--help-dark);color:var(--help-ink);border:1px solid #9a7440;border-radius:18px;overflow:hidden;box-shadow:0 12px 50px #0008}
+.safira-help-dialog::backdrop {background:#0005}
+.safira-help-shell {display:flex;flex-direction:column;height:min(580px,calc(100dvh - 32px));min-height:0}
+.safira-help-shell header {display:flex;align-items:center;gap:8px;padding:10px 14px;background:#241c11;border-bottom:1px solid #5d482b}
+.safira-help-shell h2 {margin:0;font-size:1.1rem;line-height:1.2;flex:1}
+.safira-help-shell button,.safira-help-shell input {border:1px solid #795c34;border-radius:8px;background:#2c2216;color:var(--help-ink);min-height:42px;padding:6px 10px}
+.safira-help-shell button:focus-visible,.safira-help-shell input:focus-visible,.safira-help-shell a:focus-visible {outline:2px solid var(--help-gold);outline-offset:2px}
+.safira-help-shell .safira-help-close {font-size:1.4rem;width:42px}
+.safira-help-log {flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;overscroll-behavior:contain}
+.safira-help-log p {margin:0;color:inherit}
+.safira-help-answer,.safira-help-question {border-radius:12px;padding:10px 12px;overflow-wrap:anywhere}
+.safira-help-answer {background:#2b2116;color:var(--help-muted);align-self:flex-start}
+.safira-help-question {background:#49351c;align-self:flex-end}
+.safira-help-log a {display:inline-block;margin-top:6px;color:#ffe29c;text-decoration:underline}
+.safira-help-topics {display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px}
+.safira-help-topics button {font-size:.85rem}
+.safira-help-form {display:flex;gap:6px;padding:10px 14px;border-top:1px solid #5d482b}
+.safira-help-form input {flex:1;min-width:0;font:inherit}
+.safira-help-form button {background:#e4bb6f;color:#181510;font-weight:700}
+
+@media (max-width: 780px) {
+  .safira-home .safira-help .safira-help-launch {
+    inset-inline-end: max(10px, env(safe-area-inset-right));
+    inset-block-end: max(10px, env(safe-area-inset-bottom));
+    width: 46px;
+    height: 46px;
+    justify-content: center;
+    padding: 3px;
+  }
+  .safira-home .safira-help-launch img { width: 36px; height: 36px; }
+  .safira-home .safira-help-launch span { display: none; }
+}

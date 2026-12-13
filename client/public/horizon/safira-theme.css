@@ -1,0 +1,327 @@
+.safira-home,.safira-dashboard{
+  color-scheme:dark;
+  --ink:#fbf5e8;
+  --muted:#c6bcaa;
+  --edge:#4a3d28;
+  --emerald:#11100f;
+  --gold:#f0c66f;
+  --surface:#181613;
+  --surface-raised:#211d16;
+  color:var(--ink);
+  background:#0c0b0a;
+}
+.safira-home :is(header,footer),.safira-dashboard .side{background:#030303;border-color:var(--edge)}
+.safira-home .logo img,.safira-dashboard .side img{
+  display:block;width:auto;height:76px;max-width:100%;object-fit:contain;background:transparent;
+}
+.safira-home footer .logo img{height:60px}
+.safira-dashboard .side img{height:106px;margin:0 auto 22px}
+.safira-home :is(.hero,.decision-flow,.arb,.closing){
+  background:radial-gradient(ellipse at 78% 0%,#302311 0,transparent 55%),#10100f;
+  color:var(--ink);
+}
+.safira-home :is(.hedging,.lab){background:#121110;color:var(--ink)}
+.safira-home :is(.intro p,.hero p,.arb-note,.arb-status,.market-quote small,#market-quote-source,.flow-steps p){color:var(--muted)}
+.safira-home .hero em,.safira-home .flow-number{color:var(--gold)}
+.safira-home :is(.market,.hedge-card,.flow-steps li,.phone,.laptop,.arb-market,.arb-route){
+  background:var(--surface);border-color:var(--edge);color:var(--ink);
+}
+.safira-home .arb-board{background:#100e0c;color:var(--ink);border:1px solid var(--edge)}
+.safira-home :is(.arb-market-label,.arb-route p,.arb-route small,.terminal-head span,.phone p,.watchlist strong){color:var(--muted)}
+.safira-home :is(.arb-market dl div,.market-quote,.terminal-head,.watchlist,#arb-direction){border-color:var(--edge)}
+.safira-home :is(.market-icon,.arb-exchange-icon,#arb-bybit .arb-exchange-icon,.detail,.flow-factors span){background:#302411;color:#f9d992}
+.safira-home :is(.market[aria-pressed=true],.arb-route,.flow-control[aria-current=step]){
+  border-color:#b8914c;box-shadow:none;
+}
+.safira-home :is(.flow-control:hover,.flow-control[aria-current=step],.watchlist button[aria-pressed=true],.phone button[aria-pressed=true]){
+  background:#362a19;color:#ffe2a0;border-color:#a48145;
+}
+.safira-home :is(.flow-control span:first-child,.arb-pairs button){background:#211a11;border-color:#745d38;color:var(--ink)}
+.safira-home :is(.flow-control[aria-current=step] span:first-child,.arb-pairs button[aria-pressed=true],.button:not(.outline)){
+  background:linear-gradient(120deg,#bc8b3c,#f5d78e,#d9a849);color:#171109;border-color:#c59847;
+}
+.safira-home .button.outline{border-color:#a28147;color:#f8d990}
+.safira-home .hedge-chart{background:#100f0d}
+.safira-home .hedge-chart text:not(.asset-symbol){fill:#dbd0bb}
+.safira-home .hedge-card h3{color:#f5d487}
+.safira-home .hedge-card.hedge-short h3{color:#ff9ca6}
+.safira-home .market-price[data-move=up],.safira-dashboard .gain,.safira-dashboard .trade-buy,.safira-dashboard .trade-open{color:#75dfac}
+.safira-home .market-price[data-move=down],.safira-dashboard .loss,.safira-dashboard .trade-sell{color:#ff93a2}
+.safira-dashboard :is(.panel,article,dialog,.terminal-agent-roles){background:var(--surface);color:var(--ink);border-color:var(--edge)}
+.safira-dashboard .terminal-fund{background:#211b12}
+.safira-dashboard .balance{border-color:#916b33}
+.safira-dashboard :is(.pill,.terminal-grid .terminal-figures,#trade-history tr:nth-child(even)){background:var(--surface-raised);color:#eedbb5}
+.safira-dashboard :is(.terminal-banner,.terminal-cross .terminal-banner,.terminal-arb .terminal-banner){
+  background:linear-gradient(125deg,#20190f,#40301a);color:#ffe4a8;
+}
+.safira-dashboard :is(button,select,input){
+  background:#211c14;color:var(--ink);border-color:#795f38;
+}
+.safira-dashboard button:hover,.safira-dashboard .side nav a:hover,.safira-dashboard .side nav a:focus-visible{background:#392c18}
+.safira-dashboard :is(button.gold,.terminal-actions > button:first-child,.ranges button[aria-pressed=true]){
+  background:linear-gradient(120deg,#bf8a38,#f4d58d,#dca649);color:#151008;border-color:#c79a4d;
+}
+.safira-dashboard :is(a,#investor-signin){color:#f0cb83}
+.safira-dashboard .performance svg line{stroke:#78694f}
+.safira-dashboard :is(.trade-buy,.trade-open){color:#75dfac}
+.safira-dashboard .trade-sell{color:#ff93a2}
+:is(.safira-home,.safira-dashboard) :focus-visible{outline:2px solid #ffd77e;outline-offset:3px}
+@media(max-width:720px){
+  .safira-home .logo img{height:64px}
+  .safira-dashboard .side img{height:72px;margin:0 0 8px}
+}
+
+.admin-shell.safira-dashboard .admin-kpi{background:var(--surface);border-color:var(--edge);color:var(--ink)}
+.admin-shell.safira-dashboard .admin-kpi:hover{border-color:#b8914c}
+.admin-shell.safira-dashboard .admin-pill{background:#302411;color:#f9d992}
+.admin-shell.safira-dashboard .admin-pill:is([data-state="Blocked"],[data-state="Rejected"]){background:#392026;color:#ffb4bd}
+.admin-shell.safira-dashboard .side nav a[aria-current=page]{background:#392c18;color:#ffe2a0}
+.admin-auth.safira-dashboard .panel img{height:auto;max-width:100%;display:block}
+
+.safira-nav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.safira-language{display:flex;align-items:center;gap:6px;font-size:.875rem;color:var(--muted)}
+.safira-language select{background:#211c14;color:var(--ink);border:1px solid #795f38;border-radius:8px;padding:6px 9px;font:inherit}
+
+.safira-dashboard {
+  --safira-metal:linear-gradient(126deg,#815015 0%,#c38a30 15%,#f0bf58 32%,#fff0b5 47%,#d89c35 67%,#ab6d20 83%,#e6b857 100%);
+}
+.safira-dashboard :is(button.gold,.terminal-actions > button:first-child,.ranges button[aria-pressed=true]) {
+  background:var(--safira-metal);color:#160e04;border-color:#d0a14f;
+  box-shadow:inset 0 1px 0 #fff4b96b,inset 0 -1px 0 #693d2390,0 3px 9px #0005;
+}
+.safira-dashboard :is(.balance,.terminal-fund) {
+  border:1px solid transparent;
+  background:linear-gradient(145deg,#201a12,#14120f 58%) padding-box,var(--safira-metal) border-box;
+}
+.safira-dashboard .terminal-banner {
+  background:linear-gradient(130deg,#17110a 12%,#33220f 48%,#654217 100%);
+  border-block-end:1px solid #b88437;
+}
+.safira-language select {direction:ltr;min-height:38px}
+[dir=rtl] :is(.safira-dashboard table,.safira-home .market,.safira-dashboard .fund-actions button){text-align:start}
+[dir=rtl] :is(.performance svg,.hedge-chart,.arb-board,.market-price){direction:ltr}
+
+/* Investor dashboard */
+.safira-dashboard:has(#referrals) .side nav a {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+  min-height:44px;
+  border:1px solid transparent;
+  padding:.55rem .65rem;
+  line-height:1.25;
+}
+.safira-dashboard:has(#referrals) .side nav a[aria-current=page] {
+  background:#312617;
+  border-color:#70562f;
+  color:#ffe0a0;
+}
+.safira-dashboard .dashboard-icon {
+  display:inline-grid;
+  place-items:center;
+  flex:none;
+  color:#edc77d;
+}
+.safira-dashboard :is(.metrics h2,#referrals-title,.referral-card h3,.referral-heading) {
+  display:flex;
+  align-items:center;
+  gap:.65rem;
+}
+.safira-dashboard :is(.metrics,.referral-metrics) > article {
+  background:linear-gradient(145deg,#242017 0%,#191712 58%);
+}
+.safira-dashboard :is(.metrics h2,#referrals-title,.referral-card h3) .dashboard-icon {
+  width:2.25rem;
+  height:2.25rem;
+  border-radius:.7rem;
+  border:1px solid #68502e;
+  background:#302619;
+}
+.safira-dashboard .referral-card {
+  position:relative;
+  padding:clamp(14px,2.5vw,24px);
+}
+.safira-dashboard .referral-card h3 {padding-inline-end:2.75rem;margin:0 0 .85rem}
+.safira-dashboard .referral-card strong {font-size:clamp(1.25rem,2.5vw,1.7rem);font-variant-numeric:tabular-nums}
+.safira-dashboard .referral-card .referral-help {display:block;margin:0}
+.safira-dashboard .referral-card .referral-help summary {
+  position:absolute;
+  inset-block-start:clamp(14px,2.5vw,24px);
+  inset-inline-end:clamp(14px,2.5vw,24px);
+  color:#f1cd86;
+  background:#2c2317;
+  list-style:none;
+}
+.safira-dashboard .referral-card .referral-help summary::-webkit-details-marker {display:none}
+.safira-dashboard .referral-card .referral-help p {margin:.75rem 0 0;padding:.75rem;background:#2b2419;border-radius:8px}
+.safira-dashboard #referral-incoming {margin:.5rem 0 0;color:#dfc08b}
+.safira-dashboard #referral-timers:empty {display:none}
+.safira-dashboard #referrals .referral-heading {margin:1.3rem 0 .65rem}
+.safira-dashboard #referral-network {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.65rem;align-items:start}
+.safira-dashboard #referral-network > details {padding:.65rem .75rem;border:1px solid var(--edge);border-radius:9px;background:var(--surface-raised)}
+.safira-dashboard #referral-network summary {cursor:pointer}
+.safira-dashboard #referral-network ul {padding-inline-start:1.1rem}
+
+@media (max-width: 780px) {
+  .safira-home .wrap { width: calc(100% - 32px); }
+  .safira-home > header { border-bottom: 1px solid var(--edge); }
+  .safira-home .nav {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 8px;
+    min-height: 0;
+    padding: 6px 0 2px;
+  }
+  .safira-home .nav .logo img { width: 46px; height: 44px; }
+  .safira-home .safira-nav-actions {
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+  .safira-home .safira-language { min-width: 0; }
+  .safira-home .safira-language select {
+    width: min(25vw, 128px);
+    min-height: 44px;
+    padding: 4px;
+    text-overflow: ellipsis;
+  }
+  .safira-home .safira-nav-actions .button {
+    min-height: 44px;
+    padding: 5px 9px;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+  .safira-home .nav nav {
+    grid-column: 1 / -1;
+    flex-wrap: nowrap;
+    gap: 4px;
+    padding: 0 2px 3px;
+    overflow-x: auto;
+  }
+  .safira-home .nav nav a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 8px;
+    font-size: .875rem;
+    white-space: nowrap;
+  }
+  .safira-home .nav nav a:focus-visible { outline-offset: -3px; }
+  .safira-home .hero-grid { gap: 22px; padding: 28px 0 32px; }
+  .safira-home .hero h1 { font-size: clamp(1.875rem, 8vw, 3.25rem); }
+  .safira-home .hero p { margin: 12px 0 16px; font-size: 1rem; }
+  .safira-home .hero .actions { gap: 8px; }
+  .safira-home .hero .actions .button {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: .875rem;
+  }
+}
+
+.watchlist-category { position: relative; }
+.watchlist-category-icon {
+  position: absolute;
+  inset-inline-start: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--gold);
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+}
+.watchlist-category select { padding-inline-start: 27px; }
+
+@media (max-width: 540px) {
+  .safira-home .device-scene .laptop { padding: 6px; border-radius: 14px; }
+  .safira-home .device-scene .laptop-base { display: none; }
+  .safira-home .device-scene .phone {
+    display: block;
+    margin-top: 8px;
+    padding: 4px;
+  }
+  .safira-home .device-scene .phone > strong { display: none; }
+  .safira-home .device-scene .phone [data-watchlist] {
+    display: grid;
+    justify-items: start;
+    gap: 4px;
+    padding: 3px;
+  }
+  .safira-home .phone .watchlist-category select {
+    min-width: 112px;
+    min-height: 44px;
+    font-size: 1rem;
+  }
+  .safira-home .phone .watchlist-symbols {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 4px;
+    margin: 0;
+  }
+  .safira-home .device-scene .phone button {
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 2px;
+    font-size: clamp(.875rem, 3.7vw, 1rem);
+    text-align: center;
+    white-space: nowrap;
+  }
+  .safira-home .device-scene .phone button:focus-visible { outline-offset: -3px; }
+}
+
+.account-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(52px, 8vw, 108px) 0;
+  text-align: center;
+  border-block: 1px solid var(--edge);
+  background:
+    radial-gradient(ellipse at 78% 90%, #164c40 0%, transparent 64%),
+    radial-gradient(ellipse at 15% 0%, #362814 0%, transparent 45%),
+    #0b1616;
+}
+.account-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image: radial-gradient(circle, #95baa2 1px, transparent 1.6px);
+  background-size: 13px 13px;
+  mask-image: linear-gradient(115deg, transparent 13%, #0005 56%, #000b);
+}
+.account-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(280px, 65vw, 840px);
+  aspect-ratio: 1;
+  inset-inline-end: -9%;
+  top: -45%;
+  border: 1px solid #bad6b658;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 36px, #93cdb22b 37px 38px);
+  box-shadow: 0 0 70px #3a947022;
+  mask-image: linear-gradient(125deg, transparent 18%, #000 85%);
+}
+.account-banner h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 5vw, 3.5rem);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.account-banner p {
+  max-width: 37rem;
+  margin: 14px auto 24px;
+  color: #d5e0d7;
+}
+.account-banner .button { min-height: 44px; }
+
+@media (max-width: 420px) {
+  .safira-home .nav .logo img { width: 38px; }
+  .safira-home .safira-language select { width: min(22vw, 100px); }
+  .safira-home .safira-nav-actions .button {
+    padding-inline: 6px;
+    font-size: .8125rem;
+  }
+}

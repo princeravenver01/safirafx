@@ -1,6 +1,14 @@
 node_modules/
+client/node_modules/
+client/dist/
+server/data/
 .env
-data/*.json
-!data/.gitkeep
-.DS_Store
 *.log
+.DS_Store
+
+uploads/*
+!uploads/.gitkeep
+*.zip
+data/db.json
+/*.png
+/*.jpg

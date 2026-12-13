@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 400" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="gold"><stop stop-color="#d4ae65" stop-opacity="0"/><stop offset=".22" stop-color="#dfb875" stop-opacity=".8"/><stop offset=".55" stop-color="#a28451" stop-opacity=".2"/><stop offset=".82" stop-color="#f1d394"/><stop offset="1" stop-color="#ab8748" stop-opacity=".1"/></linearGradient>
+    <path id="curve" d="M-100 330C170 450 390 56 700 180S1110 430 1540 65"/>
+    <pattern id="grain" width="143" height="97" patternUnits="userSpaceOnUse"><g fill="#d5b783"><circle cx="19" cy="21" r=".8"/><circle cx="106" cy="69" r=".55"/></g></pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#grain)" opacity=".44"/>
+  <g fill="none" stroke="url(#gold)" stroke-width="1">
+    <use href="#curve"/><use href="#curve" transform="translate(0 13) scale(1 .95)" opacity=".65"/>
+    <use href="#curve" transform="translate(0 32) scale(1 .88)" opacity=".47"/>
+    <use href="#curve" transform="translate(0 58) scale(1 .79)" opacity=".34"/>
+    <use href="#curve" transform="translate(0 90) scale(1 .69)" opacity=".23"/>
+  </g>
+</svg>

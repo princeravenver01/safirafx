@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SafiraFX — Flux</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;--bg:#0c0b0a;--ink:#fbf5e8;--a:#f0c66f;--mut:#c6bcaa;background:var(--bg);color:var(--ink);font:15px Arial,sans-serif}
+.b{--bg:#0c0b0a;--ink:#fbf5e8;--a:#f0c66f;--mut:#c6bcaa}.c{--bg:#0c0b0a;--ink:#fbf5e8;--a:#f0c66f;--mut:#c6bcaa}
+a{color:inherit;text-decoration:none;transition:.3s}a:hover{color:var(--a)}header,nav,.actions,footer,.brand,.bar{display:flex;align-items:center;gap:2.2vw}header,footer,.bar{justify-content:space-between}header,footer,section,.bar{margin:auto;width:87%;max-width:1550px}header{height:94px;border-bottom:1px solid #85949c38;font-size:14px}.brand{font-size:27px;letter-spacing:-1.5px;font-weight:bold;gap:10px}.brand svg{width:36px;fill:var(--a)}
+.pill{display:inline-flex;align-items:center;gap:24px;padding:17px 25px;border-radius:40px;background:var(--a);color:var(--bg);font-weight:600;font-size:14px}.pill:hover{transform:translateY(-3px);box-shadow:0 8px 30px color-mix(in srgb,var(--a) 25%,transparent);color:var(--bg)}header .pill{padding:13px 21px;gap:14px}
+main{position:relative;isolation:isolate;overflow:hidden}canvas{position:absolute;width:100%;height:100%;inset:0;z-index:-1}.hero{display:flex;flex-direction:column;justify-content:center;min-height:max(610px,calc(100svh - 182px));padding:6vh 0;align-items:flex-start;animation:enter .85s both}
+small,.bar{font:11px monospace;letter-spacing:2px;text-transform:uppercase}small{color:var(--a)}small:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;box-shadow:0 0 14px currentColor;margin-right:12px}
+h1,h2{font-size:clamp(64px,7.4vw,138px);font-weight:500;letter-spacing:-.075em;line-height:.98;margin:30px 0 12px}em{color:var(--a);font-style:normal}p{color:var(--mut);font-size:clamp(17px,1.34vw,23px);line-height:1.55;max-width:480px;margin:18px 0 34px}.bar{height:88px;border-top:1px solid #85949c38;color:var(--mut)}.bar b{color:var(--a)}.bar span{display:flex;gap:16px}.b h1,.c em{font-family:Georgia;letter-spacing:-.062em}.b em,.c em{font-style:italic}.b .pill{border-radius:5px}.b .hero{justify-content:flex-start;padding-top:9vh}.c .hero{align-items:center;text-align:center;justify-content:flex-start;padding-top:8vh;padding-bottom:170px}.c h1{font-size:clamp(60px,6.8vw,125px)}.c p{max-width:550px}
+article{padding:90px 0;border-top:1px solid #85949c38}h2{font-size:clamp(44px,5vw,88px);margin-bottom:44px}.row{display:flex;align-items:center;gap:4vw;padding:34px 0;border-top:1px solid #85949c38;font-size:clamp(24px,3vw,56px);letter-spacing:-.05em}.row p{margin:0 auto 0 0;font-size:16px;letter-spacing:0}.row:hover{padding-left:12px}footer{padding:36px 0;color:var(--mut)}@keyframes enter{from{opacity:0;transform:translateY(22px)}}
+@media(max-width:760px){header{height:75px}.brand{font-size:21px;gap:5px}.brand svg{width:27px}nav,.bar span:last-child{display:none}header .pill{padding:10px 13px;font-size:12px;gap:5px}.actions{gap:15px;font-size:13px}.hero,.b .hero,.c .hero{justify-content:flex-start;padding:55px 0 290px;min-height:calc(100svh - 140px)}h1,.c h1{font-size:11.6vw}p{font-size:16px}.bar{height:65px;font-size:9px}.row{flex-wrap:wrap}.row p{order:3;width:100%}.row b{margin-left:auto}.pill{padding:14px 17px;gap:12px}article{padding:50px 0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.brand img{width:138px;height:74px;object-fit:contain}h1{font-size:5.65vw}.c h1{font-size:6.65vw}.hero{animation:enter .42s both}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.grid a{padding:24px;background:#181613;border:1px solid #4a3d28;border-radius:14px;font-size:21px}.grid a:hover{transform:translateY(-6px);border-color:var(--a)}.grid p{margin:22px 0 0;color:var(--a);font:15px monospace}footer{flex-wrap:wrap}.b canvas{mask-image:linear-gradient(90deg,transparent 26%,black 68%)}.row p{margin-left:auto;margin-right:0}.row{justify-content:space-between}@media(max-width:1050px){nav{display:none}}@media(max-width:760px){h1,.c h1{font-size:9.75vw}.brand img{width:90px;height:54px}header,section,.bar,footer{width:91%}header .pill{font-size:11px;padding:10px}.actions{gap:10px}.hero .pill{font-size:12px;padding:14px 12px}.b canvas{mask-image:linear-gradient(transparent 45%,black 72%)}.row p{margin:0}footer{gap:20px;font-size:13px}}@keyframes enter{from{opacity:.85;transform:translateY(15px)}} </style>
+<body class="a"><header><a class="brand" href="#"><img src="safira-logo.png" alt="Safira FX"></a><nav><a href="#markets">Markets</a><a href="#lab">AI Trading Lab</a><a href="#hedging">Hedging</a><a href="#arbitrage">Arbitrage</a><a href="#market-news">News</a></nav><div class="actions"><a href="https://safirafx.pro/investor/sign-in">Sign in</a><a class="pill register" href="https://safirafx.pro/signup">Open an Account ↗</a></div></header>
+<main><canvas aria-hidden="true"></canvas><section class="hero"><small>Safira FX &nbsp; / &nbsp; Market research</small><h1>Trading intelligence.<br><em>Across markets.</em></h1><p>Explore crypto, forex, gold, indices, and stocks with AI-assisted analysis.</p><div class="actions"><a class="pill" href="#lab">Explore Trading Lab ↓</a><a href="#markets">Browse Markets ↘</a></div></section></main>
+<div class="bar"><a href="#markets">↓ &nbsp; Scroll to explore</a><span>Crypto <b>✦</b> Forex <b>✦</b> Gold <b>✦</b> Indices <b>✦</b> Stocks</span></div>
+<section><article id="markets"><small>Markets</small><h2>Five markets. One workspace.</h2><div class="grid"><a href="https://safirafx.pro/#markets">Crypto ↗<p>BTC / USDT</p></a><a href="https://safirafx.pro/#markets">Forex ↗<p>USD / EUR</p></a><a href="https://safirafx.pro/#markets">Gold ↗<p>XAU / USD</p></a><a href="https://safirafx.pro/#markets">Indices ↗<p>S&amp;P 500</p></a><a href="https://safirafx.pro/#markets">Stocks ↗<p>AAPL</p></a></div><p>Open Safira Markets to compare charts and quotes. Prices may be delayed. Tokenized assets can differ in price from the underlying instruments.</p></article>
+<article id="lab"><small>AI Trading Lab</small><h2>Safira EAgents</h2><p>The Orchestrator coordinates five assistants that scan markets, rank setups, explain signals, assess risk and review execution.</p><a class="pill" href="https://safirafx.pro/#lab">Meet the EAgents ↗</a></article>
+<a id="hedging" class="row" href="https://safirafx.pro/#hedging">Hedging<p>Explore how a futures position could offset part of a price move on a planned purchase or an existing holding.</p><b>↗</b></a><a id="arbitrage" class="row" href="https://safirafx.pro/#arbitrage">Cross-exchange arbitrage<p>Compare prices across exchanges and see how fees affect the spread.</p><b>↗</b></a><a id="market-news" class="row" href="https://safirafx.pro/#market-news">Market news<p>Read the latest market coverage on Safira FX.</p><b>↗</b></a>
+<article><small>Safira FX</small><h2>Explore global markets with Safira</h2><a class="pill register" href="https://safirafx.pro/signup">Open an Account ↗</a></article></section><footer><a href="mailto:support@safirafx.pro">support@safirafx.pro</a><a href="https://safirafx.pro/terms-of-use.html">Terms of use</a><a href="https://safirafx.pro/privacy-policy.html">Privacy policy</a><a href="https://safirafx.pro/risk-disclaimer.html">Risk disclaimer</a></footer>
+<script>
+const mode=document.body.className, canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d'),{sin,cos,PI}=Math,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ref=new URLSearchParams(location.search).get('ref');
+for(const link of document.links){if(ref&&link.classList.contains('register'))link.search=new URLSearchParams({ref});if(location.protocol==='file:'&&link.getAttribute('href').startsWith('/'))link.href='https://safirafx.pro'+link.getAttribute('href')}
+let w,h,m,x,y,r,shift=0;
+function resize(){
+ w=canvas.clientWidth;h=canvas.clientHeight;m=w<=760;
+ const d=Math.min(devicePixelRatio,2);canvas.width=w*d;canvas.height=h*d;ctx.setTransform(d,0,0,d,0,0);
+ x=m?w/2:w*.754;y=m?h-147:h*.5;r=m?Math.min(w*.36,142):Math.min(w*.201,h*.456);draw(0)
+}
+function glow(cx,cy,size,color){
+ let g=ctx.createRadialGradient(cx,cy,0,cx,cy,size);g.addColorStop(0,color);g.addColorStop(1,'transparent');ctx.fillStyle=g;ctx.fillRect(cx-size,cy-size,size*2,size*2)
+}
+function draw(t){
+ ctx.clearRect(0,0,w,h);ctx.save();
+ if(mode==='a'){
+ ctx.translate(x,y);ctx.rotate(-.42+shift);glow(0,0,r*1.5,'#92621a55');ctx.globalCompositeOperation='lighter';
+ for(let j=0;j<155;j++){
+ let a=j*PI/77.5;ctx.beginPath();
+ for(let i=0;i<=360;i++){
+ let u=i*PI/180,v=a+3*u+t,R=r*(.69+.29*cos(v)),X=R*cos(u),Y=R*sin(u)*.79+r*.32*sin(v);
+ ctx.lineTo(X,Y)}
+ ctx.strokeStyle='hsla('+(41+6*cos(a))+',88%,'+(48+24*sin(a+t))+'%,.29)';ctx.lineWidth=.85;ctx.stroke()}
+ }else if(mode==='b'){
+ ctx.translate(m?w*.53:w*.72,m?y:h*.62);ctx.rotate(-.35);
+ for(let j=0;j<116;j++){ctx.beginPath();let v=j/115;
+ for(let i=-160;i<165;i++){let u=i/65;ctx.lineTo(r*u,r*(.86*sin(u*2+v*3+t*.55)+v*.88-.34)*Math.exp(-u*u*.32))}
+ ctx.strokeStyle='hsla('+(36+11*v)+',85%,65%,'+(.18+.64*v)+')';ctx.lineWidth=1.2;ctx.stroke()}
+ }else{
+ let Y=h-(m?85:68),R=w*(m?.92:.65);glow(w/2,Y,R*.86,'#b0792588');
+ for(let i=0;i<500;i++){ctx.fillStyle='rgba(250,224,165,'+(.36+.32*sin(i+t*3))+')';ctx.fillRect((sin(i*31)*.5+.5)*w,(cos(i*17)*.5+.5)*h,1.4,1.4)}
+ ctx.translate(w/2,Y+R);for(let j=12;j>=0;j--){ctx.beginPath();ctx.arc(0,0,R+j*1.6,0,PI*2);ctx.shadowBlur=10+j*6;ctx.shadowColor='#f0b444';ctx.strokeStyle=j?'#db982233':'#fff7dc';ctx.lineWidth=j?5:3;ctx.stroke()}
+ ctx.fillStyle='#100e09';ctx.fill();ctx.shadowBlur=0;glow(sin(t)*R*.34,-R*cos(sin(t)*.34),105,'#ffe2a0aa')
+ }ctx.restore()
+}
+addEventListener('resize',resize);resize();let last=0;
+function tick(ms){if(ms-last>35&&canvas.getBoundingClientRect().bottom>0){draw(ms*.00032);last=ms}requestAnimationFrame(tick)}
+if(!reduce){addEventListener('pointermove',e=>shift=(e.clientX/w-.5)*.13);requestAnimationFrame(tick)}
+</script></body></html>

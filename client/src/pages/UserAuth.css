@@ -1,0 +1,77 @@
+@font-face {
+  font-family: Safira Inter;
+  src: url('/horizon/fonts/inter-variable.ttf') format('truetype');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.sf-user-auth {
+  --vx-gold: #e9c888;
+  --vx-text-primary: #f4f0e7;
+  --vx-text-secondary: #c9c6bd;
+  --vx-text-muted: #aaa99f;
+  --vx-surface-input: #1b1e1b;
+  --vx-border-subtle: #ffffff24;
+  font-family: 'Safira Inter', Arial, sans-serif;
+  padding: clamp(16px, 3vw, 50px);
+  background: url('/horizon/champagne-trails.svg') center / 100% 70% no-repeat,
+    radial-gradient(ellipse at 15% 34%, #47402e, transparent 48%), #0d0f0e;
+}
+.sf-user-auth .vx-auth-shell {
+  max-width: 1150px;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  padding: 0;
+  border: 1px solid #7d715350;
+  border-radius: 28px;
+  background: linear-gradient(145deg,#242620,#151715 62%);
+  box-shadow: 0 36px 100px #0008;
+}
+.sf-user-auth .vx-showcase {
+  border: 0;
+  border-radius: 27px 0 0 27px;
+  padding: clamp(24px, 3vw, 46px);
+}
+.sf-user-auth .vx-showcase::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url('/horizon/champagne-trails.svg') center 58% / 160% 44% no-repeat;
+}
+.sf-user-auth .vx-brand img {max-width: 134px;}
+.sf-user-auth .vx-back-pill {background:#10120edb;color:#eee7d6;border:1px solid #c9b48755;}
+.sf-user-auth .vx-slide-title {font-size:clamp(30px,3vw,52px);line-height:1.04;letter-spacing:-.055em;font-weight:450;}
+.sf-user-auth .vx-slide-subtitle {color:#d2cfc4;line-height:1.6;max-width:38ch;}
+.sf-user-auth .vx-form-panel {min-width:0;padding:clamp(22px,3.1vw,48px);}
+.sf-user-auth .vx-form-title {font-size:clamp(30px,2.8vw,46px);line-height:1.1;letter-spacing:-.05em;font-weight:480;}
+.sf-user-auth .vx-form-header {margin-bottom:22px;}
+.sf-user-auth .vx-input {height:45px;border-radius:11px;}
+.sf-user-auth .vx-input:focus {border-color:#d5b77c;box-shadow:0 0 0 3px #d5b77c20;}
+.sf-user-auth .vx-btn-primary {min-height:46px;background:linear-gradient(110deg,#f3d79e,#dbb775);color:#191710;border-radius:24px;box-shadow:0 4px 16px #0003;}
+.sf-user-auth :focus-visible {outline:2px solid #ebcb8e;outline-offset:3px;}
+@media(max-width:920px){
+  .sf-user-auth .vx-auth-shell {grid-template-columns:minmax(0,1fr);max-width:600px;}
+  .sf-user-auth .vx-showcase {min-height:0;padding:18px 22px;border-radius:27px 27px 0 0;}
+  .sf-user-auth .vx-showcase-bottom {display:none;}
+  .sf-user-auth .vx-form-panel {padding:20px clamp(16px,5vw,36px) 30px;}
+  .sf-user-auth .vx-brand img {max-width:108px;}
+}
+@media(max-width:540px){.sf-user-auth {padding:10px;}.sf-user-auth .vx-input {font-size:16px;}}
+@media(prefers-reduced-motion:reduce){.sf-user-auth .vx-showcase>[aria-hidden=true]{transition:none!important;}}
+/* The sign-in task uses a narrow column; registration gets space for paired fields. */
+.sf-user-auth .vx-auth-shell {
+  display:block;width:min(100%,720px);overflow:visible;
+  background:linear-gradient(145deg,#24251f,#161815 55%);
+}
+.sf-signin .vx-auth-shell {max-width:470px;}
+.sf-account-bar {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:20px clamp(20px,4vw,40px);border-bottom:1px solid #ffffff19;
+  background:linear-gradient(105deg,#10120fdd,#151713aa),url('/horizon/editorial-glass.jpg') center 40%/cover;
+  border-radius:27px 27px 0 0;
+}
+.sf-account-bar img {display:block;width:108px;height:auto;}
+.sf-account-switch {color:#efd39a;font-size:14px;padding:8px 0;text-decoration:none;}
+.sf-user-auth .vx-form-panel {padding:clamp(22px,4vw,40px);}
+.sf-field-group {min-width:0;margin:0;padding:0;border:0;display:grid;gap:14px;}
+.sf-field-group + .sf-field-group {margin-top:8px;}
+.sf-field-group legend {float:left;width:100%;padding:0 0 9px;border-bottom:1px solid #ffffff1f;font-size:14px;font-weight:600;color:#e4c994;}
+.sf-field-group legend + * {clear:both;}
+@media(max-width:540px){.sf-field-group{gap:12px;}.sf-user-auth .vx-form-panel{padding:22px 16px;}.sf-account-bar{padding:16px;}}

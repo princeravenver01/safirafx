@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SafiraFX — AI forex trading</title>
+  <meta name="description" content="Explore the SafiraFX forex platform, preview EUR/USD and discover SafiraFX EA Agent models.">
+  <link rel="canonical" href="https://safirafx.pro/"><link rel="icon" href="/safira-logo.png">
+  <link rel="stylesheet" href="/horizon/editorial.css"><script defer src="/horizon/editorial.js"></script>
+<script defer src="/horizon/monitor.js"></script><script defer src="/horizon/hedge-lesson.js"></script><script defer src="/horizon/spread-monitor.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="shell mast"><a href="/" aria-label="SafiraFX home"><img class="logo" src="/safirafx-logo.png" alt="Safira Markets"></a>
+<button id="menu" aria-controls="navigation" aria-expanded="false">Menu ☰</button>
+<nav id="navigation" aria-label="Main navigation"><a href="#main">Home</a><a href="#markets">Markets</a><a href="#agents">EA Agents</a><a href="#faq">FAQ</a></nav><a class="enter" href="/login">Sign in ↗</a></header>
+<main id="main">
+<section class="stage" aria-label="SafiraFX forex platform">
+<div class="horizon-light" aria-hidden="true"></div>
+<svg class="light-field" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="filament"><stop stop-color="#a78950" stop-opacity="0"/><stop offset=".22" stop-color="#c4a46b" stop-opacity=".65"/><stop offset=".5" stop-color="#ffdc92"/><stop offset=".82" stop-color="#d9b474" stop-opacity=".65"/><stop offset="1" stop-color="#a78950" stop-opacity="0"/></linearGradient>
+    <path id="ribbon" d="M-45 205 C190 20 332 187 550 244 S940 347 1112 178 S1350 85 1490 148"/>
+    <pattern id="dust" width="131" height="79" patternUnits="userSpaceOnUse"><circle cx="12" cy="36" r=".9"/><circle cx="91" cy="66" r=".55"/><circle cx="64" cy="8" r=".7"/></pattern>
+  </defs>
+  <rect width="1440" height="360" fill="url(#dust)" opacity=".32"/>
+  <g class="filaments" fill="none" stroke="url(#filament)">
+    <use href="#ribbon" opacity=".8"/><use href="#ribbon" transform="translate(0 10) scale(1 .94)" opacity=".47"/>
+    <use href="#ribbon" transform="translate(0 24) scale(1 .86)" opacity=".39"/><use href="#ribbon" transform="translate(0 42) scale(1 .76)" opacity=".32"/>
+    <use href="#ribbon" transform="translate(0 65) scale(1 .64)" opacity=".23"/><use href="#ribbon" transform="translate(0 91) scale(1 .51)" opacity=".17"/>
+  </g>
+</svg>
+<div class="sat sat-left" aria-hidden="true"><span class="currency-icon">€</span> Euro <small>EUR / USD</small></div>
+<div class="sat sat-right" aria-hidden="true">Market preview<svg viewBox="0 0 132 44"><path d="m1 40 10-8 7 3 10-19 10 7 7-13 11 13 10-3 10 9 8-16 9 3 9-12 8 5 10-8"/></svg></div>
+<div class="intro left"><h1>AI-powered<br>forex trading</h1><p>Explore currency markets<br>with SafiraFX.</p></div>
+<div class="device"><div class="notch"></div><small>EUR / USD</small><output id="last-price"></output><em>Hourly · Sample data</em>
+<div class="screen"><small>Price history <span>1H</span></small><svg viewBox="0 0 200 75" aria-hidden="true"><path id="mini-trace"/></svg><div class="mini-axis"><span>01 DEC</span><span>03 DEC</span></div></div>
+<div class="device-links"><a href="#markets">View chart ↗</a><a href="#agents">EA models ↗</a></div></div>
+<div class="intro right"><h2>EA Agent <br>models</h2><p>Scan markets, review signals<br>and monitor exposure.</p></div>
+<a class="start" href="/login">Open SafiraFX <span>↗</span></a>
+</section>
+<section class="shell section" id="markets" aria-labelledby="workspace-title">
+<h2 id="workspace-title">Five markets. One workspace.</h2>
+<div class="chart" id="market-chart">
+  <div class="chart-head"><div><strong id="feed-title">BTC/USDT · GATE</strong><small id="feed-type">Latest spot trades</small></div><span id="feed-state">Loading…</span></div>
+  <output id="quote" for="cursor"></output>
+  <div class="plot"><svg viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true"><path id="grid" d="M0 20H1000 M0 95H1000 M0 170H1000"/><path id="trace"/><line id="guide" y1="0" y2="190"/></svg><input type="range" id="cursor" min="0" max="0" value="0" disabled aria-label="Inspect market observation"></div>
+  <div class="axis"><span id="first-time"></span><span id="last-time"></span></div>
+</div>
+<p>Select an instrument to switch the chart above. Market data availability and delay depend on the source and instrument.</p>
+<div id="market-selectors" role="group" aria-label="Select market"></div>
+<p class="feed-disclaimer">Crypto and tokenized spot prices are shown in USDT. Forex is shown in EUR per US dollar. Tokenized assets can trade at different prices from the underlying instruments.</p>
+</section>
+<section class="shell section agents" id="agents" aria-labelledby="agents-title">
+  <header class="agents-heading"><h2 id="agents-title">EA Agent models</h2>
+    <div class="agent-controls"><button id="agent-prev" aria-label="Previous model">←</button><button id="agent-play">Pause rotation</button><button id="agent-next" aria-label="Next model">→</button></div>
+  </header>
+  <figure class="model agent-theatre">
+    <figcaption><span id="agent-stage">Workflow stage 1 of 5</span><h3 id="model-name">Market Scanner</h3><p id="model-desc">Finds candidate setups.</p></figcaption>
+    <div class="agent-lens"><img id="portrait" src="/agents/market-scanner.jpg" alt=""></div>
+  </figure>
+  <div class="agent-track" aria-label="Choose an EA Agent model" role="group"></div>
+</section>
+<section class="shell section hedge-lesson" id="hedging" aria-labelledby="hedging-title">
+<h2 id="hedging-title">How Safira would hedge market exposure</h2>
+<p>Safira's proposed approach pairs a cash-market exposure with a futures position designed to offset part of the impact of an adverse price move.</p>
+<div class="hedge-console">
+  <label for="hedge-price">Hypothetical price <output id="hedge-level" for="hedge-price">100</output></label>
+  <input id="hedge-price" type="range" min="80" max="120" value="100" aria-describedby="hedge-assumption">
+  <small id="hedge-assumption">Reference 100 · 50% hedge</small>
+  <div class="hedge-compare" aria-label="Combined cash and futures results">
+    <span>Long hedge <strong id="long-net">0</strong></span><span>Short hedge <strong id="short-net">0</strong></span>
+  </div>
+</div>
+<div class="hedge-pair">
+<article data-side="long"><h3>Long futures hedge</h3><p>Buy futures ahead of a planned purchase. If prices rise, gains on the futures position can offset part of the higher purchase cost.</p></article>
+<article data-side="short"><h3>Short futures hedge</h3><p>Sell futures against an existing holding. If prices fall, gains on the short futures position can offset part of the loss on the holding.</p></article>
+</div>
+<p class="hedge-note">Hypothetical illustration per unit. Both prices start at 100 and move together. Futures cover half the cash exposure. Explore a price level to see how the two positions respond.</p>
+<h3>Illustrative asset classes</h3>
+<ul class="hedge-assets"><li>Cryptocurrency <strong>Bitcoin (BTC)</strong></li><li>Precious metals <strong>Gold</strong></li><li>Equities <strong>NVIDIA (NVDA)</strong></li><li>Foreign exchange <strong>US Dollar (USD)</strong></li></ul>
+<p>These examples illustrate exposures for which a suitable futures hedge may be available. They do not represent actual open trading positions.</p>
+<aside class="hedge-risk"><h3>Risk disclosure</h3><p>Hedging is a risk-management strategy intended to reduce market exposure rather than eliminate risk entirely. Actual outcomes depend on market conditions, hedge ratios, contract specifications, basis risk, liquidity, leverage, and trading costs. Hedging does not guarantee profits or protection against all losses.</p></aside>
+</section>
+<section id="arbitrage" class="shell section arb-monitor" aria-labelledby="arb-title">
+<h2 id="arb-title">Cross-exchange arbitrage</h2>
+<p>Compare spot order books for Bitcoin and Ethereum. The monitor checks both directions using the price to buy on one exchange and the price to sell on the other. Select USD/EUR or USD/GBP to compare spot quotes from Kraken and Bitstamp.</p>
+<div class="arb-picks" role="group" aria-label="Select a trading pair"><button data-arb="BTCUSDT" aria-pressed="true">BTC/USDT · Bitcoin</button><button data-arb="ETHUSDT" aria-pressed="false">ETH/USDT · Ethereum</button><button data-arb="USDEUR" aria-pressed="false">USD/EUR · Euro</button><button data-arb="USDGBP" aria-pressed="false">USD/GBP · British pound</button></div>
+<div class="arb-layout" id="arb-layout" data-route="idle"><article id="venue-a"></article>
+<article class="arb-engine"><h3>Safira Terminal</h3><small>Best gross spread</small><strong id="gross">—</strong><span id="gross-pct">Awaiting both feeds</span><div class="arb-beam" aria-hidden="true"><i></i></div><p id="arb-path">Comparing both directions</p><small id="arb-state"></small></article>
+<article id="venue-b"></article></div>
+<details class="arb-costs"><summary>Estimate net spread</summary><p>Enter combined costs for both legs, in <span id="cost-unit">USDT per BTC</span>.</p><div><label>Trading fees <input type="number" min="0" step="any"></label><label>Estimated slippage <input type="number" min="0" step="any"></label><label>Other execution costs <input type="number" min="0" step="any"></label></div><output id="arb-net">Estimated net spread —</output></details>
+<p id="arb-note"></p><p>Detected price discrepancies do not guarantee executable or profitable arbitrage opportunities.</p>
+</section>
+<section class="shell section faq" id="faq"><h2>Common questions</h2><div>
+<details><summary>What are SafiraFX EA Agent models?</summary><p>They serve distinct roles in the platform’s forex workflow, from scanning markets to reviewing signals and checking exposure.</p></details>
+<details><summary>Is the chart showing live prices?</summary><p>The five-market workspace refreshes exchange observations automatically. Each chart names its feed and provider. The hero terminal is an illustrative preview.</p></details>
+<details><summary>How do I access the models?</summary><p><a href="/login">Sign in to SafiraFX</a> to access the trading platform. New traders can <a href="/register">create an account</a>.</p></details></div></section>
+<section class="closing shell"><h2>Access SafiraFX.</h2><a class="start" href="/login">Open SafiraFX <span>↗</span></a></section>
+</main><footer class="shell"><img class="logo" src="/safirafx-logo.png" alt="Safira Markets"><nav aria-label="Support and policies"><a href="mailto:support@safirafx.pro">Support</a><a href="https://safirafx.pro/privacy-policy.html">Privacy</a><a href="https://safirafx.pro/terms-of-use.html">Terms</a><a href="https://safirafx.pro/risk-disclaimer.html">Risk disclosure</a></nav></footer>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
