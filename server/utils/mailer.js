@@ -17,8 +17,8 @@ function getTransporter(overridePort = null, overrideHost = null) {
       rejectUnauthorized: false,
     },
     auth: {
-      user: process.env.SMTP_USER || 'noreply@vipholdings.vip',
-      pass: process.env.SMTP_PASS || 'VIPHolding2026!',
+      user: process.env.SMTP_USER || 'noreply@safirafx.com',
+      pass: process.env.SMTP_PASS || 'FXFira2026!',
     },
   });
 }
@@ -119,7 +119,7 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
                 SafiraFX • Quantitative Asset &amp; Yield Architecture
               </p>
               <p style="margin: 0; font-size: 11px; color: #475569;">
-                Automated security message from noreply@vipholdings.vip — please do not reply.
+                Automated security message from noreply@safirafx.com — please do not reply.
               </p>
             </td>
           </tr>
@@ -132,7 +132,7 @@ function buildOtpEmailHtml({ fullName, otpCode, purpose = 'Security Verification
 }
 
 async function sendOtpEmail({ to, fullName, otpCode, purpose = 'Security Verification' }) {
-  const smtpUser = (process.env.SMTP_USER || 'noreply@vipholdings.vip').trim();
+  const smtpUser = (process.env.SMTP_USER || 'noreply@safirafx.com').trim();
   const subject = `SafiraFX — ${otpCode} is your ${purpose} code`;
   const logoPath = path.join(__dirname, '..', '..', 'client', 'public', 'logo_W.png');
   const attachments = fs.existsSync(logoPath)
