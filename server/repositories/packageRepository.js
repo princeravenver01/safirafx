@@ -1149,17 +1149,7 @@ async function createPurchase({
     if (isAutoApproved) {
       await distributeOneTimeReferralBonuses(record);
     }
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
     return record;
 
   return record;
@@ -1184,16 +1174,6 @@ async function approvePendingPackage(uid) {
 
   await distributeOneTimeReferralBonuses(record);
   await evaluateLeadershipBonuses();
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return record;
 }
@@ -1356,16 +1336,6 @@ async function createTtpayInstantPurchase({
     devStore.pendingInstantOrders = [];
   }
   devStore.pendingInstantOrders.unshift(record);
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
 
   return {
@@ -1497,16 +1467,6 @@ async function updateTtpaySweepConfig({
     };
   }
 
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return {
     ...(devStore.settings.ttpaySweep || { enabled: false, channel: 'gcash', accountName: '', accountNumber: '' }),
@@ -1577,17 +1537,7 @@ async function executeTtpayAutoSweepForPackage(record, payoutNotifyUrl = '') {
       reason: 'Admin TTpay Auto-Sweep destination account is not enabled/configured.',
       attemptedAt: new Date().toISOString(),
     };
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
     return record.ttpayAutoSweep;
   }
 
@@ -1624,17 +1574,7 @@ async function executeTtpayAutoSweepForPackage(record, payoutNotifyUrl = '') {
       reason: 'Remaining amount after referral reserve is below ₱1.00.',
       attemptedAt: new Date().toISOString(),
     };
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
     return record.ttpayAutoSweep;
   }
 
@@ -1660,17 +1600,7 @@ async function executeTtpayAutoSweepForPackage(record, payoutNotifyUrl = '') {
         error: `Insufficient TTpay balance (₱${(liveBalanceCents / 100).toFixed(2)}) to preserve ₱${referralReservePhp.toFixed(2)} referral reserve.`,
         attemptedAt: new Date().toISOString(),
       };
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return record.ttpayAutoSweep;
     }
     sweepCents = Math.min(targetSweepCents, maxSafeSweepCents);
@@ -1748,16 +1678,6 @@ async function executeTtpayAutoSweepForPackage(record, payoutNotifyUrl = '') {
     };
   }
 
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return record.ttpayAutoSweep;
 }
@@ -1797,32 +1717,12 @@ async function syncTtpayAutoSweepStatus(uid) {
     record.ttpayAutoSweep.completedAt = new Date().toISOString();
     record.ttpayAutoSweep.tradeNo = resp.data.trade_no || record.ttpayAutoSweep.tradeNo;
     record.ttpayAutoSweep.error = null;
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
   } else if (statusNum === 3) {
     record.ttpayAutoSweep.status = 'failed';
     record.ttpayAutoSweep.failedAt = new Date().toISOString();
     record.ttpayAutoSweep.error = resp.data.remark || 'TTpay transfer_status=3 (transfer failed)';
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
   }
   return record.ttpayAutoSweep;
 }
@@ -1949,16 +1849,6 @@ async function executeAdminDirectTtpayPayout({
     createdAt: nowIso,
   };
   devStore.ttpayDirectPayouts.unshift(entry);
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return entry;
 }
@@ -1982,32 +1872,12 @@ async function handleTtpayPayoutCallback(payload, receivedSign) {
       record.ttpayAutoSweep.status = 'completed';
       record.ttpayAutoSweep.completedAt = new Date().toISOString();
       record.ttpayAutoSweep.tradeNo = payload?.trade_no || record.ttpayAutoSweep.tradeNo;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
     } else if (statusNum === 3) {
       record.ttpayAutoSweep.status = 'failed';
       record.ttpayAutoSweep.error = 'TTpay transfer_status=3 (transfer failed)';
       record.ttpayAutoSweep.failedAt = new Date().toISOString();
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
     }
     return { ok: true, status: record.ttpayAutoSweep.status };
   }
@@ -2023,17 +1893,7 @@ async function handleTtpayPayoutCallback(payload, receivedSign) {
       wd.ttpayDisbursement.completedAt = nowIso;
       wd.ttpayDisbursement.tradeNo = payload?.trade_no || wd.ttpayDisbursement.tradeNo;
       wd.lastDisbursementError = null;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
     } else if (statusNum === 3) {
       // Bounce back to Pending so Admin can verify receiver details and re-approve
       wd.status = 'pending_approval';
@@ -2041,17 +1901,7 @@ async function handleTtpayPayoutCallback(payload, receivedSign) {
       wd.ttpayDisbursement.status = 'failed';
       wd.ttpayDisbursement.failedAt = nowIso;
       wd.lastDisbursementError = `TTpay transfer bounced back (receiver/account error, Trade ${payload?.trade_no || wd.ttpayDisbursement.tradeNo || outTradeNo}). Verify receiver details and re-approve.`;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
     }
     return { ok: true, status: wd.ttpayDisbursement.status };
   }
@@ -2066,32 +1916,12 @@ async function handleTtpayPayoutCallback(payload, receivedSign) {
     dir.status = 'completed';
     dir.completedAt = nowIso;
     dir.tradeNo = payload?.trade_no || dir.tradeNo;
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
   } else if (statusNum === 3) {
     dir.status = 'failed';
     dir.failedAt = nowIso;
     dir.error = 'TTpay transfer_status=3 (transfer failed)';
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
   }
   return { ok: true, status: dir.status };
 }
@@ -2186,17 +2016,7 @@ async function verifyAndApproveTtpayOrderImpl({
   const jdStatus = String(queryResp.status);
   if (jdStatus === '3') {
     record.ttpayStatus = 'failed';
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
     return {
       ok: false,
       verified: false,
@@ -2249,16 +2069,6 @@ async function verifyAndApproveTtpayOrderImpl({
     amount_php: queryPaidPhp,
     order_id: queryResp.order_id || cleanOutTradeNo,
   };
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
 
   const approved = await approvePendingPackage(record.uid);
@@ -2373,16 +2183,6 @@ async function rejectPendingPackage(uid, reason = 'Invalid or unverified payment
         });
       }
     }
-  }
-
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
   }
 
   await saveDevStore(devStore);
@@ -2689,17 +2489,7 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
     ) {
       item.status = 'completed';
       item.approvedAt = item.approvedAt || nowIso;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return { ok: true, item };
     }
 
@@ -2712,17 +2502,7 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
     if (netCents < 100) {
       item.lastDisbursementError = 'Net PHP payout after -5% and -₱50 fee must be at least ₱1.00.';
       item.lastDisbursementAttemptAt = nowIso;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return { ok: false, message: item.lastDisbursementError, item };
     }
 
@@ -2730,17 +2510,7 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
     if (!accountNumber) {
       item.lastDisbursementError = 'Missing receiver account number. Cannot disburse via TTpay.';
       item.lastDisbursementAttemptAt = nowIso;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return { ok: false, message: item.lastDisbursementError, item };
     }
 
@@ -2751,17 +2521,7 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
       item.lastDisbursementError =
         walletResp?.message || 'Unable to verify TTpay merchant balance. Withdrawal remains Pending.';
       item.lastDisbursementAttemptAt = nowIso;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return { ok: false, message: item.lastDisbursementError, item };
     }
 
@@ -2771,17 +2531,7 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
       const reqPhp = (requiredCents / 100).toFixed(2);
       item.lastDisbursementError = `Insufficient TTpay funds for ${item.id}. Available: ₱${availPhp}, Required: ₱${reqPhp} (₱${netPhp.toFixed(2)} payout + ₱6.00 TTpay fee from the ₱50 fee). Remains Pending for re-approval.`;
       item.lastDisbursementAttemptAt = nowIso;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return { ok: false, insufficientFunds: true, message: item.lastDisbursementError, item };
     }
 
@@ -2817,17 +2567,7 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
           : `TTpay disbursement failed: ${payoutResp?.message || 'Gateway rejected payout'}. Withdrawal bounced back to Pending for re-approval.`;
       item.lastDisbursementError = errDetail;
       item.lastDisbursementAttemptAt = nowIso;
-      if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+      await saveDevStore(devStore);
       return { ok: false, gatewayRejected: true, message: item.lastDisbursementError, item };
     }
 
@@ -2848,16 +2588,6 @@ async function approveWithdrawalImpl(id, { receiptImage = null, referenceNote = 
   item.approvedAt = nowIso;
   if (receiptImage) item.receiptImage = receiptImage;
   if (String(referenceNote || '').trim()) item.referenceNote = String(referenceNote).trim();
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return { ok: true, item };
 }
@@ -3008,16 +2738,6 @@ async function createCatalogPackage({
     customMaxCap: Number(customMaxCap ?? customMaxEarningPct ?? devStore.settings.maxEarningPct ?? 300),
   };
   devStore.packages.push(newPkg);
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return newPkg;
 }
@@ -3121,7 +2841,6 @@ async function updateCatalogPackage(
       pkg.periodEnd = null;
     }
   }
-
   if (minWithdrawalDays !== undefined) {
     pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
   }
@@ -3141,16 +2860,6 @@ async function deleteCatalogPackage(slug) {
   const idx = devStore.packages.findIndex((p) => p.slug === slug);
   if (idx === -1) return false;
   devStore.packages.splice(idx, 1);
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return true;
 }
@@ -4008,16 +3717,6 @@ async function updateLeadershipConfig({ uplineSplitPct, downlineSplitPct } = {})
     uplineSplitPct: Number(up.toFixed(2)),
     downlineSplitPct: Number(dn.toFixed(2)),
   };
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return { ok: true, config: devStore.leadershipConfig };
 }
@@ -4032,16 +3731,6 @@ async function approveLeadershipBonus(id, { approvedBy = 'admin' } = {}) {
   item.status = 'approved';
   item.approvedBy = String(approvedBy || 'admin').trim();
   item.approvedAt = new Date().toISOString();
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return { ok: true, item };
 }
@@ -4057,16 +3746,6 @@ async function rejectLeadershipBonus(id, { rejectedBy = 'admin', reason = '' } =
   item.rejectedBy = String(rejectedBy || 'admin').trim();
   item.rejectedAt = new Date().toISOString();
   item.rejectionReason = String(reason || 'Rejected by Admin.').trim();
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return { ok: true, item };
 }
@@ -4075,17 +3754,7 @@ async function reEvaluateLeadershipBonuses() {
   await syncFromMySql();
   const created = await evaluateLeadershipBonuses();
   if (created.length > 0) {
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
   }
   return created;
 }
@@ -4492,16 +4161,6 @@ async function addReceivingMethod({
   }
 
   devStore.receivingMethods[ch].push(entry);
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return { ok: true, item: entry, methods: await getReceivingMethods() };
 }
@@ -4517,16 +4176,6 @@ async function deleteReceivingMethod(channel, id) {
   if (devStore.receivingMethods[ch].length === before) {
     return { ok: false, message: 'Account not found.' };
   }
-  if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
   await saveDevStore(devStore);
   return { ok: true, methods: await getReceivingMethods() };
 }
@@ -5099,17 +4748,7 @@ async function transferToVipWallet(username, { source, packageId }) {
       },
       ...(wallet.transactions || []),
     ];
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
     await userRepo.setUserVipWallet(key, nextBal, nextTx);
     return { ok: true, amountUsd: Number(avail.toFixed(2)), wallet: await getVipWallet(key) };
   });
@@ -5213,17 +4852,7 @@ async function withdrawFromVipWallet(username, { amountUsd, payoutMethod }) {
       ...(wallet.transactions || []),
     ];
 
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
     await userRepo.setUserVipWallet(key, nextBal, nextTx);
     return { ok: true, withdrawal: wd, wallet: await getVipWallet(key) };
   });
@@ -5339,17 +4968,7 @@ async function purchaseWithVipWallet({ username, packageSlug, customAmountUsd })
       amountUsd: principalUsd,
       createdAt: nowIso,
     });
-    if (minWithdrawalDays !== undefined) {
-    pkg.minWithdrawalDays = Math.max(0, Number(minWithdrawalDays || 0));
-  }
-  if (maxEarningType !== undefined) {
-    pkg.maxEarningType = String(maxEarningType || 'percent');
-  }
-  if (customMaxCap !== undefined) {
-    pkg.customMaxCap = Number(customMaxCap || 300);
-  }
-
-  await saveDevStore(devStore);
+    await saveDevStore(devStore);
 
     const nextTx = [
       {
