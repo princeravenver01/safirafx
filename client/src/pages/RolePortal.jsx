@@ -68,8 +68,8 @@ export default function RolePortal({ role = 'user' }) {
         <header className="vx-portal-topbar">
           <a href="/" className="vx-brand" aria-label="SafiraFX">
             <img
-              src="/safirafx-logo.png"
-              alt="SafiraFX"
+              src="/brand/safira-markets-horizontal.webp"
+              alt="Safira Markets"
               style={{ height: 48, width: 'auto', objectFit: 'contain', display: 'block', margin: '-8px 0' }}
             />
           </a>

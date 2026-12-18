@@ -204,7 +204,7 @@ export default function NetworkTreeView() {
           cursor: dragging ? 'grabbing' : 'grab',
           userSelect: 'none',
           touchAction: 'none',
-          background: 'radial-gradient(circle at top, rgba(212, 175, 55, 0.05), rgba(10, 13, 10, 0.96) 70%)',
+          background: 'radial-gradient(circle at top, rgba(212, 175, 55, 0.05), rgba(12, 8, 6, 0.96) 70%)',
         }}
       >
         {loading ? (
@@ -266,9 +266,9 @@ export default function NetworkTreeView() {
                     height: NODE_H,
                     borderRadius: 14,
                     padding: '8px 10px',
-                    background: n.level === 0 ? 'rgba(212, 175, 55, 0.14)' : 'rgba(20, 24, 20, 0.95)',
+                    background: n.level === 0 ? 'rgba(212, 175, 55, 0.14)' : 'rgba(35, 23, 13, 0.95)',
                     border: isSelected || isMatched
-                      ? '1.5px solid #d4af37'
+                      ? '1.5px solid #efbc69'
                       : '1px solid rgba(255,255,255,0.12)',
                     display: 'flex',
                     flexDirection: 'column',
@@ -282,9 +282,9 @@ export default function NetworkTreeView() {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                     {n.level === 0 ? (
-                      <Crown size={15} style={{ color: '#d4af37' }} />
+                      <Crown size={15} style={{ color: '#efbc69' }} />
                     ) : (
-                      <User size={14} style={{ color: '#c0c6d0' }} />
+                      <User size={14} style={{ color: '#e7d5ba' }} />
                     )}
                     <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#fff', maxWidth: 96, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       @{n.username}

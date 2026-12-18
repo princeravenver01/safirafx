@@ -73,7 +73,7 @@ export default function TransactionsView() {
           <div className="vx-active-eyebrow">
             <ArrowLeftRight size={13} /> {t('transactions.eyebrow')}
           </div>
-          <h1>{t('transactions.title')}</h1>
+          <h2>{t('transactions.title')}</h2>
           <p>{t('transactions.subtitle')}</p>
         </div>
 
@@ -230,7 +230,7 @@ export default function TransactionsView() {
                       const pct = Math.min(92, Math.round(35 + mins * 8));
                       return (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 4, minWidth: 112 }}>
-                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10.5, color: '#d4af37' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 10.5, color: '#efbc69' }}>
                             <span>Verifying...</span>
                             <span>{pct}%</span>
                           </div>
@@ -240,7 +240,7 @@ export default function TransactionsView() {
                                 width: `${pct}%`,
                                 height: '100%',
                                 borderRadius: 999,
-                                background: 'linear-gradient(90deg, #d4af37, #d4af37)',
+                                background: 'linear-gradient(90deg, #efbc69, #efbc69)',
                                 transition: 'width 0.6s ease',
                               }}
                             />

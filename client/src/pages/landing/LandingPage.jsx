@@ -258,7 +258,7 @@ export default function LandingPage() {
       <footer className="vx-landing-footer">
         <div className="vx-footer-top">
           <div className="vx-footer-brand">
-            <img src="/logo_W.png" alt="SafiraFX" />
+            <img src="/brand/safira-markets-horizontal.webp" alt="Safira Markets" />
             <p className="vx-footer-company">{copy.fullCompanyName}</p>
             <p className="vx-footer-statement">{copy.footer.statement}</p>
           </div>

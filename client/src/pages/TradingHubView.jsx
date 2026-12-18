@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, Clock, Sparkles, X } from 'lucide-react';
-import TerminalEAgentsBanner from '../components/TerminalEAgentsBanner';
 import './TradingHubView.css';
 
 const MARKETS = {
@@ -343,7 +342,7 @@ export default function TradingHubView() {
     };
   }, [points]);
 
-  const lineColor = isUp ? '#c0c6d0' : '#d4af37';
+  const lineColor = isUp ? '#ffd58b' : '#ef8775';
   const totalEst = ((Number(amountInput) || 0) * livePrice).toFixed(2);
 
   const closePopup = () => {
@@ -356,16 +355,10 @@ export default function TradingHubView() {
 
   return (
     <div className="vx-trade-page">
-      <TerminalEAgentsBanner />
       {/* Header Controls */}
       <div className="vx-trade-header">
         <div>
-          <h1 className="vx-trade-title">
-            <span>Trading</span> Hub
-          </h1>
-          <p className="vx-trade-sub">
-            Execute trades across Forex, Indices, Commodities &amp; Crypto
-          </p>
+          <h2 className="vx-trade-title">Market preview</h2>
         </div>
 
         <div className="vx-trade-controls">
@@ -495,7 +488,7 @@ export default function TradingHubView() {
             {orderBook.asks.map((row, idx) => (
               <div key={`ask-${idx}`} className="vx-ob-row">
                 <span className="vx-ob-bar is-ask" style={{ width: `${row.pct}%` }} />
-                <span style={{ color: '#d4af37', fontWeight: 600 }}>{row.price}</span>
+                <span style={{ color: '#efbc69', fontWeight: 600 }}>{row.price}</span>
                 <span>{row.amount}</span>
                 <span style={{ color: 'var(--vx-text-secondary)' }}>{row.total}</span>
               </div>
@@ -511,7 +504,7 @@ export default function TradingHubView() {
             {orderBook.bids.map((row, idx) => (
               <div key={`bid-${idx}`} className="vx-ob-row">
                 <span className="vx-ob-bar is-bid" style={{ width: `${row.pct}%` }} />
-                <span style={{ color: '#c0c6d0', fontWeight: 600 }}>{row.price}</span>
+                <span style={{ color: '#e7d5ba', fontWeight: 600 }}>{row.price}</span>
                 <span>{row.amount}</span>
                 <span style={{ color: 'var(--vx-text-secondary)' }}>{row.total}</span>
               </div>
@@ -621,7 +614,7 @@ export default function TradingHubView() {
           <div className="vx-ob-list" style={{ gap: 5 }}>
             {recentTrades.map((t) => (
               <div key={t.id} className="vx-ob-row">
-                <span style={{ color: t.isBuy ? '#c0c6d0' : '#d4af37', fontWeight: 600 }}>
+                <span style={{ color: t.isBuy ? '#e7d5ba' : '#efbc69', fontWeight: 600 }}>
                   {t.price}
                 </span>
                 <span>{t.amount}</span>

@@ -86,7 +86,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
         .sf-ref-bento { display: flex; flex-direction: column; gap: 18px; }
         .sf-ref-top { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; }
         .sf-ref-card {
-          background: #14151a;
+          background: #16100b;
           border: 1px solid rgba(192, 198, 208, 0.12);
           border-radius: 20px;
           padding: 24px;
@@ -94,14 +94,14 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
           overflow: hidden;
         }
         .sf-ref-hero {
-          background: radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.2), transparent 50%), #14151a;
+          background: radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.2), transparent 50%), #16100b;
           border-color: rgba(212, 175, 55, 0.32);
         }
         .sf-ref-eyebrow {
           font-size: 0.7rem;
           letter-spacing: 0.12em;
           font-weight: 700;
-          color: #f5d77f;
+          color: #ffcf7b;
           text-transform: uppercase;
           margin-bottom: 8px;
         }
@@ -109,7 +109,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: #0d0e12;
+          background: #0c0907;
           border: 1px solid rgba(192, 198, 208, 0.16);
           border-radius: 14px;
           padding: 8px 10px 8px 16px;
@@ -118,13 +118,13 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
         .sf-ref-url {
           flex: 1;
           font-size: 0.84rem;
-          color: #e5e7eb;
+          color: #fff4df;
           overflow: hidden;
           text-overflow: ellipsis;
           white-space: nowrap;
         }
         .sf-gold-pill {
-          background: linear-gradient(135deg, #f5d77f, #d4af37);
+          background: linear-gradient(135deg, #ffcf7b, #efbc69);
           color: #111111;
           border: none;
           border-radius: 10px;
@@ -138,7 +138,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
         }
         .sf-silver-pill {
           background: rgba(192, 198, 208, 0.08);
-          color: #e5e7eb;
+          color: #fff4df;
           border: 1px solid rgba(192, 198, 208, 0.18);
           border-radius: 10px;
           padding: 9px 14px;
@@ -155,7 +155,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
           gap: 14px;
         }
         .sf-tier-card {
-          background: #14151a;
+          background: #16100b;
           border: 1px solid rgba(192, 198, 208, 0.12);
           border-radius: 18px;
           padding: 18px;
@@ -165,7 +165,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
           gap: 14px;
         }
         .sf-tier-card.is-primary {
-          background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), #14151a 65%);
+          background: linear-gradient(160deg, rgba(212, 175, 55, 0.14), #16100b 65%);
           border-color: rgba(212, 175, 55, 0.45);
         }
         .sf-tier-pct {
@@ -187,9 +187,9 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
         <div className="sf-ref-card sf-ref-hero">
           <div className="sf-ref-eyebrow">SafiraFX Partner Program &bull; 4-Level Structure</div>
           <h2 style={{ fontSize: '1.45rem', margin: '0 0 6px', color: '#fff' }}>
-            Invite Partners &amp; Earn Instant Commissions
+            Invite a partner
           </h2>
-          <p style={{ fontSize: '0.82rem', color: '#9ca3af', margin: 0 }}>
+          <p style={{ fontSize: '0.82rem', color: '#c2b29e', margin: 0 }}>
             Share your personal invite link to earn 5% Introducing Bonus on direct referrals and 3% / 1% / 1% Indirect Bonus across Levels 2–4.
           </p>
 
@@ -204,7 +204,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
             </button>
           </div>
 
-          <div style={{ fontSize: '0.73rem', color: '#c0c6d0' }}>
+          <div style={{ fontSize: '0.73rem', color: '#e7d5ba' }}>
             Direct Referral withdrawals: Request within 24 hrs &bull; Credited following day &bull; Min $100 &bull; Less 5% fee
           </div>
         </div>
@@ -212,23 +212,23 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
         <div className="sf-ref-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-              <span style={{ fontSize: '0.78rem', color: '#9ca3af', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-                <Wallet size={14} color="#f5d77f" /> Withdrawable Commission
+              <span style={{ fontSize: '0.78rem', color: '#c2b29e', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                <Wallet size={14} color="#ffcf7b" /> Withdrawable Commission
               </span>
-              <span style={{ fontSize: '0.72rem', color: '#c0c6d0' }}>Total Earned: ${fmt(summary.totalEarnedUsd)}</span>
+              <span style={{ fontSize: '0.72rem', color: '#e7d5ba' }}>Total Earned: ${fmt(summary.totalEarnedUsd)}</span>
             </div>
-            <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#f5d77f', marginBottom: 14 }}>
+            <div style={{ fontSize: '2.1rem', fontWeight: 800, color: '#ffcf7b', marginBottom: 14 }}>
               ${fmt(summary.withdrawableUsd)}
             </div>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 14 }}>
-            <div style={{ background: '#0d0e12', borderRadius: 12, padding: '10px 12px', border: '1px solid rgba(192,198,208,0.1)' }}>
-              <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Direct Invites (L1)</div>
+            <div style={{ background: '#0c0907', borderRadius: 12, padding: '10px 12px', border: '1px solid rgba(192,198,208,0.1)' }}>
+              <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Direct Invites (L1)</div>
               <strong style={{ fontSize: '1.1rem', color: '#fff' }}>{summary.directCount}</strong>
             </div>
-            <div style={{ background: '#0d0e12', borderRadius: 12, padding: '10px 12px', border: '1px solid rgba(192,198,208,0.1)' }}>
-              <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Total Team (L1–L4)</div>
+            <div style={{ background: '#0c0907', borderRadius: 12, padding: '10px 12px', border: '1px solid rgba(192,198,208,0.1)' }}>
+              <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Total Team (L1–L4)</div>
               <strong style={{ fontSize: '1.1rem', color: '#fff' }}>{summary.teamCount}</strong>
             </div>
           </div>
@@ -247,32 +247,32 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
             <div key={tier.level} className={`sf-tier-card ${tier.primary ? 'is-primary' : ''}`}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <div style={{ fontSize: '0.72rem', color: tier.primary ? '#f5d77f' : '#9ca3af', fontWeight: 700 }}>
+                  <div style={{ fontSize: '0.72rem', color: tier.primary ? '#ffcf7b' : '#c2b29e', fontWeight: 700 }}>
                     {tier.title.toUpperCase()}
                   </div>
-                  <div style={{ fontSize: '0.74rem', color: '#71717a', marginTop: 2 }}>{tier.sub}</div>
+                  <div style={{ fontSize: '0.74rem', color: '#ad9e8c', marginTop: 2 }}>{tier.sub}</div>
                 </div>
-                <span className="sf-tier-pct" style={{ color: tier.primary ? '#f5d77f' : '#ffffff' }}>
+                <span className="sf-tier-pct" style={{ color: tier.primary ? '#ffcf7b' : '#ffffff' }}>
                   {tier.pct}%
                 </span>
               </div>
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.8rem', paddingTop: 10, borderTop: '1px solid rgba(192,198,208,0.08)' }}>
-                <span style={{ color: '#9ca3af', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
+                <span style={{ color: '#c2b29e', display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                   <Users size={13} /> {stats.count} members
                 </span>
-                <strong style={{ color: tier.primary ? '#f5d77f' : '#c0c6d0' }}>+${fmt(stats.earned)}</strong>
+                <strong style={{ color: tier.primary ? '#ffcf7b' : '#e7d5ba' }}>+${fmt(stats.earned)}</strong>
               </div>
             </div>
           );
         })}
       </div>
-      {/* Referral Transaction History */}
+      {/* Referral history */}
       <div className="sf-ref-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
           <div>
             <h3 style={{ margin: 0, fontSize: '1rem', color: '#ffffff' }}>Referral Transaction History</h3>
-            <p style={{ margin: '2px 0 0', fontSize: '0.76rem', color: '#8b95a5' }}>
+            <p style={{ margin: '2px 0 0', fontSize: '0.76rem', color: '#c2b29e' }}>
               Introducing Bonus (Level 1 • 5%) &amp; Indirect Bonus (Levels 2–4 • 3% / 1% / 1%)
             </p>
           </div>
@@ -280,7 +280,7 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
         <div style={{ overflowX: 'auto' }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.8rem' }}>
             <thead>
-              <tr style={{ background: '#0d0e12', color: '#71717a', textAlign: 'left' }}>
+              <tr style={{ background: '#0c0907', color: '#ad9e8c', textAlign: 'left' }}>
                 <th style={{ padding: '10px 8px' }}>Date</th>
                 <th style={{ padding: '10px 8px' }}>Category</th>
                 <th style={{ padding: '10px 8px' }}>Level</th>
@@ -292,20 +292,20 @@ export default function ReferralNetworkView({ onNavigateWithdrawals }) {
             <tbody>
               {refHistory.length === 0 ? (
                 <tr>
-                  <td colSpan={6} style={{ textAlign: 'center', color: '#71717a', padding: 22 }}>
+                  <td colSpan={6} style={{ textAlign: 'center', color: '#ad9e8c', padding: 22 }}>
                     No referral transactions recorded yet.
                   </td>
                 </tr>
               ) : (
                 refHistory.map((r, i) => (
-                  <tr key={i} style={{ borderBottom: '1px solid rgba(192,198,208,0.06)', color: '#d1d5db' }}>
+                  <tr key={i} style={{ borderBottom: '1px solid rgba(192,198,208,0.06)', color: '#eadbc7' }}>
                     <td style={{ padding: '11px 8px' }}>{new Date(r.createdAt || Date.now()).toLocaleDateString()}</td>
                     <td style={{ padding: '11px 8px' }}>{Number(r.level) === 1 ? 'Introducing Bonus' : 'Indirect Bonus'}</td>
                     <td style={{ padding: '11px 8px' }}>Level {r.level || 1}</td>
                     <td style={{ padding: '11px 8px' }}>@{r.fromUsername || r.sourceUser || 'member'}</td>
-                    <td style={{ padding: '11px 8px', color: '#f5d77f', fontWeight: 700 }}>+${fmt(r.amountUsd || r.bonusUsd || 0)}</td>
+                    <td style={{ padding: '11px 8px', color: '#ffcf7b', fontWeight: 700 }}>+${fmt(r.amountUsd || r.bonusUsd || 0)}</td>
                     <td style={{ padding: '11px 8px' }}>
-                      <span style={{ padding: '3px 9px', borderRadius: 999, fontSize: '0.7rem', background: 'rgba(212,175,55,0.16)', color: '#f5d77f' }}>
+                      <span style={{ padding: '3px 9px', borderRadius: 999, fontSize: '0.7rem', background: 'rgba(212,175,55,0.16)', color: '#ffcf7b' }}>
                         {r.status || 'Credited'}
                       </span>
                     </td>

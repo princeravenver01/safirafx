@@ -502,31 +502,8 @@ export default function PackagesView({ onNavigateWithdrawals }) {
         </div>
       )}
 
-      {/* Fluxa-Style Hero + Tab Switcher */}
-      <div style={{
-        background: 'radial-gradient(circle at 86% 20%, rgba(212, 175, 55, 0.45), transparent 48%), linear-gradient(135deg, #0b0a08 0%, #1c1609 52%, #4a3810 100%)',
-        borderRadius: 24,
-        padding: '28px 30px 44px',
-        color: '#ffffff',
-        display: 'flex',
-        justifyContent: 'space-between',
-        alignItems: 'flex-end',
-        flexWrap: 'wrap',
-        gap: 16,
-        marginBottom: 22,
-        border: '1px solid rgba(212, 175, 55, 0.25)',
-      }}>
-        <div>
-          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, padding: '4px 12px', borderRadius: 999, background: 'rgba(255,255,255,0.12)', fontSize: '0.72rem', marginBottom: 10 }}>
-            ● SafiraFX Subscriptions &bull; Mon–Fri Fixed Rewards
-          </div>
-          <h2 style={{ margin: '0 0 6px', fontSize: '1.9rem', fontWeight: 600, color: '#fff', letterSpacing: '-0.02em' }}>
-            {pkgTab === 'available' ? 'Available Subscriptions.' : `My Active Subscriptions (${myPackages.length}).`}
-          </h2>
-          <p style={{ margin: 0, fontSize: '0.84rem', color: 'rgba(255,255,255,0.78)' }}>
-            Rewards run Monday to Friday, excluding PH holidays &bull; Withdraw on Mondays after the minimum holding period.
-          </p>
-        </div>
+      <div className="mg-plan-tools">
+        <p>Rewards accrue Monday to Friday, excluding Philippine holidays. Withdraw on Mondays after the minimum holding period.</p>
         <div className="plans-switch" role="group" aria-label="Subscriptions view">
           <button type="button" aria-pressed={pkgTab === 'available'} onClick={() => setPkgTab('available')}>
             <Layers size={16} /> Explore plans
@@ -591,17 +568,16 @@ export default function PackagesView({ onNavigateWithdrawals }) {
             style={{
               padding: '18px 16px',
               borderRadius: 12,
-              background: 'rgba(7, 11, 18, 0.5)',
+              background: '#0c0907',
               border: '1px dashed var(--vx-border-strong)',
               fontSize: '0.84rem',
               color: 'var(--vx-text-muted)',
             }}
           >
-            No packages purchased yet. Choose any tier below—pay via{' '}
-            <strong style={{ color: 'var(--vx-text-primary)' }}>USDT TRC20</strong> (Admin
-            verified) or{' '}
-            <strong style={{ color: 'var(--vx-gold)' }}>GCash Payment API</strong> (instant Day 1
-            activation).
+            <p style={{ margin: '0 0 14px' }}>
+              {myPackages.length ? 'No subscriptions match this filter.' : 'You have no subscriptions yet.'}
+            </p>
+            <button className="vx-btn-ghost" type="button" onClick={() => setPkgTab('available')}>Explore plans</button>
           </div>
         ) : (
           <div className="vx-active-grid">
@@ -830,7 +806,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                         padding: '2px 7px',
                         borderRadius: 999,
                         background: pkg.isSoldOut ? 'rgba(212, 175, 55,0.14)' : 'rgba(226,193,133,0.14)',
-                        color: pkg.isSoldOut ? '#d4af37' : 'var(--vx-gold)',
+                        color: pkg.isSoldOut ? '#efbc69' : 'var(--vx-gold)',
                         fontWeight: 700,
                       }}
                     >
@@ -848,7 +824,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                         color:
                           pkg.periodState === 'active'
                             ? 'var(--vx-text-muted)'
-                            : '#d4af37',
+                            : '#efbc69',
                       }}
                     >
                       {pkg.periodState === 'upcoming'
@@ -896,7 +872,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
           className={`vx-modal-backdrop ${isClosingModal ? 'is-closing' : ''}`}
           onClick={closeModal}
         >
-          <div className="vx-modal-card" onClick={(e) => e.stopPropagation()}>
+          <div className="vx-modal-card vx-checkout-sheet" onClick={(e) => e.stopPropagation()}>
             {/* Left Package Details Card */}
             {(() => {
               const effectiveModalUsd = selectedPkg.allowCustomAmount
@@ -1037,8 +1013,8 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                             cursor: 'pointer',
                             fontSize: '0.72rem',
                             fontWeight: active ? 800 : 600,
-                            background: active ? '#d4af37' : 'transparent',
-                            color: active ? '#090d08' : 'var(--vx-text-muted)',
+                            background: active ? '#efbc69' : 'transparent',
+                            color: active ? '#0c0907' : 'var(--vx-text-muted)',
                             transition: 'all 0.15s ease',
                             minWidth: 0,
                             overflow: 'hidden',
@@ -1049,7 +1025,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                           {ch.instant && (
                             <Zap
                               size={13}
-                              style={{ color: active ? '#090d08' : '#d4af37', flexShrink: 0 }}
+                              style={{ color: active ? '#0c0907' : '#efbc69', flexShrink: 0 }}
                             />
                           )}
                           {ch.label}
@@ -1062,7 +1038,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {vipWalletUsd > 0 && (
                       <div>
-                        <div className="vx-label" style={{ fontSize: '0.68rem', marginBottom: 5, color: '#d4af37' }}>
+                        <div className="vx-label" style={{ fontSize: '0.68rem', marginBottom: 5, color: '#efbc69' }}>
                           VIP Wallet Balance (${vipWalletUsd.toFixed(2)} Available • Admin Verified)
                         </div>
                         {renderPillBar([{ id: 'vip_wallet', label: `VIP Wallet ($${vipWalletUsd.toFixed(2)})`, instant: true }])}
@@ -1171,7 +1147,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                           className="vx-input no-icon"
                           style={
                             isCustomAmountInvalid
-                              ? { borderColor: '#d4af37', boxShadow: '0 0 0 1px rgba(212, 175, 55,0.35)' }
+                              ? { borderColor: '#efbc69', boxShadow: '0 0 0 1px rgba(212, 175, 55,0.35)' }
                               : undefined
                           }
                           value={customAmount}
@@ -1202,7 +1178,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                           required
                         />
                         {isCustomAmountInvalid && (
-                          <div style={{ fontSize: '0.72rem', color: '#d4af37', marginTop: 4 }}>
+                          <div style={{ fontSize: '0.72rem', color: '#efbc69', marginTop: 4 }}>
                             Amount must be between ${minCustomAmt.toLocaleString()} and $
                             {maxCustomAmt.toLocaleString()}.
                           </div>
@@ -1258,7 +1234,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                         <button
                           type="button"
                           className="vx-btn-ghost"
-                          style={{ height: 26, padding: '0 10px', fontSize: '0.7rem', color: '#d4af37' }}
+                          style={{ height: 26, padding: '0 10px', fontSize: '0.7rem', color: '#efbc69' }}
                           onClick={() => lockLiveRate(selectedPkg.slug)}
                         >
                           Rate Expired • Lock New 5m Rate
@@ -1281,7 +1257,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                         <div style={{ padding: '14px 16px', borderRadius: 12, background: 'rgba(212, 175, 55,0.06)', border: '1px solid rgba(212, 175, 55,0.24)' }}>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: 6 }}>
                             <span style={{ color: 'var(--vx-text-muted)' }}>VIP Wallet Balance:</span>
-                            <strong style={{ color: '#d4af37' }}>${vipWalletUsd.toFixed(2)}</strong>
+                            <strong style={{ color: '#efbc69' }}>${vipWalletUsd.toFixed(2)}</strong>
                           </div>
                           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem' }}>
                             <span style={{ color: 'var(--vx-text-muted)' }}>Package Amount (0% Fee):</span>
@@ -1364,7 +1340,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                               borderRadius: 8,
                               background: 'rgba(192, 198, 208, 0.1)',
                               border: '1px solid rgba(192, 198, 208, 0.35)',
-                              color: '#c0c6d0',
+                              color: '#e7d5ba',
                               fontSize: '0.73rem',
                               fontWeight: 600,
                               textAlign: 'center',
@@ -1398,7 +1374,7 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                                 borderRadius: 8,
                                 background: 'rgba(192, 198, 208, 0.1)',
                                 border: '1px solid rgba(192, 198, 208, 0.35)',
-                                color: '#c0c6d0',
+                                color: '#e7d5ba',
                                 fontSize: '0.73rem',
                                 fontWeight: 600,
                                 textAlign: 'center',
@@ -1777,46 +1753,46 @@ export default function PackagesView({ onNavigateWithdrawals }) {
           onClick={() => setDetailPkg(null)}
         >
           <div
-            style={{ background: '#121318', border: '1px solid rgba(212,175,55,0.45)', borderRadius: 22, padding: 24, width: '100%', maxWidth: 520, color: '#fff', maxHeight: '85vh', overflowY: 'auto' }}
+            style={{ background: '#17110c', border: '1px solid rgba(212,175,55,0.45)', borderRadius: 22, padding: 24, width: '100%', maxWidth: 520, color: '#fff', maxHeight: '85vh', overflowY: 'auto' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
               <div>
-                <div style={{ fontSize: '0.7rem', color: '#f5d77f', fontWeight: 700, letterSpacing: '0.1em' }}>SUBSCRIPTION DETAILS</div>
+                <div style={{ fontSize: '0.7rem', color: '#ffcf7b', fontWeight: 700, letterSpacing: '0.1em' }}>SUBSCRIPTION DETAILS</div>
                 <h3 style={{ margin: '3px 0 0', fontSize: '1.25rem' }}>{detailPkg.packageName || detailPkg.name} ({detailPkg.uid})</h3>
               </div>
-              <button type="button" onClick={() => setDetailPkg(null)} style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: 18, cursor: 'pointer' }}>✕</button>
+              <button type="button" onClick={() => setDetailPkg(null)} style={{ background: 'none', border: 'none', color: '#c2b29e', fontSize: 18, cursor: 'pointer' }}>✕</button>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 10, marginBottom: 18 }}>
-              <div style={{ background: '#0d0e12', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
-                <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Principal</div>
+              <div style={{ background: '#0c0907', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
+                <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Principal</div>
                 <strong style={{ fontSize: '1rem' }}>${Number(detailPkg.amountUsd || 0).toLocaleString()}</strong>
               </div>
-              <div style={{ background: '#0d0e12', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
-                <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Fixed Daily Rate</div>
-                <strong style={{ fontSize: '1rem', color: '#f5d77f' }}>{Number(detailPkg.startingRate || detailPkg.currentRate || 0).toFixed(2)}% / day</strong>
+              <div style={{ background: '#0c0907', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
+                <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Fixed Daily Rate</div>
+                <strong style={{ fontSize: '1rem', color: '#ffcf7b' }}>{Number(detailPkg.startingRate || detailPkg.currentRate || 0).toFixed(2)}% / day</strong>
               </div>
-              <div style={{ background: '#0d0e12', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
-                <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Total Earned</div>
-                <strong style={{ fontSize: '1rem', color: '#f5d77f' }}>${Number(detailPkg.totalEarnedUsd || detailPkg.earnedUsd || 0).toFixed(2)}</strong>
+              <div style={{ background: '#0c0907', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
+                <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Total Earned</div>
+                <strong style={{ fontSize: '1rem', color: '#ffcf7b' }}>${Number(detailPkg.totalEarnedUsd || detailPkg.earnedUsd || 0).toFixed(2)}</strong>
               </div>
-              <div style={{ background: '#0d0e12', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
-                <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Days Elapsed</div>
+              <div style={{ background: '#0c0907', padding: '10px 12px', borderRadius: 12, border: '1px solid rgba(192,198,208,0.1)' }}>
+                <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Days Elapsed</div>
                 <strong style={{ fontSize: '1rem' }}>Day {detailPkg.daysElapsed || 0}</strong>
               </div>
             </div>
 
-            <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: 10, color: '#f5d77f' }}>Earnings History</div>
-            <div style={{ background: '#0d0e12', borderRadius: 14, border: '1px solid rgba(192,198,208,0.1)', overflow: 'hidden' }}>
+            <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: 10, color: '#ffcf7b' }}>Earnings History</div>
+            <div style={{ background: '#0c0907', borderRadius: 14, border: '1px solid rgba(192,198,208,0.1)', overflow: 'hidden' }}>
               {Number(detailPkg.daysElapsed || 0) === 0 ? (
-                <div style={{ padding: 20, textAlign: 'center', fontSize: '0.8rem', color: '#8b95a5' }}>
+                <div style={{ padding: 20, textAlign: 'center', fontSize: '0.8rem', color: '#c2b29e' }}>
                   No daily earnings credited yet. Day 1 reward will credit after 24 hours (Mon–Fri, excl. PH holidays).
                 </div>
               ) : (
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.78rem' }}>
                   <thead>
-                    <tr style={{ background: '#16171d', color: '#8b95a5', textAlign: 'left' }}>
+                    <tr style={{ background: '#21180f', color: '#c2b29e', textAlign: 'left' }}>
                       <th style={{ padding: '9px 10px' }}>Day</th>
                       <th style={{ padding: '9px 10px' }}>Rate</th>
                       <th style={{ padding: '9px 10px' }}>Reward</th>
@@ -1831,8 +1807,8 @@ export default function PackagesView({ onNavigateWithdrawals }) {
                         <tr key={idx} style={{ borderTop: '1px solid rgba(192,198,208,0.06)' }}>
                           <td style={{ padding: '9px 10px' }}>Day {idx + 1}</td>
                           <td style={{ padding: '9px 10px' }}>{rate.toFixed(2)}%</td>
-                          <td style={{ padding: '9px 10px', color: '#f5d77f', fontWeight: 700 }}>+${dailyUsd.toFixed(2)}</td>
-                          <td style={{ padding: '9px 10px', color: '#c0c6d0' }}>Credited</td>
+                          <td style={{ padding: '9px 10px', color: '#ffcf7b', fontWeight: 700 }}>+${dailyUsd.toFixed(2)}</td>
+                          <td style={{ padding: '9px 10px', color: '#e7d5ba' }}>Credited</td>
                         </tr>
                       );
                     })}

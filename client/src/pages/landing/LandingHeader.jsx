@@ -76,7 +76,7 @@ export default function LandingHeader({ copy, registerHref }) {
   return (
     <header className={`vx-landing-header${scrolled ? ' is-scrolled' : ''}`}>
       <a className="vx-landing-brand" href="#homepage-content" aria-label={copy.nav.home}>
-        <img src="/logo_W.png" alt="SafiraFX" />
+        <img src="/brand/safira-markets-horizontal.webp" alt="Safira Markets" />
       </a>
       <nav className="vx-landing-desktop-nav" aria-label={copy.nav.primaryNavigation}>{renderNavLinks()}</nav>
       <div className="vx-landing-header-actions">

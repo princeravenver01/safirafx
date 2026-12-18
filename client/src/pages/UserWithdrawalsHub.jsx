@@ -212,19 +212,19 @@ export default function UserWithdrawalsHub() {
       <style>{`
         .sf-wd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
         .sf-wd-cat {
-          background: linear-gradient(160deg, #16171d, #111216);
+          background: linear-gradient(160deg, #21180f, #17110c);
           border: 1px solid rgba(192, 198, 208, 0.12);
           border-radius: 18px;
           padding: 18px;
           text-align: left;
           cursor: pointer;
           transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-          color: #e5e7eb;
+          color: #fff4df;
           box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
         }
         .sf-wd-cat:hover { transform: translateY(-2px); border-color: rgba(212, 175, 55, 0.35); }
         .sf-wd-cat.is-active {
-          background: radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.22), transparent 55%), #14151a;
+          background: radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.22), transparent 55%), #16100b;
           border-color: rgba(212, 175, 55, 0.65);
           box-shadow: 0 10px 28px rgba(212, 175, 55, 0.12), inset 0 1px 0 rgba(245, 215, 127, 0.25);
         }
@@ -235,11 +235,11 @@ export default function UserWithdrawalsHub() {
           padding: 3px 8px;
           border-radius: 999px;
           background: rgba(192, 198, 208, 0.1);
-          color: #c0c6d0;
+          color: #e7d5ba;
         }
         .sf-wd-cat.is-active .sf-wd-tag {
           background: rgba(212, 175, 55, 0.2);
-          color: #f5d77f;
+          color: #ffcf7b;
         }
         .sf-wd-composer {
           display: grid;
@@ -247,7 +247,7 @@ export default function UserWithdrawalsHub() {
           gap: 18px;
         }
         .sf-wd-panel {
-          background: #14151a;
+          background: #16100b;
           border: 1px solid rgba(192, 198, 208, 0.12);
           border-radius: 20px;
           padding: 24px;
@@ -257,19 +257,19 @@ export default function UserWithdrawalsHub() {
           width: 100%;
           padding: 14px 16px;
           border-radius: 14px;
-          background: #0d0e12;
+          background: #0c0907;
           border: 1px solid rgba(192, 198, 208, 0.18);
           color: #ffffff;
           font-size: 1.25rem;
           font-weight: 700;
           outline: none;
         }
-        .sf-wd-amount-input:focus { border-color: #d4af37; }
+        .sf-wd-amount-input:focus { border-color: #efbc69; }
         .sf-chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
         .sf-chip {
-          background: #1b1d24;
+          background: #241a11;
           border: 1px solid rgba(192, 198, 208, 0.14);
-          color: #d1d5db;
+          color: #eadbc7;
           border-radius: 999px;
           padding: 6px 14px;
           font-size: 0.76rem;
@@ -277,8 +277,8 @@ export default function UserWithdrawalsHub() {
           cursor: pointer;
         }
         .sf-chip.active, .sf-chip:hover {
-          border-color: #d4af37;
-          color: #f5d77f;
+          border-color: #efbc69;
+          color: #ffcf7b;
           background: rgba(212, 175, 55, 0.12);
         }
         .sf-receipt-row {
@@ -287,12 +287,12 @@ export default function UserWithdrawalsHub() {
           padding: 10px 0;
           border-bottom: 1px solid rgba(192, 198, 208, 0.08);
           font-size: 0.84rem;
-          color: #9ca3af;
+          color: #c2b29e;
         }
         .sf-wd-btn {
           width: 100%;
           margin-top: 16px;
-          background: linear-gradient(135deg, #f5d77f 0%, #d4af37 55%, #9e7b1b 100%);
+          background: linear-gradient(135deg, #ffcf7b 0%, #efbc69 55%, #9e7b1b 100%);
           color: #111111;
           border: none;
           border-radius: 14px;
@@ -325,13 +325,13 @@ export default function UserWithdrawalsHub() {
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-                <Icon size={20} color={isActive ? '#f5d77f' : '#c0c6d0'} />
+                <Icon size={20} color={isActive ? '#ffcf7b' : '#e7d5ba'} />
                 <span className="sf-wd-tag">{cat.tag}</span>
               </div>
-              <div style={{ fontSize: '0.98rem', fontWeight: 700, color: isActive ? '#f5d77f' : '#ffffff', marginBottom: 4 }}>
+              <div style={{ fontSize: '0.98rem', fontWeight: 700, color: isActive ? '#ffcf7b' : '#ffffff', marginBottom: 4 }}>
                 {cat.label}
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#8b95a5', lineHeight: 1.45 }}>{cat.rule}</div>
+              <div style={{ fontSize: '0.72rem', color: '#c2b29e', lineHeight: 1.45 }}>{cat.rule}</div>
             </button>
           );
         })}
@@ -340,9 +340,9 @@ export default function UserWithdrawalsHub() {
       {/* 2-Column Modern Withdrawal Composer */}
       {activeCat.comingSoon ? (
         <div className="sf-wd-panel" style={{ textAlign: 'center', padding: '44px 24px' }}>
-          <Clock size={28} color="#f5d77f" style={{ marginBottom: 10 }} />
+          <Clock size={28} color="#ffcf7b" style={{ marginBottom: 10 }} />
           <h3 style={{ margin: '0 0 6px', color: '#fff' }}>Equity Credits — Coming Soon</h3>
-          <p style={{ margin: 0, fontSize: '0.84rem', color: '#8b95a5' }}>
+          <p style={{ margin: 0, fontSize: '0.84rem', color: '#c2b29e' }}>
             Equity Credits withdrawals and tracking will be enabled in an upcoming release.
           </p>
         </div>
@@ -351,14 +351,14 @@ export default function UserWithdrawalsHub() {
           <div className="sf-wd-panel">
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 18 }}>
               <div>
-                <div style={{ fontSize: '0.7rem', color: '#f5d77f', fontWeight: 700, letterSpacing: '0.1em' }}>
+                <div style={{ fontSize: '0.7rem', color: '#ffcf7b', fontWeight: 700, letterSpacing: '0.1em' }}>
                   {activeCat.label.toUpperCase()}
                 </div>
-                <h2 style={{ fontSize: '1.25rem', margin: '3px 0 0', color: '#fff' }}>Configure Payout</h2>
+                <h2 style={{ fontSize: '1.25rem', margin: '3px 0 0', color: '#fff' }}>Payout details</h2>
               </div>
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '0.7rem', color: '#8b95a5' }}>Available</div>
-                <strong style={{ fontSize: '1.2rem', color: '#f5d77f' }}>
+                <div style={{ fontSize: '0.7rem', color: '#c2b29e' }}>Available</div>
+                <strong style={{ fontSize: '1.2rem', color: '#ffcf7b' }}>
                   ${(selected === 'daily_rewards' ? subEarned : balanceUsd).toLocaleString('en-US', { minimumFractionDigits: 2 })}
                 </strong>
               </div>
@@ -366,7 +366,7 @@ export default function UserWithdrawalsHub() {
 
             {selected === 'daily_rewards' && (
               <div style={{ marginBottom: 16 }}>
-                <label style={{ display: 'block', fontSize: '0.76rem', color: '#9ca3af', marginBottom: 6 }}>
+                <label style={{ display: 'block', fontSize: '0.76rem', color: '#c2b29e', marginBottom: 6 }}>
                   Select Active Subscription
                 </label>
                 <select
@@ -386,17 +386,17 @@ export default function UserWithdrawalsHub() {
                     ))
                   )}
                 </select>
-                <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, background: '#0d0e12', border: '1px solid rgba(192,198,208,0.12)', display: 'grid', gap: 5, fontSize: '0.74rem' }}>
-                  <div style={{ color: selectedSub ? '#f5d77f' : '#8b95a5' }}>
+                <div style={{ marginTop: 10, padding: '10px 12px', borderRadius: 12, background: '#0c0907', border: '1px solid rgba(192,198,208,0.12)', display: 'grid', gap: 5, fontSize: '0.74rem' }}>
+                  <div style={{ color: selectedSub ? '#ffcf7b' : '#c2b29e' }}>
                     {selectedSub ? '✓' : '○'} Active subscription selected
                   </div>
-                  <div style={{ color: (selectedSub && (subMinDays === 0 || subElapsedDays >= subMinDays)) ? '#f5d77f' : '#8b95a5' }}>
+                  <div style={{ color: (selectedSub && (subMinDays === 0 || subElapsedDays >= subMinDays)) ? '#ffcf7b' : '#c2b29e' }}>
                     {(selectedSub && (subMinDays === 0 || subElapsedDays >= subMinDays)) ? '✓' : '○'} Minimum holding period ({subElapsedDays}/{subMinDays} days elapsed)
                   </div>
-                  <div style={{ color: isMondayPH ? '#f5d77f' : '#8b95a5' }}>
+                  <div style={{ color: isMondayPH ? '#ffcf7b' : '#c2b29e' }}>
                     {isMondayPH ? '✓' : '○'} Monday withdrawal window (PH time, excl. PH holidays)
                   </div>
-                  <div style={{ color: (gross >= 100 && gross <= subEarned) ? '#f5d77f' : '#8b95a5' }}>
+                  <div style={{ color: (gross >= 100 && gross <= subEarned) ? '#ffcf7b' : '#c2b29e' }}>
                     {(gross >= 100 && gross <= subEarned) ? '✓' : '○'} Minimum $100.00 &amp; within earned balance (${subEarned.toFixed(2)})
                   </div>
                 </div>
@@ -404,21 +404,21 @@ export default function UserWithdrawalsHub() {
             )}
 
             {selected !== 'daily_rewards' && !activeCat.comingSoon && (
-              <div style={{ marginBottom: 16, padding: '10px 12px', borderRadius: 12, background: '#0d0e12', border: '1px solid rgba(192,198,208,0.12)', display: 'grid', gap: 5, fontSize: '0.74rem' }}>
-                <div style={{ color: '#f5d77f' }}>✓ Withdrawable after 24 hours from commission credit</div>
-                <div style={{ color: '#f5d77f' }}>
+              <div style={{ marginBottom: 16, padding: '10px 12px', borderRadius: 12, background: '#0c0907', border: '1px solid rgba(192,198,208,0.12)', display: 'grid', gap: 5, fontSize: '0.74rem' }}>
+                <div style={{ color: '#ffcf7b' }}>✓ Withdrawable after 24 hours from commission credit</div>
+                <div style={{ color: '#ffcf7b' }}>
                   {selected === 'introducing_bonus'
                     ? '✓ Credited the following day (Level 1 Direct • 5%)'
                     : '✓ Credited within 24 hours (Levels 2–4 • 3% / 1% / 1%)'}
                 </div>
-                <div style={{ color: (gross >= 100 && gross <= balanceUsd) ? '#f5d77f' : '#8b95a5' }}>
+                <div style={{ color: (gross >= 100 && gross <= balanceUsd) ? '#ffcf7b' : '#c2b29e' }}>
                   {(gross >= 100 && gross <= balanceUsd) ? '✓' : '○'} Minimum $100.00 &amp; within available balance (${balanceUsd.toFixed(2)})
                 </div>
-                <div style={{ color: '#c0c6d0' }}>✓ 5% Admin Fee applied per withdrawal</div>
+                <div style={{ color: '#e7d5ba' }}>✓ 5% Admin Fee applied per withdrawal</div>
               </div>
             )}
 
-            <label style={{ display: 'block', fontSize: '0.76rem', color: '#9ca3af', marginBottom: 6 }}>
+            <label style={{ display: 'block', fontSize: '0.76rem', color: '#c2b29e', marginBottom: 6 }}>
               Withdrawal Amount (USD • Min $100)
             </label>
             <input
@@ -448,7 +448,7 @@ export default function UserWithdrawalsHub() {
               )}
             </div>
 
-            <label style={{ display: 'block', fontSize: '0.76rem', color: '#9ca3af', margin: '18px 0 8px' }}>
+            <label style={{ display: 'block', fontSize: '0.76rem', color: '#c2b29e', margin: '18px 0 8px' }}>
               Payout Destination
             </label>
             <div className="sf-chip-row" style={{ marginTop: 0 }}>
@@ -470,15 +470,15 @@ export default function UserWithdrawalsHub() {
               })}
             </div>
 
-            <div style={{ marginTop: 12, padding: '10px 12px', borderRadius: 12, background: '#0d0e12', border: '1px solid rgba(192,198,208,0.12)', fontSize: '0.76rem' }}>
-              <span style={{ color: '#8b95a5' }}>Receiving Account: </span>
-              <strong style={{ color: selectedMethodInfo.configured ? '#f5d77f' : '#9ca3af' }}>
+            <div style={{ marginTop: 12, padding: '10px 12px', borderRadius: 12, background: '#0c0907', border: '1px solid rgba(192,198,208,0.12)', fontSize: '0.76rem' }}>
+              <span style={{ color: '#c2b29e' }}>Receiving Account: </span>
+              <strong style={{ color: selectedMethodInfo.configured ? '#ffcf7b' : '#c2b29e' }}>
                 {selectedMethodInfo.configured ? selectedMethodInfo.label : 'Not configured — set up in Security & Receiving Accounts'}
               </strong>
             </div>
 
             {feedback.text && (
-              <div style={{ marginTop: 16, padding: '10px 14px', borderRadius: 12, fontSize: '0.82rem', background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.35)', color: '#f5d77f' }}>
+              <div style={{ marginTop: 16, padding: '10px 14px', borderRadius: 12, fontSize: '0.82rem', background: 'rgba(212,175,55,0.12)', border: '1px solid rgba(212,175,55,0.35)', color: '#ffcf7b' }}>
                 {feedback.text}
               </div>
             )}
@@ -487,8 +487,8 @@ export default function UserWithdrawalsHub() {
           <div className="sf-wd-panel" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 14 }}>
-                <ShieldCheck size={17} color="#f5d77f" />
-                <h3 style={{ margin: 0, fontSize: '1rem', color: '#fff' }}>Payout Summary</h3>
+                <ShieldCheck size={17} color="#ffcf7b" />
+                <h3 style={{ margin: 0, fontSize: '1rem', color: '#fff' }}>Payout summary</h3>
               </div>
 
               <div className="sf-receipt-row">
@@ -501,7 +501,7 @@ export default function UserWithdrawalsHub() {
               </div>
               <div className="sf-receipt-row">
                 <span>Estimated Credit</span>
-                <strong style={{ color: '#c0c6d0' }}>{activeCat.eta}</strong>
+                <strong style={{ color: '#e7d5ba' }}>{activeCat.eta}</strong>
               </div>
               <div className="sf-receipt-row">
                 <span>Gross Amount</span>
@@ -509,20 +509,20 @@ export default function UserWithdrawalsHub() {
               </div>
               <div className="sf-receipt-row">
                 <span>Withdrawal Fee (5%)</span>
-                <strong style={{ color: '#c0c6d0' }}>-${fee.toFixed(2)}</strong>
+                <strong style={{ color: '#e7d5ba' }}>-${fee.toFixed(2)}</strong>
               </div>
               <div className="sf-receipt-row">
                 <span>Live FX Rate (5m lock)</span>
-                <strong style={{ color: '#c0c6d0' }}>
+                <strong style={{ color: '#e7d5ba' }}>
                   ₱{Number(liveFx.rate).toFixed(2)} ({Math.floor(liveFx.secondsRemaining / 60)}m {String(liveFx.secondsRemaining % 60).padStart(2, '0')}s)
                 </strong>
               </div>
               <div className="sf-receipt-row" style={{ borderBottom: 'none', paddingTop: 14 }}>
                 <span style={{ color: '#fff', fontWeight: 700 }}>Net Receive</span>
                 <div style={{ textAlign: 'right' }}>
-                  <strong style={{ fontSize: '1.25rem', color: '#f5d77f', display: 'block' }}>${net.toFixed(2)}</strong>
+                  <strong style={{ fontSize: '1.25rem', color: '#ffcf7b', display: 'block' }}>${net.toFixed(2)}</strong>
                   {payoutMethod !== 'USDT TRC20' && (
-                    <span style={{ fontSize: '0.76rem', color: '#c0c6d0' }}>
+                    <span style={{ fontSize: '0.76rem', color: '#e7d5ba' }}>
                       ≈ ₱{(net * Number(liveFx.rate)).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                     </span>
                   )}
@@ -549,17 +549,17 @@ export default function UserWithdrawalsHub() {
           onClick={() => setOtpModalOpen(false)}
         >
           <div
-            style={{ background: '#121318', border: '1px solid rgba(212,175,55,0.48)', borderRadius: 22, padding: 26, width: '100%', maxWidth: 400, color: '#fff' }}
+            className="mg-otp" style={{ background: '#17110c', border: '1px solid rgba(212,175,55,0.48)', borderRadius: 22, padding: 26, width: '100%', maxWidth: 400, color: '#fff' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
               <div>
-                <div style={{ fontSize: '0.68rem', color: '#f5d77f', fontWeight: 700, letterSpacing: '0.1em' }}>SECURITY VERIFICATION</div>
+                <div style={{ fontSize: '0.68rem', color: '#ffcf7b', fontWeight: 700, letterSpacing: '0.1em' }}>SECURITY VERIFICATION</div>
                 <h3 style={{ margin: '3px 0 0', fontSize: '1.15rem' }}>Email OTP Required</h3>
               </div>
-              <button type="button" onClick={() => setOtpModalOpen(false)} style={{ background: 'none', border: 'none', color: '#9ca3af', fontSize: 18, cursor: 'pointer' }}>✕</button>
+              <button type="button" onClick={() => setOtpModalOpen(false)} style={{ background: 'none', border: 'none', color: '#c2b29e', fontSize: 18, cursor: 'pointer' }}>✕</button>
             </div>
-            <p style={{ fontSize: '0.78rem', color: '#9ca3af', margin: '0 0 14px' }}>{otpStatus}</p>
+            <p style={{ fontSize: '0.78rem', color: '#c2b29e', margin: '0 0 14px' }}>{otpStatus}</p>
             <input
               type="text"
               maxLength={6}

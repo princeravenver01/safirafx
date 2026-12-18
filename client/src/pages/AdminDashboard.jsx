@@ -245,8 +245,8 @@ export default function AdminDashboard({ role = 'admin' }) {
                 style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}
               >
                 <img
-                  src={theme === 'light' ? '/logo_B.png' : '/logo_W.png'}
-                  alt="SafiraFX"
+                  src="/brand/safira-markets-horizontal.webp"
+                  alt="Safira Markets"
                   style={{ height: 32, width: 'auto', objectFit: 'contain', display: 'block' }}
                 />
               </a>
@@ -546,7 +546,7 @@ export default function AdminDashboard({ role = 'admin' }) {
               <section className="vx-ov-hero">
                 <div>
                   <div className="vx-active-eyebrow">
-                    <Crown size={13} /> Master Admin Node • master.vipholdings.com
+                    <Crown size={13} /> Master Admin Node • master.safirafx.com
                   </div>
                   <h1>
                     Master Admin <span>Control</span>

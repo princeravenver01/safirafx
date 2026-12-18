@@ -452,8 +452,8 @@ export default function SettingsSecurityView() {
       {/* Hero Header */}
       <section className="vx-settings-hero">
         <div>
-          <h1>{t('security.title')}</h1>
-          <p>{t('security.subtitle')}</p>
+          <h2>Account protection</h2>
+          <p>Review security settings and two-factor authentication.</p>
         </div>
         <span className="vx-ach-stat-pill">
           Security Score: <strong>{securityScore}/5</strong>
@@ -487,7 +487,7 @@ export default function SettingsSecurityView() {
             <div style={{ flex: 1, minWidth: 200 }}>
               <div style={{ fontSize: '1.15rem', fontWeight: 800 }}>{fullName}</div>
               <div style={{ fontSize: '0.8rem', color: 'var(--vx-text-muted)', marginBottom: 8 }}>
-                {currentUser?.email || 'member@vip-holdings.com'}
+                {currentUser?.email || '—'}
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
                 <span className="vx-feed-badge">Active Member</span>
@@ -940,7 +940,7 @@ export default function SettingsSecurityView() {
               <div className={`vx-channel-card ${payoutForm.gotymeAccount.trim() ? 'is-configured' : ''}`}>
                 <div className="vx-channel-top">
                   <div className="vx-channel-brand">
-                    <span className="vx-channel-badge is-gcash" style={{ background: 'rgba(192, 198, 208, 0.16)', color: '#c0c6d0' }}>GOTYME</span>
+                    <span className="vx-channel-badge is-gcash" style={{ background: 'rgba(192, 198, 208, 0.16)', color: '#e7d5ba' }}>GOTYME</span>
                     <div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>GoTyme Bank</div>
                       <div style={{ fontSize: '0.71rem', color: 'var(--vx-text-muted)' }}>
@@ -987,7 +987,7 @@ export default function SettingsSecurityView() {
               <div className={`vx-channel-card ${payoutForm.mayaNumber.trim() ? 'is-configured' : ''}`}>
                 <div className="vx-channel-top">
                   <div className="vx-channel-brand">
-                    <span className="vx-channel-badge is-gcash" style={{ background: 'rgba(192, 198, 208, 0.16)', color: '#d4af37' }}>MAYA</span>
+                    <span className="vx-channel-badge is-gcash" style={{ background: 'rgba(192, 198, 208, 0.16)', color: '#efbc69' }}>MAYA</span>
                     <div>
                       <div style={{ fontSize: '0.88rem', fontWeight: 700 }}>Maya</div>
                       <div style={{ fontSize: '0.71rem', color: 'var(--vx-text-muted)' }}>

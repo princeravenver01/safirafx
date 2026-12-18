@@ -1,0 +1,104 @@
+.member-gold {
+  --gold: #f4c674;
+  --line: #ebba6d38;
+  --metal: linear-gradient(165deg,#ffe8ae,#dea84f 44%,#ffde95 70%,#c88d36);
+  background: radial-gradient(ellipse at 80% 0,#22150880,transparent 55%),#080605;
+  min-height:100svh;
+  color:#fff7ea;
+  padding-bottom:48px;
+}
+.member-gold, .member-gold * {box-sizing:border-box;font-family:'Safira Inter',sans-serif!important}
+.mg-width {width:min(92%,1360px);margin:auto}
+.mg-header {background:#090605f7;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+.mg-header .mg-width,.mg-header nav,.mg-heading,.mg-actions,.mg-breakdown,.mg-row,.mg-panel h2,.mg-agents {display:flex;align-items:center}
+.mg-header .mg-width {height:78px;gap:20px}
+.mg-header button,.mg-overview button,.mg-heading button {display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:inherit;font-size:14px;font-weight:550;background:none;border:none;padding:0;transition:color .2s,filter .2s,background-color .2s}
+.member-gold button:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+.mg-brand img {width:clamp(128px,12vw,184px)}
+.mg-header nav {margin:auto;gap:clamp(16px,2.2vw,38px);height:100%}
+.mg-header nav button {height:100%;position:relative;color:#c7bdb1}
+.mg-header nav :is(svg,small) {display:none}
+.mg-header button:hover,.mg-header [aria-current],.mg-overview button:hover,.mg-panel h2 button,.mg-overview [role=alert] button {color:var(--gold)}
+.mg-header nav [aria-current]::after {content:'';position:absolute;inset:auto 0 0;height:2px;background:var(--metal);box-shadow:0 -2px 13px #ffbf5277}
+.mg-profile b {display:grid;place-items:center;background:#291c10;color:var(--gold);border:1px solid #97682f;border-radius:50%;width:34px;height:34px}
+.mg-profile span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px}
+.mg-header .mg-exit {color:#cabcaa;padding:10px}
+.mg-heading,.mg-row,.mg-panel h2 {justify-content:space-between;gap:12px}
+.mg-heading {padding:36px 0 24px}
+.mg-heading h1,.mg-panel h2,.mg-summary h2 {margin:0;color:inherit}
+.mg-heading h1 {font-size:clamp(26px,2.3vw,38px);letter-spacing:-.055em;font-weight:620;overflow-wrap:anywhere}
+.mg-heading h1 span,.mg-stats svg,.mg-empty svg {color:var(--gold)}
+.mg-date,.mg-empty,.mg-row small,.mg-breakdown,.mg-stats span {color:#c5b7a6;font-size:14px}
+.mg-overview [role=alert] {margin-bottom:14px}
+.mg-hero,.mg-stats button,.mg-panel {border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,#1b150f,#100d0b 78%);overflow:hidden;min-width:0}
+.mg-hero {isolation:isolate;position:relative;background:radial-gradient(ellipse at 35% 160%,#62390f80,transparent 60%),linear-gradient(108deg,#21170d,#090605 53%);border-color:#95653199}
+.mg-art {position:absolute;inset:0 0 0 auto;width:56%;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 26%);animation:mg-in .5s ease-out}
+.mg-art img {position:absolute;top:1%;left:52%;transform:translateX(-50%);height:139%;width:auto;max-width:none;mask-image:url('/pilot/portrait-mask.svg');mask-size:100% 100%}
+.mg-art img[src$="portrait.webp"] {mask-image:linear-gradient(90deg,transparent,black 12%,black 88%,transparent),radial-gradient(ellipse 20% 26% at 3% 14%,transparent 76%,black);mask-composite:intersect;height:138%}
+@keyframes mg-in {from{opacity:.2;transform:translateX(10px)}}
+.mg-summary {padding:clamp(30px,3.3vw,54px);width:58%}
+.mg-summary h2,.mg-agents span {font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:650}
+.mg-summary h2 button {vertical-align:middle;padding:5px 10px}
+.mg-summary strong {display:block;font-size:min(5vw,80px,calc(68vw / var(--digits)));line-height:1.18;letter-spacing:-.065em;margin:5px 0 22px;overflow-wrap:anywhere}
+.mg-breakdown>div+div {padding-left:26px;margin-left:26px;border-left:1px solid var(--line)}
+.mg-breakdown b {display:block;color:#fff6e8;margin-top:5px;font-size:20px;letter-spacing:-.035em;overflow-wrap:anywhere}
+.mg-actions {gap:22px;margin-top:30px}
+.member-gold button.mg-action {background:var(--metal);color:#160e04;border:1px solid #ffdd92;border-radius:7px;padding:0 23px;height:46px;font-weight:700;gap:20px}
+.member-gold button.mg-action:hover {filter:brightness(1.12)}
+.mg-agents {position:absolute;right:0;bottom:0;width:48%;justify-content:center;padding:40px 0 18px;gap:9px;background:linear-gradient(transparent,#080504ec);mask-image:linear-gradient(90deg,transparent,black 14%)}
+.mg-agents span {font-size:10px;letter-spacing:.13em;color:#ffdfa0;margin-right:9px}
+.mg-agents button {border-radius:50%;width:39px;height:39px;overflow:hidden;position:relative;border:1px solid #e2c29566;filter:brightness(.72)}
+.mg-agents img {position:absolute;width:175%;max-width:none;top:0}
+.mg-agents button:is(:hover,[aria-pressed=true]) {filter:none;border-color:#ffdc8a;box-shadow:0 0 13px #ffc25c55}
+.mg-stats,.mg-lower {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.mg-stats button {display:grid;justify-content:start;grid-template-columns:auto 1fr;text-align:left;padding:24px;gap:14px 10px}
+.mg-stats button:hover {background:#23190e;border-color:#91652f}
+.mg-stats b {grid-column:1/-1;font-size:clamp(23px,2vw,32px);letter-spacing:-.05em;overflow-wrap:anywhere}
+.mg-lower {grid-template-columns:1fr 1.25fr}
+.mg-panel {padding:24px}
+.mg-panel h2 {font-size:19px;letter-spacing:-.035em;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.mg-panel h2 button {font-size:13px;flex-shrink:0}
+.mg-empty {display:grid;justify-items:center;gap:12px;padding:34px 0 16px}
+.mg-row {padding:16px 0;font-size:15px}
+.mg-row small {display:block;font-size:12px;margin-top:4px}
+.mg-row>div:last-child {text-align:right}
+@media(max-width:1150px){.mg-profile span,.mg-profile svg{display:none}.mg-header .mg-width{gap:8px}.mg-stats button{padding:18px}.mg-agents span{display:none}}
+@media(max-width:960px){
+  .member-gold {padding-bottom:calc(105px + env(safe-area-inset-bottom))}
+  .mg-header .mg-width {height:64px}
+  .mg-profile {margin-left:auto}
+  .mg-header nav {position:fixed;inset:auto 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;height:auto;background:#0e0a07fa;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .mg-header nav button {flex-direction:column;height:66px;gap:6px}
+  .mg-header nav button span,.mg-date {display:none}
+  .mg-header nav :is(svg,small) {display:block;font-size:clamp(9px,2.55vw,12px)}
+  .mg-header nav [aria-current]::after {inset:0 15% auto}
+  .mg-stats {grid-template-columns:1fr 1fr}
+  .mg-art {width:48%}
+  .mg-actions {gap:14px}
+  .mg-actions button {font-size:13px}
+  .mg-lower {grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .mg-heading {padding:24px 0 18px}
+  .mg-heading h1 {font-size:23px}
+  .mg-summary {width:100%;padding:22px 17px 18px}
+  .mg-art {width:55%;height:165px;mask-image:linear-gradient(to right,transparent,black 24%),linear-gradient(black 63%,transparent);mask-composite:intersect}
+  .mg-art img,.mg-art img[src$="portrait.webp"] {height:112%;top:4%}
+  .mg-summary strong {font-size:min(46px,calc(72vw / var(--digits)));width:55%;min-height:80px;margin:5px 0 12px}
+  .mg-summary h2 {font-size:10px;letter-spacing:.1em}
+  .mg-breakdown>div {width:50%;font-size:12px}
+  .mg-breakdown>div+div {margin:0;padding-left:16px}
+  .mg-breakdown b {font-size:17px}
+  .mg-actions {margin-top:20px;justify-content:space-between}
+  .member-gold button.mg-action {padding:0 13px;gap:8px;height:43px;font-size:13px}
+  .mg-agents {position:relative;width:100%;padding:12px 0;mask:none;border-top:1px solid var(--line);gap:12px}
+  .mg-stats,.mg-lower {gap:10px;margin-top:10px}
+  .mg-stats button {padding:16px 12px;gap:9px 6px}
+  .mg-stats span {font-size:12px}
+  .mg-stats svg {width:16px}
+  .mg-panel {padding:18px 14px}
+  .mg-panel h2 {font-size:16px}
+  .mg-panel h2 button {font-size:12px;gap:4px}
+}
+@media(max-width:370px){.mg-actions button svg,.mg-stats svg{display:none}.mg-stats span{grid-column:1/-1}.mg-summary h2 button{padding:5px}}
+@media(prefers-reduced-motion:reduce){.mg-art{animation:none}}

@@ -1,0 +1,62 @@
+.sf-session-loader {
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  overflow:auto;
+  background:radial-gradient(ellipse at 50% 43%,#301c0c66,transparent 52%),#080504;
+  color:#fff4df;
+  isolation:isolate;
+}
+.sf-session-loader::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(circle,#ffc26952 .8px,transparent 1.2px) center/9px 9px;
+  mask-image:radial-gradient(ellipse at 50% 44%,transparent 14%,#0007 36%,transparent 70%);
+}
+.sf-session-panel {
+  box-sizing:border-box;
+  display:grid;
+  justify-items:center;
+  text-align:center;
+  width:min(92vw,440px);
+  padding:24px 0;
+}
+.sf-session-orbit {
+  position:relative;
+  display:grid;
+  place-items:center;
+  width:clamp(168px,min(61vw,36vh),288px);
+  aspect-ratio:1;
+  background:radial-gradient(closest-side,#0b0704 66%,#211307 96%,#583313);
+  border-radius:50%;
+  box-shadow:0 0 60px #ed952117,inset 0 0 0 1px #db9c4244;
+}
+.sf-session-orbit img {width:76%;border-radius:20%;mix-blend-mode:screen}
+.sf-session-orbit::before,.sf-session-orbit::after {
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:50%;
+  background:conic-gradient(transparent 8%,#ad641d 20%,#fff3c3 26%,transparent 27%,transparent 52%,#d28a35 72%,#ffe7ab 78%,transparent 79%);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 3px),black calc(100% - 2px));
+}
+.sf-session-orbit::after {
+  inset:7%;
+  background:conic-gradient(transparent 15%,#fb4a2d 23%,transparent 24%,#ffd48255 65%,#ffdf98 86%,transparent 87%);
+  mask-image:radial-gradient(closest-side,transparent calc(100% - 2px),black calc(100% - 1px));
+}
+
+.sf-session-track {margin-top:32px;width:min(66vw,300px);height:2px;background:linear-gradient(90deg,transparent,#876131,transparent);overflow:hidden}
+.sf-session-track span {display:block;height:100%;width:44%;margin:auto;background:linear-gradient(90deg,transparent,#ffbf56,#fff5cd,#ffbf56,transparent)}
+.sf-session-panel p {margin:19px 12px 0;font:500 14px/1.5 system-ui,sans-serif;color:#e0c8a5;letter-spacing:.035em}
+@media(prefers-reduced-motion:no-preference) {
+  .sf-session-orbit::before {animation:sf-revolve 2.6s linear infinite}
+  .sf-session-orbit::after {animation:sf-revolve 3.6s linear infinite reverse}
+  .sf-session-track span {animation:sf-sweep 1.45s ease-in-out infinite alternate}
+}
+@keyframes sf-revolve {to {transform:rotate(360deg)}}
+@keyframes sf-sweep {from {transform:translateX(-78%)} to {transform:translateX(78%)}}

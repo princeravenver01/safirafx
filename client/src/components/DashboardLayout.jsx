@@ -300,12 +300,12 @@ export default function DashboardLayout({
                 {!collapsed && (
                   <a
                     href="/user"
-                    aria-label="SafiraFX Home"
+                    aria-label="Safira Markets Home"
                     style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, flex: 1 }}
                   >
                     <img
-                      src={theme === 'light' ? '/logo_B.png' : '/logo_W.png'}
-                      alt="SafiraFX"
+                      src="/brand/safira-markets-horizontal.webp"
+                      alt="Safira Markets"
                       style={{ height: 32, width: 'auto', objectFit: 'contain', display: 'block' }}
                     />
                   </a>
@@ -449,8 +449,8 @@ export default function DashboardLayout({
             {hideSidebar ? (
               <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                 <img
-                  src={theme === 'light' ? '/logo_B.png' : '/logo_W.png'}
-                  alt="SafiraFX"
+                  src="/brand/safira-markets-horizontal.webp"
+                  alt="Safira Markets"
                   style={{ height: 48, width: 'auto', objectFit: 'contain', display: 'block' }}
                 />
                 <button

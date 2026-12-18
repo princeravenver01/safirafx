@@ -1,0 +1,164 @@
+/* Customer workspace only. Keep admin and public pages independent. */
+.member-gold {
+  --vx-gold: #efbc69;
+  --vx-text-primary: #fff6e6;
+  --vx-text-secondary: #eadcc9;
+  --vx-text-muted: #c2b29e;
+  --vx-surface-input: #0c0907;
+  --vx-surface-hover: #261c12;
+  --vx-border: var(--line);
+  --panel: linear-gradient(135deg,#1b140e,#100d0b 75%);
+  --lit: radial-gradient(ellipse at 90% 0%,#6b411d55,transparent 75%),var(--panel);
+  --gold: #f4c674;
+  color-scheme: dark;
+}
+.member-gold main {min-width:0}
+.member-gold main :is(button,a,summary) {touch-action:manipulation}
+.member-gold main :is(button,summary):not(:disabled) {cursor:pointer}
+.member-gold main button:disabled {cursor:not-allowed}
+.member-gold main button:enabled:hover {filter:brightness(1.12)}
+.member-gold main :focus-visible {outline:2px solid var(--gold);outline-offset:3px}
+.member-gold main :is(h1,h2,h3,p) {text-wrap:pretty}
+.member-gold main:not([data-page=overview]) h2 {margin:0;font-size:clamp(19px,1.6vw,25px);letter-spacing:-.04em;color:#fff5e5}
+.mg-mast {
+  position:relative;isolation:isolate;overflow:hidden;
+  margin:24px 0;display:flex;align-items:center;
+  min-height:clamp(165px,14vw,205px);padding:28px 3.2%;
+  border-block:1px solid var(--line);
+  background:radial-gradient(ellipse at 30% 140%,#67390e55,transparent 68%),linear-gradient(105deg,#1d130b,#090605 60%);
+}
+.mg-mast>div {width:65%;z-index:1}
+.mg-mast small {display:flex;gap:12px;align-items:center;color:var(--gold);font-size:11px;font-weight:650;letter-spacing:.26em;text-transform:uppercase}
+.mg-mast small:before {content:'';width:30px;height:1px;background:var(--metal)}
+.mg-mast h1 {font-size:clamp(36px,4vw,62px);font-weight:720;letter-spacing:-.058em;line-height:1.05;margin:13px 0 10px;background:linear-gradient(#fff9ee 28%,#f3cf8b);background-clip:text;color:transparent}
+.mg-mast p,.mg-plan-tools p,.mg-help p {color:var(--vx-text-muted);font-size:14px;line-height:1.6;margin:0}
+.mg-mast img {position:absolute;width:auto;max-width:none;height:145%;right:21%;transform:translateX(50%);top:2%;mask-image:url('/pilot/portrait-mask.svg'),linear-gradient(to right,transparent,black 27%,black 73%,transparent);mask-size:100% 100%;mask-composite:intersect}
+.mg-mast img[src$="portrait.webp"] {height:155%;mask-image:linear-gradient(to right,transparent,black 17%,black 83%,transparent),radial-gradient(ellipse 20% 26% at 3% 14%,transparent 76%,black);mask-composite:intersect}
+.member-gold .mg-mast h1,.member-gold .mg-heading h1 {font-weight:720!important}
+.member-gold main :is(h2,h3) {font-weight:620!important}
+.member-gold .vx-channel-card {background:#120d09!important;border-color:var(--line)!important}
+.member-gold .vx-channel-card:focus-within {border-color:var(--gold)!important}
+.member-gold .vx-channel-badge {background:#352617!important;color:var(--gold)!important}
+.member-gold :is(.vx-settings-tabs,.vx-settings-card,.vx-settings-panel,.vx-settings-hero,.sf-ref-card,.sf-tier-card,.sf-wd-cat,.sf-wd-panel,.vx-vault-hero,.vx-vault-ledger,.vx-term-panel,.vx-trade-banner,.vx-active-hero,.vx-active-slot,.vx-modal-card,.mg-otp,.mg-workflow,.vx-glass-card,.plan-pass) {
+  background:var(--panel)!important;border:1px solid var(--line)!important;border-radius:16px!important;
+  box-shadow:inset 0 1px #ffffff06,0 12px 28px #0002!important;min-width:0;color:#fff5e6
+}
+.member-gold :is(.sf-ref-hero,.sf-wd-cat.is-active,.sf-tier-card.is-primary,.plan-pass[data-featured=true],.vx-settings-hero,.vx-trade-banner,.vx-modal-card,.mg-otp) {
+  background:var(--lit)!important;border-color:#ad8046!important
+}
+.member-gold :is(.sf-wd-cat,.sf-tier-card,.plan-pass) {transition:transform .2s,border-color .2s}
+.member-gold :is(.sf-wd-cat,.plan-pass):hover {border-color:#d6a85f!important;transform:translateY(-2px)}
+.member-gold :is(.vx-btn-primary,.sf-wd-btn,.sf-gold-pill,.vx-settings-tab.is-active,.vx-cat-pill.is-active,.plans-switch [aria-pressed=true],.plan-pass[data-featured=true] .plan-action,.plan-action:enabled:hover,.vx-tf-pill.is-active,.vx-pair-tab.is-active) {
+  background:var(--metal)!important;color:#160e04!important;border:1px solid #fdd896!important;box-shadow:none!important;border-radius:8px!important;font-weight:700!important
+}
+.member-gold :is(.vx-btn-primary,.sf-wd-btn,.sf-gold-pill,.plan-action,.vx-btn-ghost,.sf-silver-pill) {min-height:42px}
+.member-gold :is(.vx-btn-ghost,.sf-silver-pill,.plan-action,.sf-chip,.vx-kpi-chip,.vx-slot-metric-box,.vx-badge-strip,.vx-setting-row,.vx-schedule-tile,.vx-modal-info,.vx-modal-note,.vx-detail-item,.vx-mini-btn) {
+  background:#241a11!important;border:1px solid var(--line)!important;color:#ffdfaa!important;border-radius:9px!important
+}
+.member-gold :is(.sf-chip.active,.vx-settings-tab:hover,.vx-cat-pill:hover) {border-color:#e0ab58!important;color:#ffd791;background-color:#322213!important}
+.member-gold :is(.vx-input,.vx-wd-select,.sf-wd-amount-input,.sf-ref-linkbox,.plans-switch,.vx-cat-pills,.vx-side-tabs,.vx-ob-head,.vx-ledger-row.is-header,.vx-pair-select,select,textarea) {
+  background:#0b0806!important;color:#fff4df!important;border-color:#78532e!important;border-radius:9px!important;max-width:100%;min-width:0;
+}
+.member-gold :is(input,select,textarea):focus {border-color:var(--gold)!important;box-shadow:0 0 0 3px #ffc5631f!important}
+.member-gold :is(input,select,textarea)::placeholder {color:#ad9f8c}
+.member-gold :is(.vx-label,.sf-receipt-row,.vx-settings-tab,.vx-cat-pill,.vx-trade-sub,.vx-settings-hero p,.vx-ob-head,.vx-tf-pills button,.vx-pair-tabs button,.plan-details,.plan-unit) {color:#d4c5b2!important}
+.member-gold .vx-modal-backdrop {background:#070401d9!important;backdrop-filter:blur(8px);z-index:1000}
+.member-gold :is(.vx-modal-card,.mg-otp) {max-height:90dvh;overflow-y:auto;overscroll-behavior:contain}
+.member-gold .vx-pkg-page {--paper:#150f0b;--ink:#fff4df;--rule:#dca75840;--gold:#ffcf7b;--muted:#cebda9}
+.mg-plan-tools {display:flex;gap:20px;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mg-plan-tools p {max-width:630px}
+.member-gold .plans-switch {flex-shrink:0}
+.member-gold .plans-grid {grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))!important;gap:16px!important}
+.member-gold .plan-pass:nth-child(n) {--accent:#eeb765;gap:16px}
+.member-gold .plan-face {background:radial-gradient(ellipse at right top,#975e244d,transparent 76%),#160f0a}
+.member-gold .plan-pass[data-featured=true] .plan-face {background:linear-gradient(125deg,#39220f,#754314)}
+.member-gold .plan-name svg,.member-gold .sf-wd-cat svg,.member-gold .sf-tier-pct,.member-gold .vx-active-eyebrow {color:var(--gold)!important}
+.member-gold .plan-price {letter-spacing:-.055em;color:#fff0ce}
+.member-gold .plan-details>div {gap:6px;flex-wrap:wrap}
+.member-gold .plan-details strong {color:#fff4e3}
+.mg-workflow {padding:18px 22px 0;margin-bottom:16px}
+.mg-rotating-agent {opacity:0;pointer-events:none}
+.mg-rotating-agent[data-active=true] {opacity:1}
+@media (prefers-reduced-motion:no-preference) {
+  .mg-rotating-agent {transition:opacity .48s ease,scale .65s ease;scale:1.035;transform-origin:right center}
+  .mg-rotating-agent[data-active=true] {scale:1}
+}
+.mg-roster {display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.mg-roster button,.mg-stage button,.mg-help button,.mg-help a {display:flex;align-items:center;gap:12px;background:none;border:0;color:#dfcfbc;font-size:14px}
+.mg-roster button {padding:8px;border-bottom:2px solid transparent;justify-content:center}
+.mg-roster button[aria-pressed=true] {color:var(--gold);border-color:var(--gold);background:linear-gradient(transparent,#ffbc4814)}
+.mg-roster span {position:relative;display:block;flex:none;width:52px;aspect-ratio:1;border:1px solid var(--line);border-radius:50%;overflow:hidden}
+.mg-roster img {position:absolute;width:180%;max-width:none;left:-40%;top:0}
+.mg-roster button[aria-pressed=true] span {border-color:#ffcd7a;box-shadow:0 0 18px #ffaa3238}
+.mg-roster b {font-weight:550;text-align:left}
+.mg-stage {display:flex;align-items:center;gap:12px;font-size:13px;color:#d9c9b6;padding:12px 0;border-top:1px solid var(--line)}
+.mg-stage strong,.mg-help :is(svg,a,button) {color:var(--gold)}
+.mg-stage button {padding:8px}
+.member-gold .vx-trade-header {margin-top:8px}
+.member-gold .vx-chart-box {background:linear-gradient(#100c08,#1a120b);border-radius:10px}
+.member-gold .vx-settings-page {grid-template-columns:224px minmax(0,1fr)!important}
+.member-gold .vx-settings-hero {padding:18px 24px!important}
+.member-gold .vx-settings-hero p {margin:6px 0 0}
+.member-gold .vx-profile-avatar-lg {background:var(--metal)!important;color:#211509!important}
+.member-gold .vx-settings-tab {min-height:42px}
+.member-gold .sf-receipt-row {border-color:var(--line)}
+.member-gold .sf-wd-cat.is-active {box-shadow:inset 0 2px #f3c578!important}
+.member-gold .vx-glass-card:first-child {padding:14px!important}
+.member-gold .mg-tree-title {margin-top:10px}
+.mg-help {display:grid;grid-template-columns:1.65fr 1fr;align-items:start;gap:20px}
+.mg-help aside {background:var(--lit);display:grid;justify-items:start;gap:18px}
+.mg-help aside h2 {border:0;padding:0}
+.mg-help details+details {border-top:1px solid var(--line)}
+.mg-help summary {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:20px 0;font-weight:550;font-size:16px}
+.mg-help summary:after {content:'+';font-size:22px;color:var(--gold)}
+.mg-help details[open] summary:after {content:'−'}
+.mg-help details button {padding:16px 0 20px}
+.mg-help a {text-decoration:none;padding:8px 0}
+@media(max-width:1050px){
+  .mg-roster button {flex-direction:column;font-size:12px}
+  .mg-roster b {text-align:center}
+  .mg-mast img {right:19%}
+  .mg-plan-tools {flex-direction:column;align-items:start;gap:14px}
+  .mg-plan-tools p {max-width:none}
+}
+@media(max-width:900px){
+  .member-gold .vx-settings-page,.mg-help {grid-template-columns:minmax(0,1fr)!important}
+  .member-gold .vx-settings-tabs {flex-direction:row!important;overflow:auto}
+  .member-gold .vx-settings-tab {width:auto!important;white-space:nowrap;flex:none}
+  .member-gold .vx-settings-card {padding:18px!important}
+  .member-gold .vx-settings-hero {flex-wrap:wrap;gap:12px}
+}
+@media(max-width:680px){
+  .mg-mast {min-height:148px;margin:16px 0;padding:18px 12px}
+  .mg-mast>div {width:66%}
+  .mg-mast h1 {font-size:clamp(25px,6.8vw,34px);margin:8px 0}
+  .mg-mast small {letter-spacing:.13em;font-size:9px}
+  .mg-mast small:before {display:none}
+  .mg-mast img {height:98%;right:17%;top:2%;mask-image:url('/pilot/portrait-mask.svg'),linear-gradient(to right,transparent 14%,black 35%,black 70%,transparent 88%)}
+  .mg-mast img[src$="portrait.webp"] {height:104%;mask-image:linear-gradient(to right,transparent,black 25%,black 75%,transparent),radial-gradient(ellipse 20% 26% at 3% 14%,transparent 76%,black);mask-composite:intersect}
+  .mg-mast>div {width:64%}
+  .mg-mast h1 {font-size:clamp(23px,6.4vw,34px)}
+  .member-gold .vx-active-kpis {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .member-gold .vx-kpi-chip {min-width:0;overflow-wrap:anywhere}
+  .member-gold .vx-kpi-chip:last-child:nth-child(odd) {grid-column:1/-1}
+  .mg-mast p,.mg-plan-tools p {font-size:12px;line-height:1.5}
+  .member-gold .plans-switch {display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .member-gold .plans-switch button {font-size:12px;gap:5px;padding:10px 4px}
+  .member-gold .mg-workflow {padding:10px 10px 0}
+  .mg-roster {gap:2px}
+  .mg-roster button {padding:6px 0 10px}
+  .mg-roster span {width:min(13vw,52px)}
+  .mg-roster b {display:none}
+  .mg-stage {display:grid;grid-template-columns:auto 1fr;gap:4px 8px;font-size:12px;min-height:90px}
+  .mg-stage button {grid-row:span 2}
+  .member-gold .vx-trade-controls,.member-gold .vx-section-bar,.member-gold .vx-cat-pills {flex-wrap:wrap;max-width:100%}
+  .member-gold :is(.vx-term-panel,.sf-ref-card,.sf-wd-panel,.vx-vault-hero,.vx-modal-card) {padding:16px!important}
+  .member-gold .vx-settings-page {gap:12px!important}
+  .member-gold :is(.vx-grid-2,.vx-schedule-grid,.sf-ref-top,.sf-wd-composer,.vx-terminal-grid) {grid-template-columns:minmax(0,1fr)!important}
+  .member-gold .sf-ref-linkbox {flex-wrap:wrap}
+  .member-gold .sf-ref-url {flex-basis:100%;overflow-wrap:anywhere}
+  .member-gold .vx-profile-banner {flex-wrap:wrap;overflow-wrap:anywhere}
+  .member-gold :is(.vx-settings-card,.vx-modal-card,.sf-wd-panel,.vx-term-panel) :is(input,select,textarea) {font-size:16px}
+  .member-gold .vx-btn-primary {white-space:normal;height:auto;padding-block:12px}
+  .member-gold .vx-settings-card,.member-gold .vx-vault-ledger {overflow-wrap:anywhere}
+}

@@ -1,12 +1,52 @@
 import React, { useEffect, useState } from 'react';
 import { CandlestickChart, Headphones, Layers, LayoutGrid, Users, Wallet } from 'lucide-react';
+import { LogOut, Settings2, ShieldCheck, ArrowUpRight } from 'lucide-react';
+
 import PackagesView from './PackagesView';
 import UserWithdrawalsHub from './UserWithdrawalsHub';
 import TradingHubView from './TradingHubView';
+import TerminalEAgentsBanner from '../components/TerminalEAgentsBanner';
 import ReferralNetworkView from './ReferralNetworkView';
 import NetworkTreeView from './NetworkTreeView';
 import SettingsSecurityView from './SettingsSecurityView';
 import OverviewView from './OverviewView';
+
+import './MemberGold.css';
+import './MemberPages.css';
+
+const pages = {
+  packages: ['Subscription Plans', 'master', 'Compare plans and manage active subscriptions.'],
+  trading: ['Trading Hub', null, 'Explore market prices, order books and recent trades.'],
+  referrals: ['Referral Network', 'liquidity', 'Share your link and track your team and commissions.'],
+  withdrawals: ['Withdrawals', 'pilot', 'Review payout options, fees and transaction history.'],
+  security: ['Account Settings', 'risk', 'Manage your profile, security and receiving accounts.'],
+  support: ['Help Center', 'liquidity', 'Find answers and jump to the right account tools.'],
+};
+
+function HelpCenter({ navigate }) {
+  const topics = [
+    ['packages', 'Where can I see my subscriptions?', 'Open My plans to check active subscriptions, daily rates and accrued rewards.', 'Manage subscriptions'],
+    ['withdrawals', 'How do I check a withdrawal?', 'Scroll to Transactions on the Withdrawals page. Use the filters to find a payout and check its status.', 'View withdrawals'],
+    ['security', 'How do I change a receiving account?', 'In Account settings, choose Withdrawals to review or update your payout details.', 'Account settings'],
+    ['referrals', 'Where is my invite link?', 'Use Copy or Share in Referral network. The same page shows your team and referral history.', 'Open network'],
+    ['trading', 'Can I place an order?', 'Trading Hub is a market preview. Live order execution is unavailable.', 'Explore markets'],
+  ];
+  return <section className="mg-help">
+    <div className="mg-panel">
+      <h2>Common Questions</h2>
+      {topics.map(([tab, question, answer, action]) => <details key={tab}>
+        <summary>{question}</summary><p>{answer}</p>
+        <button onClick={() => navigate(tab)}>{action} <ArrowUpRight size={16}/></button>
+      </details>)}
+    </div>
+    <aside className="mg-panel">
+      <ShieldCheck size={32}/><h2>Protect Your Account</h2>
+      <p>Keep passwords, verification codes and recovery keys private. Set up two-factor authentication in Security.</p>
+      <button className="mg-action" onClick={() => navigate('security')}>Open settings <ArrowUpRight size={16}/></button>
+      <a href="/#faq">Safira FAQ <ArrowUpRight size={16}/></a>
+    </aside>
+  </section>;
+}
 
 const USER_NAV = [
   { id: 'overview', label: 'Overview', short: 'Home', icon: LayoutGrid },
@@ -42,14 +82,7 @@ function getStoredUser() {
 
 export default function UserDashboard() {
   const [activeTab, setActiveTab] = useState(getInitialTab);
-  const [scrolled, setScrolled] = useState(false);
   const [user, setUser] = useState(getStoredUser);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     const token = localStorage.getItem('vaultx_token');
@@ -78,6 +111,7 @@ export default function UserDashboard() {
 
   const handleTabChange = (nextTab) => {
     setActiveTab(nextTab);
+    window.scrollTo(0, 0);
     try {
       localStorage.setItem('vaultx_user_tab', nextTab);
       window.history.replaceState(null, '', `#${nextTab}`);
@@ -96,283 +130,51 @@ export default function UserDashboard() {
     window.location.href = '/login';
   };
 
-  const currentNav = USER_NAV.find((n) => n.id === activeTab);
+  const [title, agent, subtitle] = pages[activeTab] || [];
+  const heading = <div>
+    <small>Safira Trading Engine</small>
+    <h1>{title}</h1>
+    <p>{subtitle}</p>
+  </div>;
 
   return (
-    <div className="vx-user-topnav-shell">
-      <style>{`
-        .vx-user-topnav-shell {
-          min-height: 100vh;
-          background: #0b0c0f;
-          color: #f5f5f5;
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-        }
-        .vx-ut-header {
-          background: #101116;
-          border-bottom: 1px solid rgba(192, 198, 208, 0.1);
-          position: sticky;
-          top: 0;
-          z-index: 50;
-          transition: background 0.25s ease, backdrop-filter 0.25s ease, box-shadow 0.25s ease;
-        }
-        .vx-ut-header.is-scrolled {
-          background: rgba(16, 17, 22, 0.72);
-          backdrop-filter: blur(16px);
-          -webkit-backdrop-filter: blur(16px);
-          border-bottom-color: rgba(212, 175, 55, 0.22);
-          box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
-        }
-        .vx-ut-header-inner {
-          max-width: 1440px;
-          margin: 0 auto;
-          padding: 0 28px;
-          height: 74px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 16px;
-        }
-        .vx-ut-left {
-          display: flex;
-          align-items: center;
-          gap: 32px;
-          overflow-x: auto;
-        }
-        .vx-ut-logo {
-          height: 96px;
-          width: auto;
-          object-fit: contain;
-          flex-shrink: 0;
-          cursor: pointer;
-          display: block;
-          margin-right: 64px;
-        }
-        .vx-ut-nav {
-          display: flex;
-          align-items: center;
-          gap: 22px;
-          height: 74px;
-        }
-        .vx-ut-link {
-          background: none;
-          border: none;
-          color: #9ca3af;
-          font-size: 0.86rem;
-          font-weight: 500;
-          height: 74px;
-          padding: 0 2px;
-          cursor: pointer;
-          position: relative;
-          white-space: nowrap;
-          transition: color 0.15s ease;
-        }
-        .vx-ut-link:hover { color: #ffffff; }
-        .vx-ut-link.is-active {
-          color: #f5d77f;
-          font-weight: 600;
-        }
-        .vx-ut-link.is-active::after {
-          content: '';
-          position: absolute;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          height: 2px;
-          background: linear-gradient(90deg, #f5d77f, #d4af37);
-        }
-        .vx-ut-right {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          flex-shrink: 0;
-        }
-        .vx-ut-user {
-          display: flex;
-          align-items: center;
-          gap: 9px;
-          cursor: pointer;
-          font-size: 0.84rem;
-          color: #e5e7eb;
-        }
-        .vx-ut-avatar {
-          width: 32px;
-          height: 32px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, rgba(212, 175, 55, 0.3), rgba(192, 198, 208, 0.15));
-          border: 1px solid rgba(212, 175, 55, 0.5);
-          color: #f5d77f;
-          font-weight: 700;
-          font-size: 0.8rem;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        }
-        .vx-ut-outline-btn {
-          background: transparent;
-          border: 1px solid rgba(212, 175, 55, 0.55);
-          color: #f5d77f;
-          border-radius: 999px;
-          padding: 7px 16px;
-          font-size: 0.8rem;
-          font-weight: 600;
-          cursor: pointer;
-          transition: all 0.15s ease;
-        }
-        .vx-ut-outline-btn:hover {
-          background: rgba(212, 175, 55, 0.12);
-        }
-        .vx-ut-main {
-          max-width: 1440px;
-          margin: 0 auto;
-          padding: 24px 28px 40px;
-        }
-        .vx-ut-pagehead {
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          margin-bottom: 22px;
-          flex-wrap: wrap;
-          gap: 12px;
-        }
-        .vx-ut-pagehead h1 {
-          font-size: 1.75rem;
-          font-weight: 700;
-          color: #ffffff;
-          margin: 0 0 4px;
-        }
-        .vx-ut-pagehead p {
-          font-size: 0.82rem;
-          color: #8b95a5;
-          margin: 0;
-        }
-        .vx-mobile-dock { display: none; }
-        @media (max-width: 820px) {
-          .vx-ut-header-inner {
-            height: 60px;
-            padding: 0 16px;
-          }
-          .vx-ut-logo { height: 42px; }
-          .vx-ut-nav { display: none; }
-          .vx-ut-user {
-            background: rgba(255, 255, 255, 0.04);
-            border: 1px solid rgba(192, 198, 208, 0.14);
-            border-radius: 999px;
-            padding: 3px 10px 3px 4px;
-            font-size: 0.76rem;
-          }
-          .vx-ut-avatar { width: 26px; height: 26px; font-size: 0.72rem; }
-          .vx-ut-outline-btn { padding: 6px 12px; font-size: 0.74rem; }
-          .vx-ut-main { padding: 18px 16px 94px; }
-          .vx-mobile-dock {
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 64px;
-            padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px));
-            background: rgba(14, 15, 20, 0.92);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-top: 1px solid rgba(212, 175, 55, 0.25);
-            border-radius: 18px 18px 0 0;
-            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.55);
-            z-index: 90;
-          }
-          .vx-mob-item {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 4px;
-            background: none;
-            border: none;
-            color: #71717a;
-            font-size: 0.65rem;
-            font-weight: 600;
-            white-space: nowrap;
-            padding: 6px 2px;
-            cursor: pointer;
-            position: relative;
-            transition: color 0.18s ease;
-          }
-          .vx-mob-item.is-active {
-            color: #f5d77f;
-          }
-          .vx-mob-item.is-active::before {
-            content: '';
-            position: absolute;
-            top: -6px;
-            width: 24px;
-            height: 2.5px;
-            border-radius: 999px;
-            background: linear-gradient(90deg, #f5d77f, #d4af37);
-          }
-        }
-      `}</style>
-
-      <header className={`vx-ut-header ${scrolled ? 'is-scrolled' : ''}`}>
-        <div className="vx-ut-header-inner">
-          <div className="vx-ut-left">
-          <img
-            src="/logo_W.png"
-            alt="SafiraFX"
-            className="vx-ut-logo"
-            onClick={() => handleTabChange('overview')}
-          />
-          <nav className="vx-ut-nav">
-            {USER_NAV.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className={`vx-ut-link ${activeTab === item.id ? 'is-active' : ''}`}
-                onClick={() => handleTabChange(item.id)}
-              >
-                {item.label}
+    <div className="member-gold">
+      <header className="mg-header">
+        <div className="mg-width">
+          <button className="mg-brand" aria-label="Dashboard home" onClick={() => handleTabChange('overview')}>
+            <img src="/brand/safira-markets-horizontal.webp" alt="Safira Markets" />
+          </button>
+          <nav aria-label="Dashboard">
+            {USER_NAV.map(({ id, label, icon: Icon, short }) => (
+              <button key={id} aria-current={id === activeTab ? 'page' : undefined} onClick={() => handleTabChange(id)}>
+                <Icon size={19} /><span>{label}</span><small>{short}</small>
               </button>
             ))}
           </nav>
-        </div>
-
-        <div className="vx-ut-right">
-          <div className="vx-ut-user" onClick={() => handleTabChange('security')} title="Security & Settings">
-            <span className="vx-ut-avatar">{initial}</span>
-            <span>{displayName}</span>
-          </div>
-          <button type="button" className="vx-ut-outline-btn" onClick={handleSignOut}>
-            Sign Out
+          <button className="mg-profile" title="Security & settings" aria-current={activeTab === 'security' ? 'page' : undefined} aria-label="Security & settings" onClick={() => handleTabChange('security')}>
+            <b>{initial}</b><span>{displayName}</span><Settings2 size={17}/>
           </button>
-        </div>
+          <button className="mg-exit" title="Sign out" aria-label="Sign out" onClick={handleSignOut}><LogOut size={18}/></button>
         </div>
       </header>
-
-      <main className="vx-ut-main">
-        <div className="vx-ut-pagehead">
-          <div>
-            <h1>{currentNav ? currentNav.label : 'Security & 2FA'}</h1>
-            <p>Take full control of your SafiraFX portfolio — track, manage, and grow your assets seamlessly.</p>
-          </div>
-          <button
-            type="button"
-            className="vx-ut-outline-btn"
-            onClick={() => handleTabChange('withdrawals')}
-          >
-            New Transfer / Withdraw
-          </button>
-        </div>
-
+      <main className="mg-width" data-page={activeTab}>
+        {agent && <header className="mg-mast">
+          {heading}
+          <img src={agent === 'pilot' ? '/pilot/portrait.webp' : '/pilot/' + agent + '.webp'} alt="" />
+        </header>}
         {activeTab === 'overview' ? (
-          <OverviewView onNavigateTab={handleTabChange} />
+          <OverviewView user={user} onNavigateTab={handleTabChange} />
         ) : activeTab === 'packages' ? (
           <PackagesView onNavigateWithdrawals={() => handleTabChange('withdrawals')} />
         ) : activeTab === 'trading' ? (
-          <TradingHubView />
+          <>
+            <TerminalEAgentsBanner>{heading}</TerminalEAgentsBanner>
+            <TradingHubView />
+          </>
         ) : activeTab === 'referrals' ? (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
             <ReferralNetworkView onNavigateWithdrawals={() => handleTabChange('withdrawals')} />
+            <h2 className="mg-tree-title">Network tree</h2>
             <NetworkTreeView />
           </div>
         ) : activeTab === 'withdrawals' ? (
@@ -380,32 +182,10 @@ export default function UserDashboard() {
         ) : activeTab === 'security' ? (
           <SettingsSecurityView />
         ) : (
-          <div className="vx-panel" style={{ padding: 28, borderRadius: 18, background: '#14151a', border: '1px solid rgba(192,198,208,0.1)' }}>
-            <h2 style={{ margin: '0 0 8px', fontSize: '1.1rem' }}>SafiraFX Support Desk</h2>
-            <p style={{ margin: 0, fontSize: '0.84rem', color: '#8b95a5' }}>
-              Need help with deposits, subscriptions, or withdrawals? Contact our support team anytime.
-            </p>
-          </div>
+          <HelpCenter navigate={handleTabChange} />
         )}
       </main>
 
-      <nav className="vx-mobile-dock" aria-label="Mobile Navigation">
-        {USER_NAV.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeTab === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              className={`vx-mob-item ${isActive ? 'is-active' : ''}`}
-              onClick={() => handleTabChange(item.id)}
-            >
-              <Icon size={18} strokeWidth={isActive ? 2.2 : 1.7} />
-              <span>{item.short}</span>
-            </button>
-          );
-        })}
-      </nav>
     </div>
   );
 }

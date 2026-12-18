@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import './RegisterPage.css';
 import './UserAuth.css';
+import AccountHeader from '../components/AccountHeader';
 import LoginLoadingScreen from '../components/LoginLoadingScreen';
 import GoogleAuthButton from '../components/GoogleAuthButton';
 import { useI18n } from '../i18n/I18nContext';
@@ -31,6 +32,10 @@ export default function LoginPage() {
   const [view, setView] = useState('login'); // 'login' | 'forgot' | 'reset'
 
   const [identifier, setIdentifier] = useState('');
+  const previewOrigin = import.meta.env.DEV && import.meta.env.VITE_LOCAL_PREVIEW_ORIGIN;
+  const usePreview = previewOrigin && ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+    && window.location.origin !== previewOrigin
+    && identifier.trim().toLowerCase() === 'safira.preview';
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
@@ -69,7 +74,7 @@ export default function LoginPage() {
         return;
       }
       localStorage.setItem('vaultx_user', JSON.stringify(data.user));
-      setRedirecting(true);
+      setRedirecting(data.user.role || 'user');
       setTimeout(() => {
         window.location.href = ROLE_REDIRECT[data.user.role] || '/user';
       }, 3000);
@@ -82,6 +87,10 @@ export default function LoginPage() {
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    if (usePreview) {
+      window.location.assign(previewOrigin + '/login');
+      return;
+    }
     setErrorMsg('');
     setSuccessMsg('');
     setSubmitting(true);
@@ -102,7 +111,7 @@ export default function LoginPage() {
       }
 
       localStorage.setItem('vaultx_user', JSON.stringify(data.user));
-      setRedirecting(true);
+      setRedirecting(data.user.role || 'user');
       setTimeout(() => {
         window.location.href = ROLE_REDIRECT[data.user.role] || '/user';
       }, 3000);
@@ -184,19 +193,14 @@ export default function LoginPage() {
     confirmNewPassword.length > 0 && newPassword.length > 0 && newPassword === confirmNewPassword;
 
   if (redirecting) {
-    return <LoginLoadingScreen />;
+    return <LoginLoadingScreen role={redirecting} />;
   }
 
   return (
     <main className="vx-auth-viewport sf-user-auth sf-signin">
       <section className="vx-auth-shell" aria-label="SafiraFX Sign In">
-        {/* Left Showcase Panel */}
-        <header className="sf-account-bar">
-          <a href="/" aria-label="SafiraFX Home"><img src="/safirafx-logo.png" alt="Safira Markets" /></a>
-          <a className="sf-account-switch" href="/register">{t('auth.createAccountLink')} ↗</a>
-        </header>
 
-        
+        <AccountHeader />
         <div className="vx-form-panel">
           {view === 'login' && (
             <>
@@ -256,7 +260,7 @@ export default function LoginPage() {
                         if (errorMsg) setErrorMsg('');
                       }}
                       autoComplete="current-password"
-                      required
+                      required={!usePreview}
                     />
                     <button
                       type="button"
@@ -325,7 +329,12 @@ export default function LoginPage() {
                   </button>
                 </div>
 
-                {errorMsg && (
+                {usePreview && (
+                  <div className="vx-alert" role="status">
+                    This demo account uses a separate local preview. Sign in there with the same demo credentials.
+                  </div>
+                )}
+                {errorMsg && !usePreview && (
                   <div className="vx-alert is-error" role="alert">
                     <XCircle size={17} style={{ flexShrink: 0, marginTop: 1 }} />
                     <span>{errorMsg}</span>
@@ -333,11 +342,11 @@ export default function LoginPage() {
                 )}
 
                 <button type="submit" className="vx-btn-primary" disabled={submitting}>
-                  {submitting ? t('auth.signingIn') : t('auth.signInBtn')}
+                  {usePreview ? 'Open demo login' : submitting ? t('auth.signingIn') : t('auth.signInBtn')}
                   {!submitting && <ArrowRight size={17} />}
                 </button>
 
-                <div style={{ marginTop: 10 }}>
+                <div className="sf-google-option" style={{ marginTop: 10 }}>
                   <GoogleAuthButton
                     text="signin_with"
                     onCredential={handleGoogleLogin}
@@ -395,7 +404,7 @@ export default function LoginPage() {
                       id="resetEmail"
                       type="email"
                       className="vx-input"
-                      placeholder="you@vip-holdings.com"
+                      placeholder="you@safirafx.com"
                       value={resetEmail}
                       onChange={(e) => setResetEmail(e.target.value)}
                       required
@@ -521,4 +530,3 @@ export default function LoginPage() {
     </main>
   );
 }
-

@@ -2,7 +2,7 @@ export function resolveAppRoute({ pathname, hostname }) {
   const path = String(pathname || '/').toLowerCase();
   const host = String(hostname || '').toLowerCase();
   const isAdminHost = host.startsWith('admin.');
-  const isMasterHost = host === 'master.vipholdings.com' || host.startsWith('master.');
+  const isMasterHost = host === 'master.safirafx.com' || host.startsWith('master.');
 
   if (isMasterHost) {
     if (['/master/login', '/master-login', '/login', '/admin/login'].includes(path)) {

@@ -18,6 +18,7 @@ import GoogleAuthButton from '../components/GoogleAuthButton';
 import { useI18n } from '../i18n/I18nContext';
 import './RegisterPage.css';
 import './UserAuth.css';
+import AccountHeader from '../components/AccountHeader';
 
 
 function getPasswordStrength(password) {
@@ -368,12 +369,7 @@ export default function RegisterPage() {
     <main className="vx-auth-viewport sf-user-auth sf-signup">
       <section className="vx-auth-shell" aria-label="SafiraFX Registration">
         
-        <header className="sf-account-bar">
-          <a href="/" aria-label="SafiraFX Home"><img src="/safirafx-logo.png" alt="Safira Markets" /></a>
-          <a className="sf-account-switch" href="/login">{t('auth.signInLink')} ↗</a>
-        </header>
-
-        
+        <AccountHeader signup />
         <div className="vx-form-panel">
           {step === 'register' && (
             <>
@@ -381,7 +377,7 @@ export default function RegisterPage() {
                 <h1 className="vx-form-title">{t('auth.regHeading')}</h1>
               </div>
 
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 12 }}>
+              <div className="sf-google-option" style={{ display: 'flex', flexDirection: 'column', gap: 10, marginBottom: 12 }}>
                 <GoogleAuthButton
                   text="signup_with"
                   onCredential={handleGoogleCredential}
@@ -982,5 +978,3 @@ export default function RegisterPage() {
     </main>
   );
 }
-
-

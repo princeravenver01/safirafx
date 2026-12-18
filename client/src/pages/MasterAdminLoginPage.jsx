@@ -58,7 +58,7 @@ export default function MasterAdminLoginPage() {
   };
 
   if (redirecting) {
-    return <LoginLoadingScreen isAdmin />;
+    return <LoginLoadingScreen role="super_admin" />;
   }
 
   return (
@@ -76,14 +76,14 @@ export default function MasterAdminLoginPage() {
         <div className="vx-admin-card-body">
           <div className="vx-admin-brand-center">
             <img
-              src="/logo_W.png"
-              alt="SafiraFX"
+              src="/brand/safira-markets-horizontal.webp"
+              alt="Safira Markets"
               style={{ height: 60, width: 'auto', objectFit: 'contain', margin: '-6px 0' }}
             />
             <h1>
               Master <span>Admin</span>
             </h1>
-            <p>Restricted to Developer / Super Admin (master.vipholdings.com)</p>
+            <p>Restricted to Developer / Super Admin (master.safirafx.com)</p>
           </div>
 
           <form className="vx-form" onSubmit={handleMasterLogin}>
@@ -99,7 +99,7 @@ export default function MasterAdminLoginPage() {
                   id="masterIdentifier"
                   type="text"
                   className="vx-input"
-                  placeholder="superadmin@vip-holdings.com"
+                  placeholder="superadmin@safirafx.com"
                   value={identifier}
                   onChange={(e) => {
                     setIdentifier(e.target.value);

@@ -61,7 +61,7 @@ export default function AdminLoginPage() {
   };
 
   if (redirecting) {
-    return <LoginLoadingScreen isAdmin />;
+    return <LoginLoadingScreen role="admin" />;
   }
 
   return (
@@ -80,8 +80,8 @@ export default function AdminLoginPage() {
         <div className="vx-admin-card-body">
           <div className="vx-admin-brand-center">
             <img
-              src="/logo_W.png"
-              alt="SafiraFX"
+              src="/brand/safira-markets-horizontal.webp"
+              alt="Safira Markets"
               style={{ height: 60, width: 'auto', objectFit: 'contain', margin: '-6px 0' }}
             />
             <h1>
@@ -103,7 +103,7 @@ export default function AdminLoginPage() {
                   id="adminIdentifier"
                   type="text"
                   className="vx-input"
-                  placeholder="admin@vip-holdings.com"
+                  placeholder="admin@safirafx.com"
                   value={identifier}
                   onChange={(e) => {
                     setIdentifier(e.target.value);
