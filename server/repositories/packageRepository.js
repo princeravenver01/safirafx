@@ -157,6 +157,9 @@ async function syncMemoryToRelational(pool, store) {
       hasPeriodLimit: Boolean(p.hasPeriodLimit),
       periodStart: p.periodStart ?? null,
       periodEnd: p.periodEnd ?? null,
+      minWithdrawalDays: Number(p.minWithdrawalDays ?? 0),
+      maxEarningType: p.maxEarningType || 'percent',
+      customMaxCap: Number(p.customMaxCap ?? p.customMaxEarningPct ?? 300),
     };
     await pool.execute(
       `INSERT INTO packages (

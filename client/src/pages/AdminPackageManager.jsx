@@ -165,6 +165,9 @@ export default function AdminPackageManager() {
       startingRate: String(pkg.startingRate),
       maxRate: String(pkg.maxRate),
       incrementDays: String(pkg.incrementDays || settings.incrementDays || 5),
+      minWithdrawalDays: String(pkg.minWithdrawalDays ?? pkg.min_withdrawal_days ?? 1),
+      maxEarningType: pkg.maxEarningType || pkg.max_earning_type || 'percent',
+      customMaxCap: String(pkg.customMaxCap ?? pkg.customMaxEarningPct ?? pkg.max_earning_value ?? 300),
       sortOrder: String(pkg.sortOrder || 1),
       isPopular: Boolean(pkg.isPopular),
       hasCustomRules: Boolean(pkg.hasCustomRules),
@@ -235,13 +238,16 @@ export default function AdminPackageManager() {
             ? Number(form.priceUsd || form.minAmountUsd)
             : Number(form.priceUsd),
           startingRate: Number(form.startingRate),
-          maxRate: Number(form.maxRate),
-          incrementDays: Number(form.incrementDays || settings.incrementDays || 5),
+          maxRate: Number(form.startingRate),
+          incrementDays: Number(form.incrementDays || 1),
+          minWithdrawalDays: Number(form.minWithdrawalDays ?? 0),
+          maxEarningType: form.maxEarningType || 'percent',
+          customMaxCap: Number(form.customMaxCap || 300),
           sortOrder: Number(form.sortOrder || 1),
           isPopular: form.isPopular,
           hasCustomRules: form.hasCustomRules,
           customMinWithdrawUsd: form.hasCustomRules ? Number(form.customMinWithdrawUsd) : null,
-          customMaxEarningPct: form.hasCustomRules ? Number(form.customMaxEarningPct) : null,
+          customMaxEarningPct: form.maxEarningType === 'percent' ? Number(form.customMaxCap || 300) : Number(form.customMaxEarningPct || 300),
           allowCustomAmount: form.allowCustomAmount,
           minAmountUsd: form.allowCustomAmount ? Number(form.minAmountUsd) : null,
           maxAmountUsd: form.allowCustomAmount ? Number(form.maxAmountUsd) : null,
@@ -575,11 +581,16 @@ export default function AdminPackageManager() {
                   >
                     <option value="percent">By Percentage (%)</option>
                     <option value="amount">By Exact Amount ($)</option>
+                    <option value="days">By Duration (Days)</option>
                   </select>
                 </div>
                 <div className="vx-field">
                   <label className="vx-label" htmlFor="pkgCapValue">
-                    {form.maxEarningType === 'amount' ? 'Max Earning Amount ($)' : 'Max Earning Cap (%)'}
+                    {form.maxEarningType === 'amount'
+                      ? 'Max Earning Amount ($)'
+                      : form.maxEarningType === 'days'
+                        ? 'Max Duration (Days until Completed)'
+                        : 'Max Earning Cap (%)'}
                   </label>
                   <input
                     id="pkgCapValue"
