@@ -55,6 +55,23 @@ export default function RegisterPage() {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [emailStatus, setEmailStatus] = useState('');
+
+  const handleCheckEmail = async () => {
+    const val = String(form.email || '').trim().toLowerCase();
+    if (!val || !val.includes('@')) {
+      setEmailStatus('');
+      return;
+    }
+    setEmailStatus('checking');
+    try {
+      const res = await fetch(`/api/auth/check-email?email=${encodeURIComponent(val)}`);
+      const data = await res.json();
+      setEmailStatus(data.taken ? 'taken' : 'available');
+    } catch {
+      setEmailStatus('');
+    }
+  };
   const [googleOnboarding, setGoogleOnboarding] = useState(null); // { token, email }
 
   // OTP state
@@ -456,11 +473,25 @@ export default function RegisterPage() {
                       className="vx-input"
                       placeholder="you@example.com"
                       value={form.email}
-                      onChange={handleChange('email')}
+                      onChange={(e) => {
+                        setEmailStatus('');
+                        handleChange('email')(e);
+                      }}
+                      onBlur={handleCheckEmail}
                       autoComplete="email"
                       required
                     />
                   </div>
+                  {emailStatus === 'taken' && (
+                    <div style={{ fontSize: '0.74rem', color: '#f87171', marginTop: 4 }}>
+                      This email address is already registered.
+                    </div>
+                  )}
+                  {emailStatus === 'available' && (
+                    <div style={{ fontSize: '0.74rem', color: '#f5d77f', marginTop: 4 }}>
+                      ✓ Email is available
+                    </div>
+                  )}
                 </div>
 
                   <div className="vx-field">

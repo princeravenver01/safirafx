@@ -159,6 +159,18 @@ router.get('/check-username', async (req, res) => {
   }
 });
 
+router.get('/check-email', async (req, res) => {
+  try {
+    const email = String(req.query.email || '').trim().toLowerCase();
+    if (!email) return res.json({ available: true, taken: false });
+    const existing = await userRepo.findByEmail(email);
+    const taken = Boolean(existing);
+    return res.json({ available: !taken, taken, message: taken ? 'This email address is already registered.' : '' });
+  } catch {
+    return res.json({ available: true, taken: false });
+  }
+});
+
 router.post('/register', async (req, res) => {
   try {
     const {

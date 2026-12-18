@@ -20,7 +20,7 @@ const TIERS = [
 export default function ReferralNetworkView({ onNavigateWithdrawals }) {
   const user = getStoredUser();
   const username = user?.username || 'member';
-  const referralCode = user?.referralCode || username;
+  const referralCode = username;
   const inviteUrl = `${window.location.origin}/register?ref=${encodeURIComponent(referralCode)}`;
 
   const [copied, setCopied] = useState(false);

@@ -172,13 +172,13 @@ async function createUser({
 }) {
   let ownReferralCode;
   if (dbDriver === 'memory') {
-    ownReferralCode = generateNextMemberId(memoryUsers);
+    ownReferralCode = normalizedUsername;
   } else {
     const pool = getPool();
     const [existingCodes] = await pool.execute(
       "SELECT referral_code FROM users WHERE referral_code LIKE 'VLTX-PH-A-%'"
     );
-    ownReferralCode = generateNextMemberId(existingCodes);
+    ownReferralCode = normalizedUsername;
   }
   const normalizedEmail = email.trim().toLowerCase();
   const normalizedUsername = username.trim();
